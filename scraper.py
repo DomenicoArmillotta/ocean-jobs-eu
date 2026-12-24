@@ -1806,12 +1806,15 @@ def run_all_sources() -> dict[str, Any]:
     if pw_items:
         raw_items.extend(pw_items)
 
-    # Attach diagnostic notes and logs to source_stats
+    # Attach diagnostic notes and logs to source_stats (match exact or base name)
     for s_name, s_info in source_stats.items():
-        if s_name in SOURCE_NOTES:
-            s_info["note"] = SOURCE_NOTES[s_name]
-        if s_name in SOURCE_LOGS:
-            s_info["logs"] = SOURCE_LOGS[s_name][-6:]
+        base_name = s_name.split(" (")[0].strip()
+        note = SOURCE_NOTES.get(s_name) or SOURCE_NOTES.get(base_name)
+        logs = SOURCE_LOGS.get(s_name) or SOURCE_LOGS.get(base_name)
+        if note:
+            s_info["note"] = note
+        if logs:
+            s_info["logs"] = logs[-6:]
 
     # Pass 1: Fast classification + collect candidates that need deep page inspection
     prev_first_seen = load_previous_first_seen()
