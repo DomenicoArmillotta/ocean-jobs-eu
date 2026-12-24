@@ -1,21 +1,13 @@
 {
-  "updated_at": "2026-12-24T23:05:57Z",
+  "updated_at": "2026-12-24T23:17:10Z",
   "schedule_utc_hours": [
     6,
     18
   ],
-  "total_count": 73,
+  "total_count": 80,
   "core_count": 35,
-  "related_count": 38,
+  "related_count": 45,
   "source_stats": {
-    "GreenJobs (UK/EU)": {
-      "raw": 36,
-      "kept": 1,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.greenjobs.co.uk/browse-jobs/marine-jobs/"
-      ]
-    },
     "ASLO": {
       "raw": 17,
       "kept": 8,
@@ -24,12 +16,12 @@
         "[Stage 1 curl_cffi] 200 https://www.aslo.org/opportunities-in-aslo/"
       ]
     },
-    "FEMS": {
-      "raw": 4,
-      "kept": 0,
+    "GreenJobs (UK/EU)": {
+      "raw": 36,
+      "kept": 1,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://fems-microbiology.org/opportunities/"
+        "[Stage 1 curl_cffi] 200 https://www.greenjobs.co.uk/browse-jobs/marine-jobs/"
       ]
     },
     "ConservationCareers": {
@@ -38,6 +30,14 @@
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.conservation-careers.com/conservation-jobs/"
+      ]
+    },
+    "FEMS": {
+      "raw": 4,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://fems-microbiology.org/opportunities/"
       ]
     },
     "EarthWorks-Jobs": {
@@ -56,11 +56,6 @@
         "[Stage 1 curl_cffi] 200 https://sevenseasmedia.org/ocean-jobs/"
       ]
     },
-    "Environmentjob.co.uk": {
-      "raw": 13,
-      "kept": 2,
-      "status": "ok"
-    },
     "Eurobrussels": {
       "raw": 51,
       "kept": 1,
@@ -74,21 +69,10 @@
       "kept": 4,
       "status": "ok"
     },
-    "EGU": {
-      "raw": 11,
-      "kept": 1,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.egu.eu/jobs/"
-      ]
-    },
-    "VLIZ (Belgium)": {
-      "raw": 2,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.vliz.be/en/vacancies"
-      ]
+    "Nature Careers": {
+      "raw": 94,
+      "kept": 10,
+      "status": "ok"
     },
     "Bioinformatics.org": {
       "raw": 26,
@@ -97,6 +81,11 @@
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.bioinformatics.org/jobs/"
       ]
+    },
+    "Environmentjob.co.uk": {
+      "raw": 13,
+      "kept": 2,
+      "status": "ok"
     },
     "UGent (Belgium)": {
       "raw": 4,
@@ -114,6 +103,22 @@
         "[Stage 1 curl_cffi] 200 https://jobs.jandenul.com/"
       ]
     },
+    "Institut Pasteur (FR)": {
+      "raw": 10,
+      "kept": 1,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://research.pasteur.fr/en/jobs/"
+      ]
+    },
+    "EGU": {
+      "raw": 11,
+      "kept": 1,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.egu.eu/jobs/"
+      ]
+    },
     "VIB (Belgium)": {
       "raw": 10,
       "kept": 0,
@@ -122,25 +127,12 @@
         "[Stage 1 curl_cffi] 200 https://jobs.vib.be/"
       ]
     },
-    "Nature Careers": {
-      "raw": 94,
-      "kept": 10,
-      "status": "ok"
-    },
-    "EMBO": {
-      "raw": 13,
+    "KU Leuven (Belgium)": {
+      "raw": 4,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.embo.org/jobs/"
-      ]
-    },
-    "Institut Pasteur (FR)": {
-      "raw": 10,
-      "kept": 1,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://research.pasteur.fr/en/jobs/"
+        "[Stage 1 curl_cffi] 200 https://www.kuleuven.be/personeel/jobsite/jobs?q=marine+OR+environment+OR+bioinformatics"
       ]
     },
     "VITO (Belgium)": {
@@ -159,6 +151,14 @@
         "[Stage 1 curl_cffi] 200 https://www.crg.eu/en/content/careers/job-opportunities"
       ]
     },
+    "EMBO": {
+      "raw": 13,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.embo.org/jobs/"
+      ]
+    },
     "ICM-CSIC (Spain)": {
       "raw": 1,
       "kept": 0,
@@ -167,12 +167,17 @@
         "[Stage 1 curl_cffi] 200 https://www.icm.csic.es/en/calls"
       ]
     },
-    "KU Leuven (Belgium)": {
-      "raw": 4,
+    "EURAXESS & MSCA": {
+      "raw": 9,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.kuleuven.be/personeel/jobsite/jobs?q=marine+OR+environment+OR+bioinformatics"
+        "[Stage 1 curl_cffi] 200 https://euraxess.ec.europa.eu/jobs/search?keywords=msca+marine",
+        "Query 'msca marine': extracted 0 numeric /jobs/<id> listings",
+        "[Stage 1 curl_cffi] 200 https://euraxess.ec.europa.eu/jobs/search?keywords=msca+ocean",
+        "Query 'msca ocean': extracted 0 numeric /jobs/<id> listings",
+        "[Stage 1 curl_cffi] 200 https://euraxess.ec.europa.eu/jobs/search?keywords=zooplankton",
+        "Query 'zooplankton': extracted 0 numeric /jobs/<id> listings"
       ]
     },
     "VUB (Belgium)": {
@@ -207,19 +212,6 @@
         "[Stage 1 curl_cffi] 200 https://www.isprambiente.gov.it/it/amministrazione-trasparente/bandi-di-concorso"
       ]
     },
-    "EURAXESS & MSCA": {
-      "raw": 9,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://euraxess.ec.europa.eu/jobs/search?keywords=msca+marine",
-        "Query 'msca marine': extracted 0 numeric /jobs/<id> listings",
-        "[Stage 1 curl_cffi] 200 https://euraxess.ec.europa.eu/jobs/search?keywords=msca+ocean",
-        "Query 'msca ocean': extracted 0 numeric /jobs/<id> listings",
-        "[Stage 1 curl_cffi] 200 https://euraxess.ec.europa.eu/jobs/search?keywords=zooplankton",
-        "Query 'zooplankton': extracted 0 numeric /jobs/<id> listings"
-      ]
-    },
     "EFSA (EU Microplastics)": {
       "raw": 13,
       "kept": 0,
@@ -228,36 +220,12 @@
         "[Stage 1 curl_cffi] 200 https://careers.efsa.europa.eu/jobs"
       ]
     },
-    "Deltares (Netherlands)": {
-      "raw": 1,
+    "AWI (Germany)": {
+      "raw": 21,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.deltares.nl/en/working-at-deltares"
-      ]
-    },
-    "Hereon (Germany)": {
-      "raw": 13,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.hereon.de/career/vacancies/index.php.en"
-      ]
-    },
-    "IQUA Robotics (ES)": {
-      "raw": 1,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://iquarobotics.com/work-with-us/"
-      ]
-    },
-    "The Ocean Cleanup": {
-      "raw": 13,
-      "kept": 1,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://theoceancleanup.com/careers/"
+        "[Stage 1 curl_cffi] 200 https://www.awi.de/en/work-study/jobs.html"
       ]
     },
     "EUMETSAT": {
@@ -268,22 +236,29 @@
         "[Stage 1 curl_cffi] 200 https://www.eumetsat.int/careers"
       ]
     },
-    "AcademicTransfer (NL)": {
-      "raw": 5,
+    "IQUA Robotics (ES)": {
+      "raw": 1,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=oceanography",
-        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=marine",
-        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=climate",
-        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=carbon",
-        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=microplastics"
+        "[Stage 1 curl_cffi] 200 https://iquarobotics.com/work-with-us/"
       ]
     },
-    "ULPGC / ECOAQUA (ES)": {
-      "raw": 1,
+    "Hereon (Germany)": {
+      "raw": 13,
       "kept": 0,
-      "status": "ok"
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.hereon.de/career/vacancies/index.php.en"
+      ]
+    },
+    "The Ocean Cleanup": {
+      "raw": 13,
+      "kept": 1,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://theoceancleanup.com/careers/"
+      ]
     },
     "Haskoning (NL)": {
       "raw": 6,
@@ -296,26 +271,23 @@
         "[Stage 2 Playwright] Extracted 6 candidate links"
       ]
     },
-    "Wageningen WUR (NL)": {
-      "raw": 12,
-      "kept": 0,
-      "status": "ok"
-    },
-    "AWI (Germany)": {
-      "raw": 21,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.awi.de/en/work-study/jobs.html"
-      ]
-    },
-    "UiT Tromsø (NO)": {
+    "Deltares (Netherlands)": {
       "raw": 1,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://en.uit.no/om/ledigestillinger"
+        "[Stage 1 curl_cffi] 200 https://www.deltares.nl/en/working-at-deltares"
       ]
+    },
+    "ULPGC / ECOAQUA (ES)": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Wageningen WUR (NL)": {
+      "raw": 12,
+      "kept": 0,
+      "status": "ok"
     },
     "OGS (Italy)": {
       "raw": 3,
@@ -331,8 +303,38 @@
       "kept": 0,
       "status": "ok"
     },
+    "AcademicTransfer (NL)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=oceanography",
+        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=marine",
+        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=climate",
+        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=carbon",
+        "[Stage 1 curl_cffi] 200 https://www.academictransfer.com/en/jobs/?q=microplastics"
+      ]
+    },
+    "UiT Tromsø (NO)": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://en.uit.no/om/ledigestillinger"
+      ]
+    },
     "IIM-CSIC Vigo (ES)": {
       "raw": 1,
+      "kept": 0,
+      "status": "ok"
+    },
+    "IMR / HI (Norway)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Stockholm Univ. (SE)": {
+      "raw": 4,
       "kept": 0,
       "status": "ok"
     },
@@ -344,33 +346,12 @@
         "[Stage 1 curl_cffi] 200 https://www.bas.ac.uk/jobs/vacancies/"
       ]
     },
-    "Aarhus University (DK)": {
-      "raw": 4,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://international.au.dk/about/profile/vacant-positions"
-      ]
-    },
     "Nortek (Norway)": {
       "raw": 1,
       "kept": 0,
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.nortekgroup.com/company/careers"
-      ]
-    },
-    "IMR / HI (Norway)": {
-      "raw": 2,
-      "kept": 0,
-      "status": "ok"
-    },
-    "NTNU (Norway)": {
-      "raw": 103,
-      "kept": 1,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.ntnu.edu/vacancies"
       ]
     },
     "Univ. of Turku (FI)": {
@@ -381,9 +362,17 @@
         "[Stage 1 curl_cffi] 200 https://www.utu.fi/en/university/come-work-with-us/open-vacancies"
       ]
     },
-    "Stockholm Univ. (SE)": {
+    "Aarhus University (DK)": {
       "raw": 4,
       "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://international.au.dk/about/profile/vacant-positions"
+      ]
+    },
+    "Univ. of Helsinki (FI)": {
+      "raw": 9,
+      "kept": 2,
       "status": "ok"
     },
     "JNCC (UK)": {
@@ -394,6 +383,14 @@
         "[Stage 1 curl_cffi] 200 https://jncc.gov.uk/about-jncc/careers/"
       ]
     },
+    "SciLifeLab (SE)": {
+      "raw": 30,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.scilifelab.se/careers/"
+      ]
+    },
     "Univ. of Copenhagen (DK)": {
       "raw": 2,
       "kept": 0,
@@ -402,25 +399,12 @@
         "[Stage 1 curl_cffi] 200 https://employment.ku.dk/all-vacancies/"
       ]
     },
-    "Univ. of Helsinki (FI)": {
-      "raw": 9,
-      "kept": 2,
-      "status": "ok"
-    },
     "EEA (EU Agency)": {
       "raw": 5,
       "kept": 0,
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.eea.europa.eu/en/about/careers"
-      ]
-    },
-    "SciLifeLab (SE)": {
-      "raw": 30,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.scilifelab.se/careers/"
       ]
     },
     "Ocean Infinity": {
@@ -431,12 +415,20 @@
         "[Stage 1 curl_cffi] 200 https://oceaninfinity.com/careers/"
       ]
     },
-    "Sonardyne (UK)": {
-      "raw": 1,
+    "DTU Aqua (Denmark)": {
+      "raw": 4,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.sonardyne.com/about-us/join-sonardyne/"
+        "[Stage 1 curl_cffi] 200 https://www.aqua.dtu.dk/english/about/vacant-positions"
+      ]
+    },
+    "NTNU (Norway)": {
+      "raw": 103,
+      "kept": 1,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.ntnu.edu/vacancies"
       ]
     },
     "Cefas (UK)": {
@@ -447,12 +439,36 @@
         "[Stage 1 curl_cffi] 200 https://www.cefas.co.uk/about-us/careers/"
       ]
     },
+    "Sonardyne (UK)": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.sonardyne.com/about-us/join-sonardyne/"
+      ]
+    },
     "DHI": {
       "raw": 1,
       "kept": 0,
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.dhigroup.com/careers"
+      ]
+    },
+    "Wellcome Sanger (UK)": {
+      "raw": 11,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.sanger.ac.uk/about/careers/"
+      ]
+    },
+    "Univ. of Southampton (UK)": {
+      "raw": 13,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.soton.ac.uk/vacancies.aspx"
       ]
     },
     "Univ. of Galway (IE)": {
@@ -468,19 +484,6 @@
         "[Stage 1 curl_cffi] 200 https://gardline.com/careers"
       ]
     },
-    "UCC Cork (Ireland)": {
-      "raw": 14,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of Southampton (UK)": {
-      "raw": 13,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://jobs.soton.ac.uk/vacancies.aspx"
-      ]
-    },
     "ELIXIR Europe": {
       "raw": 7,
       "kept": 0,
@@ -491,21 +494,10 @@
       "kept": 0,
       "status": "ok"
     },
-    "DTU Aqua (Denmark)": {
-      "raw": 4,
+    "UCC Cork (Ireland)": {
+      "raw": 14,
       "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.aqua.dtu.dk/english/about/vacant-positions"
-      ]
-    },
-    "Wellcome Sanger (UK)": {
-      "raw": 11,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.sanger.ac.uk/about/careers/"
-      ]
+      "status": "ok"
     },
     "Fugro": {
       "raw": 10,
@@ -513,6 +505,17 @@
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.fugro.com/careers"
+      ]
+    },
+    "Eurofins (UK/EU)": {
+      "raw": 13,
+      "kept": 0,
+      "status": "ok",
+      "note": "Playwright OK",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://careers.eurofins.com/uk/",
+        "[Stage 2 Playwright] HTTP 200 https://careers.eurofins.com/uk/",
+        "[Stage 2 Playwright] Extracted 13 candidate links"
       ]
     },
     "Intertek": {
@@ -539,6 +542,14 @@
         "[Stage 1 curl_cffi] 200 https://www.alsglobal.com/en/careers"
       ]
     },
+    "Univ. of East Anglia (UK)": {
+      "raw": 6,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://vacancies.uea.ac.uk/vacancies/vacancy-search-results.aspx"
+      ]
+    },
     "ERM": {
       "raw": 2,
       "kept": 0,
@@ -555,42 +566,12 @@
         "[Stage 1 curl_cffi] 200 https://nanoporetech.com/about/careers"
       ]
     },
-    "Eurofins (UK/EU)": {
-      "raw": 13,
-      "kept": 0,
-      "status": "ok",
-      "note": "Playwright OK",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://careers.eurofins.com/uk/",
-        "[Stage 2 Playwright] HTTP 200 https://careers.eurofins.com/uk/",
-        "[Stage 2 Playwright] Extracted 13 candidate links"
-      ]
-    },
     "RSK Group": {
       "raw": 17,
       "kept": 0,
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://rskgroup.com/careers/"
-      ]
-    },
-    "Boskalis (NL)": {
-      "raw": 9,
-      "kept": 0,
-      "status": "ok",
-      "note": "Playwright OK",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://careers.boskalis.com/vacancies",
-        "[Stage 2 Playwright] HTTP 200 https://careers.boskalis.com/vacancies",
-        "[Stage 2 Playwright] Extracted 9 candidate links"
-      ]
-    },
-    "NOC (UK)": {
-      "raw": 4,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://noc.ac.uk/careers"
       ]
     },
     "Bureau Veritas": {
@@ -609,33 +590,23 @@
         "[Stage 1 curl_cffi] 200 https://www.mottmac.com/careers"
       ]
     },
+    "Boskalis (NL)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "0 links (JS/empty)",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://careers.boskalis.com/vacancies",
+        "[Stage 2 Playwright] HTTP 200 https://careers.boskalis.com/vacancies",
+        "[Stage 2 Playwright] Extracted 0 candidate links"
+      ]
+    },
     "Univ. of Plymouth (UK)": {
       "raw": 11,
       "kept": 0,
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.plymouth.ac.uk/about-us/jobs"
-      ]
-    },
-    "Bioinformatics BCN (ES)": {
-      "raw": 5,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of East Anglia (UK)": {
-      "raw": 6,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://vacancies.uea.ac.uk/vacancies/vacancy-search-results.aspx"
-      ]
-    },
-    "Bangor University (UK)": {
-      "raw": 2,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://jobs.bangor.ac.uk/"
       ]
     },
     "Aalto University (FI)": {
@@ -646,13 +617,10 @@
         "[Stage 1 curl_cffi] 200 https://www.aalto.fi/en/open-positions"
       ]
     },
-    "Subsea7": {
-      "raw": 12,
+    "Bioinformatics BCN (ES)": {
+      "raw": 5,
       "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://careers.subsea7.com/"
-      ]
+      "status": "ok"
     },
     "EMBL-EBI (UK)": {
       "raw": 9,
@@ -660,6 +628,27 @@
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.ebi.ac.uk/careers/"
+      ]
+    },
+    "Bangor University (UK)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.bangor.ac.uk/"
+      ]
+    },
+    "EuroScienceJobs": {
+      "raw": 697,
+      "kept": 21,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/environmental",
+        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/earth_science",
+        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/biology",
+        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/bioinformatics",
+        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/chemistry",
+        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/physics"
       ]
     },
     "Univ. of St Andrews (UK)": {
@@ -670,6 +659,27 @@
         "[Stage 1 curl_cffi] 200 https://www.vacancies.st-andrews.ac.uk/"
       ]
     },
+    "Univ. of Bristol (UK)": {
+      "raw": 7,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.bristol.ac.uk/jobs/"
+      ]
+    },
+    "Subsea7": {
+      "raw": 12,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://careers.subsea7.com/"
+      ]
+    },
+    "Eawag Aquatic (CH)": {
+      "raw": 10,
+      "kept": 0,
+      "status": "ok"
+    },
     "ETH Zurich (CH)": {
       "raw": 128,
       "kept": 2,
@@ -677,11 +687,6 @@
       "logs": [
         "[Stage 1 curl_cffi] 200 https://jobs.ethz.ch/"
       ]
-    },
-    "Eawag Aquatic (CH)": {
-      "raw": 10,
-      "kept": 0,
-      "status": "ok"
     },
     "Utrecht University (NL)": {
       "raw": 25,
@@ -691,14 +696,22 @@
         "[Stage 1 curl_cffi] 200 https://www.uu.nl/en/organisation/working-at-utrecht-university/jobs"
       ]
     },
-    "Univ. of Amsterdam (NL)": {
+    "Oceana Europe": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://europe.oceana.org/employment-opportunities/"
+      ]
+    },
+    "EPFL (Switzerland)": {
       "raw": 0,
       "kept": 0,
       "status": "ok",
       "note": "PW:Error",
       "logs": [
-        "[Stage 1 curl_cffi] ERROR DNSError: Failed to perform, curl: (6) Could not resolve host: vacatures.uva.nl (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-        "[Stage 2 Playwright] ERROR Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://vacatures.uva.nl/\nCall log:\n  - navigating to \"https://vacatures.uva.nl"
+        "[Stage 1 curl_cffi] ERROR DNSError: Failed to perform, curl: (6) Could not resolve host: recruiting.epfl.ch (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+        "[Stage 2 Playwright] ERROR Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://recruiting.epfl.ch/\nCall log:\n  - navigating to \"https://recruiting.epf"
       ]
     },
     "TU Delft (NL)": {
@@ -714,66 +727,12 @@
       "kept": 2,
       "status": "ok"
     },
-    "Oceana Europe": {
-      "raw": 5,
+    "Univ. of Bologna (IT)": {
+      "raw": 15,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://europe.oceana.org/employment-opportunities/"
-      ]
-    },
-    "Univ. of Aberdeen (UK)": {
-      "raw": 10,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.abdnjobs.co.uk/"
-      ]
-    },
-    "Remotive": {
-      "raw": 60,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of Trieste (IT)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok",
-      "note": "HTTP 403",
-      "logs": [
-        "[Stage 1 curl_cffi] 403 https://www.units.it/en/about/jobs",
-        "[Stage 2 Playwright] HTTP 403 https://www.units.it/en/about/jobs"
-      ]
-    },
-    "Arbeitnow": {
-      "raw": 900,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of Kiel CAU (DE)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "EuroScienceJobs": {
-      "raw": 697,
-      "kept": 21,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/environmental",
-        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/earth_science",
-        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/biology",
-        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/bioinformatics",
-        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/chemistry",
-        "[Stage 1 curl_cffi] 200 https://www.eurosciencejobs.com/jobs/physics"
-      ]
-    },
-    "Leiden University (NL)": {
-      "raw": 3,
-      "kept": 0,
-      "status": "ok",
-      "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.universiteitleiden.nl/en/vacancies"
+        "[Stage 1 curl_cffi] 200 https://bandi.unibo.it/"
       ]
     },
     "Univ. of Oldenburg (DE)": {
@@ -784,12 +743,50 @@
         "[Stage 1 curl_cffi] 200 https://uol.de/en/jobs"
       ]
     },
-    "Univ. of Bologna (IT)": {
-      "raw": 15,
+    "WSL Environmental (CH)": {
+      "raw": 7,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Univ. of Aberdeen (UK)": {
+      "raw": 10,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://bandi.unibo.it/"
+        "[Stage 1 curl_cffi] 200 https://www.abdnjobs.co.uk/"
+      ]
+    },
+    "Leiden University (NL)": {
+      "raw": 3,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.universiteitleiden.nl/en/vacancies"
+      ]
+    },
+    "PSI Switzerland": {
+      "raw": 51,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.psi.ch/en/pa/job-opportunities"
+      ]
+    },
+    "Univ. of Geneva (CH)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "HTTP 503",
+      "logs": [
+        "[Stage 1 curl_cffi] 503 https://jobs.unige.ch/"
+      ]
+    },
+    "NOC (UK)": {
+      "raw": 4,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://noc.ac.uk/careers"
       ]
     },
     "Univ. of Hamburg (DE)": {
@@ -803,32 +800,196 @@
         "[Stage 2 Playwright] Extracted 18 candidate links"
       ]
     },
-    "Univ. of Bremen (DE)": {
+    "Univ. of Vienna (AT)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.univie.ac.at/"
+      ]
+    },
+    "TU Munich (DE)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://portal.mytum.de/jobs/wissenschaftler"
+      ]
+    },
+    "Univ. of Basel (CH)": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.unibas.ch/"
+      ]
+    },
+    "Univ. of Freiburg (DE)": {
+      "raw": 51,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://uni-freiburg.de/stellenangebote/"
+      ]
+    },
+    "LMU Munich (DE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok",
       "note": "0 links (JS/empty)",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.uni-bremen.de/en/university/the-university-as-an-employer/job-vacancies-1",
-        "[Stage 2 Playwright] HTTP 200 https://www.uni-bremen.de/en/university/the-university-as-an-employer/job-vacancies-1",
+        "[Stage 1 curl_cffi] 200 https://job-portal.lmu.de/",
+        "[Stage 2 Playwright] HTTP 200 https://job-portal.lmu.de/",
         "[Stage 2 Playwright] Extracted 0 candidate links"
       ]
     },
-    "Univ. of Rostock (DE)": {
+    "UFZ Helmholtz (DE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok",
-      "note": "HTTP 404",
+      "note": "0 links (JS/empty)",
       "logs": [
-        "[Stage 1 curl_cffi] 404 https://www.uni-rostock.de/en/university/working-at-the-university/job-openings/"
+        "[Stage 1 curl_cffi] 200 https://www.ufz.de/index.php?en=34274",
+        "[Stage 2 Playwright] HTTP 200 https://www.ufz.de/index.php?en=34274",
+        "[Stage 2 Playwright] Extracted 0 candidate links"
       ]
     },
-    "Univ. of Bristol (UK)": {
-      "raw": 7,
+    "Univ. of York (UK)": {
+      "raw": 12,
       "kept": 0,
       "status": "ok",
       "logs": [
-        "[Stage 1 curl_cffi] 200 https://www.bristol.ac.uk/jobs/"
+        "[Stage 1 curl_cffi] 200 https://jobs.york.ac.uk/"
+      ]
+    },
+    "Univ. of Porto (PT)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "HTTP 403",
+      "logs": [
+        "[Stage 1 curl_cffi] 403 https://sigarra.up.pt/up/en/cnt_cand_geral.concursos_list",
+        "[Stage 2 Playwright] HTTP 403 https://sigarra.up.pt/up/en/cnt_cand_geral.concursos_list"
+      ]
+    },
+    "AcademicJobsOnline": {
+      "raw": 16,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://academicjobsonline.org/ajo/jobs"
+      ]
+    },
+    "Univ. of Leeds (UK)": {
+      "raw": 4,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.leeds.ac.uk/"
+      ]
+    },
+    "GFZ Potsdam (DE)": {
+      "raw": 25,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.gfz-potsdam.de/en/career/job-offers"
+      ]
+    },
+    "Univ. of Göttingen (DE)": {
+      "raw": 3,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.uni-goettingen.de/en/305402.html"
+      ]
+    },
+    "Univ. of Cambridge (UK)": {
+      "raw": 308,
+      "kept": 2,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.jobs.cam.ac.uk/job/?category=7"
+      ]
+    },
+    "TimesHigherEd EU": {
+      "raw": 60,
+      "kept": 0,
+      "status": "ok"
+    },
+    "INRAE (France)": {
+      "raw": 3,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.inrae.fr/en"
+      ]
+    },
+    "Imperial College (UK)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.imperial.ac.uk/jobs/"
+      ]
+    },
+    "UAntwerp (BE)": {
+      "raw": 4,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.uantwerpen.be/en/jobs/vacancies/"
+      ]
+    },
+    "Univ. of Manchester (UK)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.jobs.manchester.ac.uk/"
+      ]
+    },
+    "UCLouvain (BE)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.uclouvain.be/"
+      ]
+    },
+    "Univ. of Padua (IT)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "0 links (JS/empty)",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.unipd.it/en/working-university-padova",
+        "[Stage 2 Playwright] HTTP 200 https://www.unipd.it/en/working-university-padova",
+        "[Stage 2 Playwright] Extracted 0 candidate links"
+      ]
+    },
+    "UNamur (BE)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.unamur.be/"
+      ]
+    },
+    "Univ. Montpellier (FR)": {
+      "raw": 20,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.umontpellier.fr/en/universite/travailler-a-lum"
+      ]
+    },
+    "Max Planck Society (DE)": {
+      "raw": 8,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.mpg.de/jobboard"
       ]
     },
     "ECMWF": {
@@ -839,12 +1000,177 @@
         "[Stage 1 curl_cffi] 200 https://jobs.ecmwf.int/"
       ]
     },
+    "Helmholtz Assoc (DE)": {
+      "raw": 3,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Univ. of Bonn (DE)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.uni-bonn.de/en/university/working-at-the-university/job-opportunities"
+      ]
+    },
+    "Univ. of Cologne (DE)": {
+      "raw": 5,
+      "kept": 1,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobportal.uni-koeln.de/"
+      ]
+    },
+    "Univ. of Innsbruck (AT)": {
+      "raw": 28,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://lfuonline.uibk.ac.at/public/karriereportal.home"
+      ]
+    },
+    "Univ. of Glasgow (UK)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.gla.ac.uk/explore/jobs/"
+      ]
+    },
+    "Univ. of Newcastle (UK)": {
+      "raw": 13,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://jobs.ncl.ac.uk/"
+      ]
+    },
+    "NMBU Norway": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.nmbu.no/en/about/vacancies"
+      ]
+    },
+    "Univ. of Swansea (UK)": {
+      "raw": 8,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.swansea.ac.uk/jobs-at-swansea/"
+      ]
+    },
+    "ISTA Austria": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://ista.ac.at/en/jobs/"
+      ]
+    },
+    "Nord University (NO)": {
+      "raw": 17,
+      "kept": 2,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.nord.no/en/about/vacancies"
+      ]
+    },
+    "Remotive": {
+      "raw": 60,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Chalmers (SE)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "0 links (JS/empty)",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.chalmers.se/en/about-chalmers/work-with-us/vacancies/",
+        "[Stage 2 Playwright] HTTP 200 https://www.chalmers.se/en/about-chalmers/work-with-us/vacancies/",
+        "[Stage 2 Playwright] Extracted 0 candidate links"
+      ]
+    },
     "Univ. of Groningen (NL)": {
       "raw": 1,
       "kept": 0,
       "status": "ok",
       "logs": [
         "[Stage 1 curl_cffi] 200 https://www.rug.nl/about-ug/work-with-us/job-opportunities/"
+      ]
+    },
+    "Arbeitnow": {
+      "raw": 900,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Univ. of Sheffield (UK)": {
+      "raw": 9,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://www.sheffield.ac.uk/jobs"
+      ]
+    },
+    "Leibniz Assoc (DE)": {
+      "raw": 56,
+      "kept": 2,
+      "status": "ok"
+    },
+    "Univ. of Iceland": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://english.hi.is/vacancies"
+      ]
+    },
+    "Univ. of Pisa (IT)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://bandi.unipi.it/"
+      ]
+    },
+    "Univ. of Genoa (IT)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok",
+      "logs": [
+        "[Stage 1 curl_cffi] 200 https://concorsi.unige.it/"
+      ]
+    },
+    "VLIZ (Belgium)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "PW:TimeoutError",
+      "logs": [
+        "[Stage 1 curl_cffi] ERROR Timeout: Failed to perform, curl: (28) Operation timed out after 18001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+        "[Stage 2 Playwright] ERROR TimeoutError: Page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://www.vliz.be/en/vacancies\", waiting until \"domc"
+      ]
+    },
+    "Univ. of Zurich (CH)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "PW:TimeoutError",
+      "logs": [
+        "[Stage 1 curl_cffi] ERROR Timeout: Failed to perform, curl: (28) Connection timed out after 17264 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+        "[Stage 2 Playwright] ERROR TimeoutError: Page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.uzh.ch/\", waiting until \"domcontentloaded"
+      ]
+    },
+    "CSIC Spain": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok",
+      "note": "PW:TimeoutError",
+      "logs": [
+        "[Stage 1 curl_cffi] ERROR Timeout: Failed to perform, curl: (28) Connection timed out after 18000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+        "[Stage 2 Playwright] ERROR TimeoutError: Page.goto: Timeout 12000ms exceeded.\nCall log:\n  - navigating to \"https://sede.csic.gob.es/servicios/formacion-y-empleo/"
       ]
     }
   },
@@ -1252,6 +1578,29 @@
       "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
+      "id": "ea4d0d830229",
+      "title": "Director, Fisheries and Aquaculture Division, D-2",
+      "organization": "EuroScienceJobs",
+      "location": "Europe",
+      "country": "Europe",
+      "role_type": "job",
+      "tier": "related",
+      "score": 46,
+      "profiles": [
+        "marine"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "aquaculture",
+        "fisheries"
+      ],
+      "source": "EuroScienceJobs",
+      "published_at": "2026-12-24",
+      "url": "https://www.eurosciencejobs.com/job_display/299970/Director_Fisheries_and_Aquaculture_Division_D_2_FAO_Food_and_Agriculture_Organization_of_the_United_Nations_Rome_Italy",
+      "summary": "Director, Fisheries and Aquaculture Division, D-2",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
       "id": "85eb35f1ce6a",
       "title": "intlschoolofthesea 🌊International School of the Sea Internship Program 🐬By the Archipelagos Institute of Marine Conservation @archipelagosimc",
       "organization": "Archipelagos Institute",
@@ -1274,12 +1623,12 @@
       "first_seen_at": "2026-12-24T23:00:14Z"
     },
     {
-      "id": "ea4d0d830229",
-      "title": "Director, Fisheries and Aquaculture Division, D-2",
-      "organization": "EuroScienceJobs",
-      "location": "Europe",
-      "country": "Europe",
-      "role_type": "job",
+      "id": "8e1bf63bc83e",
+      "title": "Postdoc in Urban Climate Modelling and Climate Adaptation (f/m/x) Wiss2611-11",
+      "organization": "Univ. of Cologne",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
       "tier": "related",
       "score": 46,
       "profiles": [
@@ -1287,14 +1636,14 @@
       ],
       "deadline": "",
       "matched_keywords": [
-        "aquaculture",
-        "fisheries"
+        "climate model",
+        "climate modelling"
       ],
-      "source": "EuroScienceJobs",
+      "source": "Univ. of Cologne",
       "published_at": "2026-12-24",
-      "url": "https://www.eurosciencejobs.com/job_display/299970/Director_Fisheries_and_Aquaculture_Division_D_2_FAO_Food_and_Agriculture_Organization_of_the_United_Nations_Rome_Italy",
-      "summary": "Director, Fisheries and Aquaculture Division, D-2",
-      "first_seen_at": "2026-12-24T20:25:32Z"
+      "url": "https://jobportal.uni-koeln.de/ausschreibung/renderFile/2817?propertyName=flyer",
+      "summary": "Postdoc in Urban Climate Modelling and Climate Adaptation (f/m/x) Wiss2611-11",
+      "first_seen_at": "2026-12-24T23:17:10Z"
     },
     {
       "id": "7cd421a4fc11",
@@ -1341,6 +1690,28 @@
       "url": "https://research.pasteur.fr/en/job/postdoctoral-position-machine-learning-for-spatial-transcriptomics-and-virtual-tissue-modelling/",
       "summary": "Job: Post-doc Postdoctoral position: Machine Learning for Spatial Transcriptomics and Virtual Tissue Modelling Machine Learning for integrative genomics",
       "first_seen_at": "2026-12-24T20:39:47Z"
+    },
+    {
+      "id": "421c1a0eab73",
+      "title": "Data Analyst in Bioinformatics and Ecology (f/m/x) (Parental Leave Replacement)",
+      "organization": "Leibniz Association",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "job",
+      "tier": "related",
+      "score": 40,
+      "profiles": [
+        "bioinfo"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "bioinformatics"
+      ],
+      "source": "Leibniz Association",
+      "published_at": "2026-12-24",
+      "url": "https://www.leibniz-gemeinschaft.de/en/careers/jobs/detail/job/show/Job/data-analyst-in-bioinformatics-and-ecology-fmx-parental-leave-replacement",
+      "summary": "Data Analyst in Bioinformatics and Ecology (f/m/x) (Parental Leave Replacement)",
+      "first_seen_at": "2026-12-24T23:17:10Z"
     },
     {
       "id": "845fbd69757f",
@@ -1860,6 +2231,28 @@
       "first_seen_at": "2026-12-24T20:26:42Z"
     },
     {
+      "id": "111d336bcea9",
+      "title": "Bioinformatics / Computational Scientist (Fixed Term)",
+      "organization": "Univ. of Cambridge",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 33,
+      "profiles": [
+        "bioinfo"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "bioinformatics"
+      ],
+      "source": "Univ. of Cambridge",
+      "published_at": "2026-12-24",
+      "url": "https://www.jobs.cam.ac.uk/jobs/bioinformatics-computational-scientist-fixed-term-rg51856",
+      "summary": "Bioinformatics / Computational Scientist (Fixed Term)",
+      "first_seen_at": "2026-12-24T23:17:10Z"
+    },
+    {
       "id": "7d2ee765b0d7",
       "title": "Postdoctoral Researcher in Winter Ecology of Arctic Lakes",
       "organization": "University of Helsinki",
@@ -1902,28 +2295,6 @@
       "url": "https://www.eurosciencejobs.com/job_display/299079/Post_Doctoral_Fellow_Gut_Microbiome_and_Bioinformatics_LIH_Luxembourg_Institute_of_Health_Esch_sur_Alzette_Luxembourg",
       "summary": "Post-Doctoral Fellow: Gut Microbiome and Bioinformatics",
       "first_seen_at": "2026-12-24T20:26:42Z"
-    },
-    {
-      "id": "bfe5ec4e851f",
-      "title": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
-      "organization": "EGU",
-      "location": "Europe",
-      "country": "Europe",
-      "role_type": "phd_postdoc",
-      "tier": "related",
-      "score": 31,
-      "profiles": [
-        "marine"
-      ],
-      "deadline": "",
-      "matched_keywords": [
-        "earth observation"
-      ],
-      "source": "EGU",
-      "published_at": "2026-12-24",
-      "url": "https://www.egu.eu/jobs/8920/phd-position-in-earth-observation-of-water-and-energy-fluxes-during-droughts-and-heatwaves-bbce/",
-      "summary": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
-      "first_seen_at": "2026-12-24T20:39:47Z"
     },
     {
       "id": "8c4e9d4ca814",
@@ -1974,6 +2345,50 @@
       "url": "https://www.jobelephant.com",
       "summary": "Full Time POSITION SUMMARY: The Simons Foundation's Informatics group, part of the Division of Autism and Neuroscience (A&N), is seeking an experienced Director or Senior Director of Research Software Engineering (RSE) to lead the design, d…",
       "first_seen_at": "2026-12-24T20:39:47Z"
+    },
+    {
+      "id": "bfe5ec4e851f",
+      "title": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
+      "organization": "EGU",
+      "location": "Europe",
+      "country": "Europe",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "score": 31,
+      "profiles": [
+        "marine"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "earth observation"
+      ],
+      "source": "EGU",
+      "published_at": "2026-12-24",
+      "url": "https://www.egu.eu/jobs/8920/phd-position-in-earth-observation-of-water-and-energy-fluxes-during-droughts-and-heatwaves-bbce/",
+      "summary": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
+      "first_seen_at": "2026-12-24T20:39:47Z"
+    },
+    {
+      "id": "aedabd86ecf3",
+      "title": "Professor/Associate Professor in Wildlife Biology Faculty of Biosciences and Aquaculture (FBA) Application deadline: Wednesday, February 10, 2027 Teaching and research",
+      "organization": "Nord University",
+      "location": "Norway",
+      "country": "Norway",
+      "role_type": "job",
+      "tier": "related",
+      "score": 31,
+      "profiles": [
+        "marine"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "aquaculture"
+      ],
+      "source": "Nord University",
+      "published_at": "2026-12-24",
+      "url": "https://www.jobbnorge.no/en/available-jobs/job/311446/professor-associate-professor-in-wildlife-biology",
+      "summary": "Professor/Associate Professor in Wildlife Biology Faculty of Biosciences and Aquaculture (FBA) Application deadline: Wednesday, February 10, 2027 Teaching and research",
+      "first_seen_at": "2026-12-24T23:17:10Z"
     },
     {
       "id": "d68e92c16789",
@@ -2109,6 +2524,72 @@
       "url": "https://www.eurosciencejobs.com/job_display/300493/Researcher_in_Forest_Inventory_and_Remote_Sensing_SLU_Swedish_University_of_Agricultural_Sciences_Ume_Sweden",
       "summary": "Researcher in Forest Inventory and Remote Sensing",
       "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "451098e11335",
+      "title": "Research Assistant / Associate in Geospatial Foundation Modelling",
+      "organization": "Univ. of Cambridge",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 28,
+      "profiles": [
+        "marine"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "geospatial"
+      ],
+      "source": "Univ. of Cambridge",
+      "published_at": "2026-12-24",
+      "url": "https://www.jobs.cam.ac.uk/jobs/research-assistant-associate-in-geospatial-foundation-modelling-pd52124",
+      "summary": "Research Assistant / Associate in Geospatial Foundation Modelling",
+      "first_seen_at": "2026-12-24T23:17:10Z"
+    },
+    {
+      "id": "7f851528f080",
+      "title": "PhD Research Fellow in Social Science - Arctic Security and Preparedness The Faculty of Social Sciences (FSV) Application deadline: Monday, January 4, 2027 Teaching and research",
+      "organization": "Nord University",
+      "location": "Norway",
+      "country": "Norway",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "score": 28,
+      "profiles": [
+        "marine"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "arctic"
+      ],
+      "source": "Nord University",
+      "published_at": "2026-12-24",
+      "url": "https://www.jobbnorge.no/en/available-jobs/job/306673/phd-research-fellow-in-social-science-arctic-security-and-preparedness",
+      "summary": "PhD Research Fellow in Social Science - Arctic Security and Preparedness The Faculty of Social Sciences (FSV) Application deadline: Monday, January 4, 2027 Teaching and research",
+      "first_seen_at": "2026-12-24T23:17:10Z"
+    },
+    {
+      "id": "ceb036518aaa",
+      "title": "Drone Technician (f/m/d) for the Remote Sensing working group (RSA)",
+      "organization": "Leibniz Association",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "job",
+      "tier": "related",
+      "score": 28,
+      "profiles": [
+        "marine"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "remote sensing"
+      ],
+      "source": "Leibniz Association",
+      "published_at": "2026-12-24",
+      "url": "https://www.leibniz-gemeinschaft.de/en/careers/jobs/detail/job/show/Job/drone-technician-fmd-for-the-remote-sensing-working-group-rsa",
+      "summary": "Drone Technician (f/m/d) for the Remote Sensing working group (RSA)",
+      "first_seen_at": "2026-12-24T23:17:10Z"
     },
     {
       "id": "ad5b9a88cfc5",
