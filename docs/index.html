@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OceanJobs EU — Oceanography, Marine Biology &amp; Carbon Cycle</title>
+  <meta name="description" content="Aggregatore automatico europeo di tirocini, PhD e lavori in oceanografia, biologia marina, ciclo del carbonio e modellistica oceanica." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+            <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+            <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+          </svg>
+        </div>
+        <div>
+          <h1>OceanJobs <span class="accent">EU</span></h1>
+          <p class="subtitle">Oceanography · Marine Biology · Carbon Cycle · Ocean Modeling</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="last-updated" class="meta-pill" title="Ultimo aggiornamento automatico">Aggiornamento…</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambia tema" title="Cambia tema chiaro/scuro">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Quick Launch LinkedIn & External (Zero-ban risk) -->
+    <section class="quick-launch" aria-label="Ricerca rapida LinkedIn e portali esterni">
+      <div class="quick-launch-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Ricerca rapida sicura (LinkedIn senza scraping):</span>
+      </div>
+      <div class="quick-launch-links">
+        <a class="chip-link linkedin" target="_blank" rel="noopener noreferrer"
+           href="https://www.linkedin.com/jobs/search/?keywords=(%22oceanography%22%20OR%20%22marine%20biology%22%20OR%20%22carbon%20cycle%22%20OR%20%22ocean%20modeling%22%20OR%20%22biogeochemistry%22)&location=European%20Union&f_TPR=r604800">
+          LinkedIn Core (7gg) ↗
+        </a>
+        <a class="chip-link linkedin" target="_blank" rel="noopener noreferrer"
+           href="https://www.linkedin.com/jobs/search/?keywords=(%22oceanography%22%20OR%20%22marine%20biology%22%20OR%20%22carbon%20cycle%22%20OR%20%22ocean%20modeling%22)&location=European%20Union&f_E=1">
+          LinkedIn Internships EU ↗
+        </a>
+        <a class="chip-link linkedin" target="_blank" rel="noopener noreferrer"
+           href="https://www.linkedin.com/jobs/search/?keywords=(%22climate%20modeling%22%20OR%20%22earth%20system%22%20OR%20%22remote%20sensing%22%20OR%20%22marine%20conservation%22%20OR%20%22blue%20economy%22)&location=European%20Union&f_TPR=r604800">
+          LinkedIn Campi Affini ↗
+        </a>
+        <a class="chip-link" target="_blank" rel="noopener noreferrer"
+           href="https://euraxess.ec.europa.eu/jobs/search?keywords=oceanography+marine+carbon">
+          EURAXESS ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-grid" aria-label="Statistiche offerte">
+      <div class="stat-card">
+        <span class="stat-label">Visibili ora</span>
+        <strong id="stat-visible" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Offerte Core</span>
+        <strong id="stat-core" class="stat-value accent-core">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Campi Affini</span>
+        <strong id="stat-related" class="stat-value accent-related">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Salvate</span>
+        <strong id="stat-saved" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- Controls Panel -->
+    <section class="controls-panel" aria-label="Filtri di ricerca">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="search-input" type="search" placeholder="Cerca titolo, istituto, città, NEMO, ROMS, plankton…" autocomplete="off" />
+        </div>
+
+        <label class="toggle-card" for="include-related">
+          <input id="include-related" type="checkbox" />
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span class="toggle-text">
+            <strong>Includi campi affini</strong>
+            <small>Climate, Remote Sensing, Coastal, Fisheries…</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="controls-bottom">
+        <div class="segmented" role="tablist" aria-label="Tipo di ruolo">
+          <button class="seg-btn active" data-role="all" type="button">Tutti</button>
+          <button class="seg-btn" data-role="internship" type="button">Internship</button>
+          <button class="seg-btn" data-role="job" type="button">Job</button>
+          <button class="seg-btn" data-role="phd_postdoc" type="button">PhD / Postdoc</button>
+        </div>
+
+        <div class="select-group">
+          <select id="country-filter" aria-label="Filtra per Paese">
+            <option value="all">Tutti i Paesi EU</option>
+          </select>
+
+          <select id="source-filter" aria-label="Filtra per fonte">
+            <option value="all">Tutte le fonti</option>
+          </select>
+
+          <select id="date-filter" aria-label="Filtra per data">
+            <option value="all">Qualsiasi data</option>
+            <option value="1">Ultime 24 ore</option>
+            <option value="7">Ultimi 7 giorni</option>
+            <option value="30">Ultimi 30 giorni</option>
+          </select>
+
+          <select id="sort-select" aria-label="Ordina risultati">
+            <option value="newest">Più recenti</option>
+            <option value="core">Prima Core</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="view-tabs">
+        <div class="tab-buttons">
+          <button id="tab-all" class="tab-btn active" type="button">Tutte le offerte</button>
+          <button id="tab-saved" class="tab-btn" type="button">Salvate (<span id="tab-saved-count">0</span>)</button>
+        </div>
+        <div class="tab-utils">
+          <button id="reset-hidden" class="text-btn hidden" type="button">Ripristina nascoste (<span id="hidden-count">0</span>)</button>
+          <button id="reset-filters" class="text-btn" type="button">Azzera filtri</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results List -->
+    <section id="jobs-container" class="jobs-grid" aria-live="polite">
+      <div class="empty-state">Caricamento offerte…</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>OceanJobs EU · Aggiornato automaticamente via GitHub Actions · Hosted on GitHub Pages</p>
+      <div id="source-health" class="source-health"></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
