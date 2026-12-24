@@ -414,6 +414,21 @@ def fetch_html_portal(
         "imprint",
         "sitemap",
         "accessibility",
+        "terms of use",
+        "subscribe",
+        "newsletter",
+        "facebook",
+        "twitter",
+        "linkedin",
+        "instagram",
+        "youtube",
+    )
+    ats_tokens = (
+        "job", "vacan", "career", "position", "opportunit", "phd", "postdoc",
+        "call", "bando", "concors", "offre", "stelle", "empleo", "bolsa",
+        "varbi", "jobbnorge", "greenhouse", "lever", "workday", "recruitee",
+        "smartrecruiters", "teamtailor", "personio", "bamboohr", "successfactors",
+        "apply", "recruit", ".pdf",
     )
     with make_client() as client:
         for page_url in urls:
@@ -421,17 +436,32 @@ def fetch_html_portal(
                 resp = client.get(page_url)
                 resp.raise_for_status()
                 soup = BeautifulSoup(resp.text, "lxml")
+                for chrome in soup.select("nav, header, footer, script, style"):
+                    chrome.decompose()
+                seen_hrefs: set[str] = set()
                 for a in soup.select("a[href]"):
-                    href = a.get("href", "")
+                    href = (a.get("href") or "").strip()
                     if not href or href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
-                        continue
-                    if href_must_contain and not any(tok in href.lower() for tok in href_must_contain):
                         continue
                     title = clean_text(a.get_text(" ", strip=True))
                     if len(title) < 12 or len(title) > 180:
                         continue
-                    if any(skip in title.lower() for skip in skip_words):
+                    t_low = title.lower()
+                    if any(skip in t_low for skip in skip_words):
                         continue
+                    h_low = href.lower()
+                    url_ok = (
+                        (href_must_contain and any(tok in h_low for tok in href_must_contain))
+                        or any(tok in h_low for tok in ats_tokens)
+                        or is_generic_scientific_title(t_low)
+                        or bool(find_matches(t_low, CORE_KEYWORDS))
+                    )
+                    if not url_ok:
+                        continue
+                    full_url = urljoin(page_url, href)
+                    if full_url in seen_hrefs:
+                        continue
+                    seen_hrefs.add(full_url)
                     parent_text = clean_text(a.parent.get_text(" ", strip=True)) if a.parent else title
                     results.append(
                         {
@@ -439,7 +469,7 @@ def fetch_html_portal(
                             "organization": name,
                             "location": country,
                             "description": parent_text,
-                            "url": urljoin(page_url, href),
+                            "url": full_url,
                             "published_at": "",
                             "source": name,
                             "_force_europe": force_europe,
