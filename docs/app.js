@@ -83,8 +83,8 @@ function renderEuropeMap() {
   if (!window.L || !els.euMap || !els.mapPanel.open) return;
   if (!mapInstance) {
     mapInstance = L.map(els.euMap, { scrollWheelZoom: false }).setView([51.5, 9.5], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 12,
     }).addTo(mapInstance);
     mapMarkersLayer = L.layerGroup().addTo(mapInstance);

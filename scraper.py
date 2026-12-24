@@ -1639,6 +1639,8 @@ def run_all_sources() -> dict[str, Any]:
             name = future_map[fut]
             try:
                 items = fut.result()
+                for it in items:
+                    it["_task_name"] = name
                 raw_items.extend(items)
                 source_stats[name] = {"raw": len(items), "kept": 0, "status": "ok"}
                 logger.info("[%s] Fetched %d raw items", name, len(items))
@@ -1672,9 +1674,9 @@ def run_all_sources() -> dict[str, Any]:
             seen_title_org.add(title_org_key)
             classified["first_seen_at"] = prev_first_seen.get(classified["id"], now_iso)
             jobs.append(classified)
-            src = classified["source"]
-            if src in source_stats:
-                source_stats[src]["kept"] += 1
+            task_key = raw.get("_task_name") or classified["source"]
+            if task_key in source_stats:
+                source_stats[task_key]["kept"] += 1
         elif is_generic_scientific_title(title.lower()) and len(deep_candidates) < MAX_DEEP_CHECKS:
             deep_candidates.append(raw)
 
@@ -1702,9 +1704,9 @@ def run_all_sources() -> dict[str, Any]:
                 seen_title_org.add(title_org_key)
                 classified["first_seen_at"] = prev_first_seen.get(classified["id"], now_iso)
                 jobs.append(classified)
-                src = classified["source"]
-                if src in source_stats:
-                    source_stats[src]["kept"] += 1
+                task_key = raw.get("_task_name") or classified["source"]
+                if task_key in source_stats:
+                    source_stats[task_key]["kept"] += 1
 
     # Sort: newest first, then highest relevance score
     jobs.sort(key=lambda j: (j["published_at"], j.get("score", 0)), reverse=True)
