@@ -1,8 +1,385 @@
 {
-  "updated_at": null,
-  "total_count": 0,
-  "core_count": 0,
-  "related_count": 0,
-  "source_stats": {},
-  "jobs": []
+  "updated_at": "2026-12-24T19:48:29Z",
+  "schedule_utc_hours": [
+    6,
+    18
+  ],
+  "total_count": 18,
+  "core_count": 3,
+  "related_count": 15,
+  "source_stats": {
+    "THEunijobs": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "WiseOceans": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Science Careers": {
+      "raw": 17,
+      "kept": 0,
+      "status": "ok"
+    },
+    "CMCC (Italy)": {
+      "raw": 9,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EURAXESS": {
+      "raw": 60,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EarthWorks-Jobs": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Mercator Ocean (FR)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "AWI (Germany)": {
+      "raw": 11,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Adzuna": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Nature Careers": {
+      "raw": 64,
+      "kept": 6,
+      "status": "ok"
+    },
+    "Remotive": {
+      "raw": 60,
+      "kept": 0,
+      "status": "ok"
+    },
+    "GEOMAR (Germany)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Jobs.ac.uk": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EuroMarine": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "ConservationCareers": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Arbeitnow": {
+      "raw": 900,
+      "kept": 8,
+      "status": "ok"
+    }
+  },
+  "jobs": [
+    {
+      "id": "a2bffb6367a0",
+      "title": "Career and prospects",
+      "organization": "AWI",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "marine science"
+      ],
+      "source": "AWI",
+      "published_at": "2026-12-24",
+      "url": "https://www.awi.de/en/work-study/postdocs/career-and-prospects.html",
+      "summary": "Career and prospects"
+    },
+    {
+      "id": "f5d1a1a092ee",
+      "title": "How to apply",
+      "organization": "AWI",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "marine science"
+      ],
+      "source": "AWI",
+      "published_at": "2026-12-24",
+      "url": "https://www.awi.de/en/work-study/jobs/how-to-apply.html",
+      "summary": "How to apply"
+    },
+    {
+      "id": "51b8fed5815f",
+      "title": "job vacancies",
+      "organization": "AWI",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "marine science"
+      ],
+      "source": "AWI",
+      "published_at": "2026-12-24",
+      "url": "https://www.awi.de/en/work-study/jobs/job-offer.html",
+      "summary": "On these webpages, you will find all current job vacancies of the Alfred Wegener Institute at our various locations, as well as advice for your application with us."
+    },
+    {
+      "id": "98903b2a4acc",
+      "title": "INSPIRES PhD positions",
+      "organization": "AWI",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "matched_keywords": [
+        "marine science"
+      ],
+      "source": "AWI",
+      "published_at": "2026-12-24",
+      "url": "https://www.awi.de/en/work-study/jobs/job-offer/inspires.html#c71334",
+      "summary": "Job vacancies INSPIRES PhD positions"
+    },
+    {
+      "id": "4157a3e5e7ac",
+      "title": "Full Stack Engineer",
+      "organization": "Spruce",
+      "location": "London",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "geospatial"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-24",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/spruce/full-stack-engineer-london-402507",
+      "summary": "Getting homes off fossil fuels means fitting millions of heat pumps, solar panels and batteries, and every one has to be designed, sold and fitted by an installer. The assets themselves already work brilliantly, but getting them into homes …"
+    },
+    {
+      "id": "95bafcbe3974",
+      "title": "Product Engineer",
+      "organization": "Spruce",
+      "location": "London",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "geospatial"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-24",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/spruce/product-engineer-london-13069",
+      "summary": "Getting homes off fossil fuels means fitting millions of heat pumps, solar panels and batteries, and every one has to be designed, sold and fitted by an installer. The assets themselves already work brilliantly, but getting them into homes …"
+    },
+    {
+      "id": "580546914ca7",
+      "title": "Senior Stack Scientist",
+      "organization": "Eh Energy",
+      "location": "Nyon",
+      "country": "Europe",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "climate change"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-24",
+      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/senior-stack-scientist-nyon-425400",
+      "summary": "Senior Stack Scientist About EH Energy Engineering EH Energy develops fuel cell technology for heavy-duty mobility and large-scale stationary power. Our redesigned fuel cell is more compact, has higher power density and costs less to produc…"
+    },
+    {
+      "id": "1005e0546747",
+      "title": "Functional Safety Engineer",
+      "organization": "Eh Energy",
+      "location": "Nyon",
+      "country": "Europe",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "climate change"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-24",
+      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/functional-safety-engineer-nyon-94433",
+      "summary": "About EH Energy Engineering EH Energy is developing cutting-edge fuel cell technology for heavy duty mobility and large-scale stationary power applications. Our uniquely redesigned product is a significantly more compact fuel cell with high…"
+    },
+    {
+      "id": "e701ad6ba92c",
+      "title": "Senior Control Engineer",
+      "organization": "Eh Energy",
+      "location": "Nyon",
+      "country": "Europe",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "climate change"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-24",
+      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/senior-control-engineer-nyon-395746",
+      "summary": "About EH Energy EH Energy is developing cutting-edge fuel cell technology for heavy duty mobility and large-scale stationary power applications. Our uniquely redesigned product is a significantly more compact fuel cell with high power densi…"
+    },
+    {
+      "id": "dd22660b609a",
+      "title": "Design Mechanical Engineer",
+      "organization": "Eh Energy",
+      "location": "Nyon",
+      "country": "Switzerland",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "climate change"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-24",
+      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/design-mechanical-engineer-nyon-319411",
+      "summary": "About EH Group Engineering EHG is developing cutting-edge fuel cell technology for heavy duty mobility and large-scale stationary power applications. Our uniquely redesigned product is a significantly more compact fuel cell with high power …"
+    },
+    {
+      "id": "a03f43f5efbd",
+      "title": "(Senior) Accountmanager Overheid – New Business",
+      "organization": "Cyclomedia Technology",
+      "location": "Zaltbommel, Gelderland, Netherlands",
+      "country": "Netherlands",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "geospatial"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-23",
+      "url": "https://www.arbeitnow.nl/jobs/companies/cyclomedia-technology/senior-accountmanager-overheid-new-business-zaltbommel-237213",
+      "summary": "Cyclomedia heeft een sterke positie bij de Nederlandse overheid. Vrijwel alle Nederlandse overheidsorganisaties gebruiken onze beelddata in tal van werkprocessen. Als Senior Accountmanager Overheid gebruik je die positie om nieuwe opdrachte…"
+    },
+    {
+      "id": "c1ccf7d09335",
+      "title": "Senior Document Manager (m/f/d)",
+      "organization": "TIS GmbH",
+      "location": "Charlottenburg, Berlin, Germany",
+      "country": "Germany",
+      "role_type": "internship",
+      "tier": "related",
+      "matched_keywords": [
+        "offshore wind"
+      ],
+      "source": "Arbeitnow",
+      "published_at": "2026-12-23",
+      "url": "https://www.arbeitnow.com/jobs/companies/tis-gmbh/senior-document-manager-charlottenburg-312747",
+      "summary": "We’re Hiring: Senior Document Manager (m/f/d) Offshore Wind | Onshore & Offshore Projects | Permanent Position T.I.S. GmbH has been a specialised consulting and service company in offshore wind energy for over 20 years . We support internat…"
+    },
+    {
+      "id": "92e5f01f8e65",
+      "title": "Aarhus University (AU): PhD Scholarship in hyperspectral and fluorescence imaging of benthic fauna and flora at shallow a...",
+      "organization": "Nature Careers",
+      "location": "Denmark",
+      "country": "Denmark",
+      "role_type": "internship",
+      "tier": "core",
+      "matched_keywords": [
+        "benthic"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-17",
+      "url": "https://www.nature.com/naturecareers/job/12867858/phd-scholarship-in-hyperspectral-and-fluorescence-imaging-of-benthic-fauna-and-flora-at-shallow-a-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Competitive: Aarhus University (AU): The PhD student will join an international team in BlueOcean, an EU-funded Marie Skłodowska-Curie Doctoral Network Roskilde (By), Region Sjælland (DK)"
+    },
+    {
+      "id": "34a34864cbe3",
+      "title": "Helmholtz Association of German Research Centres: Bachelors Thesis Project in Marine Biology – Transgenerational effects of climate change stress...",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "internship",
+      "tier": "core",
+      "matched_keywords": [
+        "climate change",
+        "marine biology"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-09",
+      "url": "https://www.nature.com/naturecareers/job/12867636/bachelors-thesis-project-in-marine-biology-transgenerational-effects-of-climate-change-stress-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Diploma & Master Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:Bachelors Thesis Pr Helgoland"
+    },
+    {
+      "id": "cf893512eaad",
+      "title": "Helmholtz Association of German Research Centres: Doctoral researcher (f_m_x) – Seismic hazard and climate change: tectonics, hydrological loadin...",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "matched_keywords": [
+        "climate change"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-03",
+      "url": "https://www.nature.com/naturecareers/job/12867457/doctoral-researcher-f_m_x-seismic-hazard-and-climate-change-tectonics-hydrological-loadin-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:PHD Thesis Job description:The GFZ Helmholtz Centre for Geosciences is one of the world's leading institutions in the field of geosc Potsdam"
+    },
+    {
+      "id": "76ef62ef9cac",
+      "title": "Helmholtz Association of German Research Centres: PhD position on marine chronobiology and zooplankton (f/x/d/m)",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "matched_keywords": [
+        "plankton",
+        "zooplankton"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-11-16",
+      "url": "https://www.nature.com/naturecareers/job/12866965/phd-position-on-marine-chronobiology-and-zooplankton-f-x-d-m-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:PHD Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:PhD position on marine chronobio Bremerhaven"
+    },
+    {
+      "id": "b112d167b143",
+      "title": "Helmholtz Association of German Research Centres: University Professorship (W3) „Computational Methods in Atmospheric Science”",
+      "organization": "Nature Careers",
+      "location": "Europe / International",
+      "country": "Europe / International",
+      "role_type": "job",
+      "tier": "related",
+      "matched_keywords": [
+        "atmospheric science"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-11-16",
+      "url": "https://www.nature.com/naturecareers/job/12867282/university-professorship-w3-computational-methods-in-atmospheric-science-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Other Starting date:27.11.2026 Job description:Your ambition is advancing efficient and reliable weather forecasting and Karlsruhe"
+    },
+    {
+      "id": "0c43c881de47",
+      "title": "Helmholtz Association of German Research Centres: Master thesis: Effects of Microplastics on Microbial Communities in Arctic Deep-Sea Sediments",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "internship",
+      "tier": "related",
+      "matched_keywords": [
+        "arctic",
+        "microplastics"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-11-05",
+      "url": "https://www.nature.com/naturecareers/job/12866471/master-thesis-effects-of-microplastics-on-microbial-communities-in-arctic-deep-sea-sediments/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Diploma & Master Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:Master thesis: Effe Germany"
+    }
+  ]
 }
