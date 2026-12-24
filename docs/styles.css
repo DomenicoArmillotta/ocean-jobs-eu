@@ -536,6 +536,63 @@ select:focus { border-color: var(--accent); }
 .badge-internship { background: var(--intern-bg); color: var(--intern); }
 .badge-phd { background: var(--phd-bg); color: var(--phd); }
 .badge-job { background: rgba(56, 189, 248, 0.13); color: var(--accent); }
+.badge-new {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #031510;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-score {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.badge-score.high { color: #34d399; border-color: rgba(52, 211, 153, 0.4); background: rgba(16, 185, 129, 0.1); }
+.badge-score.mid { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.08); }
+
+/* Mini-CRM Controls */
+.crm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.crm-select {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+}
+.crm-select.st-review { border-color: #fbbf24; color: #fbbf24; }
+.crm-select.st-sent { border-color: #22c55e; color: #4ade80; background: rgba(34, 197, 94, 0.1); }
+.crm-select.st-interview { border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+.crm-select.st-rejected { border-color: #f87171; color: #f87171; background: rgba(248, 113, 113, 0.08); }
+.crm-note {
+  flex: 1;
+  min-width: 150px;
+  font-size: 0.76rem;
+  font-family: inherit;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+.crm-note:focus { border-color: var(--accent); }
+.job-card.crm-sent { border-color: rgba(34, 197, 94, 0.4); }
+.job-card.crm-interview { border-color: rgba(56, 189, 248, 0.55); }
+.job-card.crm-rejected { opacity: 0.7; }
 .badge-source {
   margin-left: auto;
   font-family: "JetBrains Mono", monospace;

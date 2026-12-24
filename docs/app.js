@@ -2,7 +2,7 @@
 
 const STORAGE_SAVED = "oceanjobs_saved_ids_v1";
 const STORAGE_HIDDEN = "oceanjobs_hidden_ids_v1";
-const STORAGE_APPLIED = "oceanjobs_applied_ids_v1";
+const STORAGE_CRM = "oceanjobs_crm_v1";
 const STORAGE_THEME = "oceanjobs_theme_v1";
 const STORAGE_GH_TOKEN = "oceanjobs_gh_pat_v1";
 
@@ -12,7 +12,7 @@ const state = {
   jobs: [],
   saved: new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]")),
   hidden: new Set(JSON.parse(localStorage.getItem(STORAGE_HIDDEN) || "[]")),
-  applied: new Set(JSON.parse(localStorage.getItem(STORAGE_APPLIED) || "[]")),
+  crm: JSON.parse(localStorage.getItem(STORAGE_CRM) || "{}"),
   updatedAt: null,
   scheduleHours: [6, 18],
   search: "",
@@ -21,7 +21,7 @@ const state = {
   country: "all",
   source: "all",
   days: "all",
-  sort: "newest",
+  sort: "score",
   tab: "all",
 };
 
@@ -44,8 +44,10 @@ const els = {
   date: document.getElementById("date-filter"),
   sort: document.getElementById("sort-select"),
   tabAll: document.getElementById("tab-all"),
+  tabNew: document.getElementById("tab-new"),
   tabSaved: document.getElementById("tab-saved"),
   tabApplied: document.getElementById("tab-applied"),
+  tabNewCount: document.getElementById("tab-new-count"),
   tabSavedCount: document.getElementById("tab-saved-count"),
   tabAppliedCount: document.getElementById("tab-applied-count"),
   resetHidden: document.getElementById("reset-hidden"),
@@ -58,7 +60,17 @@ const els = {
 function persistSets() {
   localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
   localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
-  localStorage.setItem(STORAGE_APPLIED, JSON.stringify([...state.applied]));
+  localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
+}
+
+function isNewJob(job) {
+  const ref = job.first_seen_at || (job.published_at ? job.published_at + "T00:00:00Z" : null);
+  if (!ref) return false;
+  return (Date.now() - new Date(ref).getTime()) <= 48 * 3600 * 1000;
+}
+
+function crmCount() {
+  return Object.values(state.crm).filter((v) => v && v.status && v.status !== "none").length;
 }
 
 function escapeHtml(str) {
@@ -101,26 +113,33 @@ function getFilteredJobs() {
 
   let list = state.jobs.filter((job) => {
     if (state.hidden.has(job.id)) return false;
+    if (state.tab === "new" && !isNewJob(job)) return false;
     if (state.tab === "saved" && !state.saved.has(job.id)) return false;
-    if (state.tab === "applied" && !state.applied.has(job.id)) return false;
-    if (!state.includeRelated && job.tier === "related" && state.tab === "all") return false;
+    if (state.tab === "applied") {
+      const entry = state.crm[job.id];
+      if (!entry || !entry.status || entry.status === "none") return false;
+    }
+    if (!state.includeRelated && job.tier === "related" && (state.tab === "all" || state.tab === "new")) return false;
     if (state.role !== "all" && job.role_type !== state.role) return false;
     if (state.country !== "all" && job.country !== state.country) return false;
     if (state.source !== "all" && job.source !== state.source) return false;
     if (maxDays !== null && daysAgo(job.published_at) > maxDays) return false;
 
     if (q) {
-      const hay = `${job.title} ${job.organization} ${job.location} ${job.country} ${job.summary} ${(job.matched_keywords || []).join(" ")}`.toLowerCase();
+      const note = (state.crm[job.id] && state.crm[job.id].note) || "";
+      const hay = `${job.title} ${job.organization} ${job.location} ${job.country} ${job.summary} ${note} ${(job.matched_keywords || []).join(" ")}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  if (state.sort === "core") {
+  if (state.sort === "score") {
+    list.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.published_at || "").localeCompare(a.published_at || ""));
+  } else if (state.sort === "core") {
     list.sort((a, b) => {
       const tierDiff = (b.tier === "core" ? 1 : 0) - (a.tier === "core" ? 1 : 0);
       if (tierDiff !== 0) return tierDiff;
-      return (b.published_at || "").localeCompare(a.published_at || "");
+      return (b.score || 0) - (a.score || 0);
     });
   } else {
     list.sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""));
@@ -133,13 +152,17 @@ function render() {
   const filtered = getFilteredJobs();
   const relatedCount = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
 
+  const newCount = state.jobs.filter((j) => !state.hidden.has(j.id) && isNewJob(j) && (state.includeRelated || j.tier === "core")).length;
+  const tracked = crmCount();
+
   els.statVisible.textContent = filtered.length;
   els.statCore.textContent = state.jobs.filter((j) => j.tier === "core" && !state.hidden.has(j.id)).length;
   els.statRelated.textContent = relatedCount;
   els.statSaved.textContent = state.saved.size;
-  els.statApplied.textContent = state.applied.size;
+  els.statApplied.textContent = tracked;
+  els.tabNewCount.textContent = newCount;
   els.tabSavedCount.textContent = state.saved.size;
-  els.tabAppliedCount.textContent = state.applied.size;
+  els.tabAppliedCount.textContent = tracked;
 
   if (state.hidden.size > 0) {
     els.resetHidden.classList.remove("hidden");
@@ -165,7 +188,11 @@ function render() {
     .map((job) => {
       const role = roleLabel(job.role_type);
       const isSaved = state.saved.has(job.id);
-      const isApplied = state.applied.has(job.id);
+      const crmEntry = state.crm[job.id] || { status: "none", note: "" };
+      const st = crmEntry.status || "none";
+      const score = job.score || 0;
+      const scoreCls = score >= 75 ? "high" : score >= 45 ? "mid" : "";
+      const newBadge = isNewJob(job) ? '<span class="badge badge-new">NEW</span>' : "";
       const tierBadge =
         job.tier === "core"
           ? '<span class="badge badge-core">Core</span>'
@@ -174,12 +201,16 @@ function render() {
         .slice(0, 5)
         .map((k) => `<span class="kw-chip">${escapeHtml(k)}</span>`)
         .join("");
+      const cardCrmCls = st !== "none" ? `crm-${st}` : "";
+      const selectCls = st !== "none" ? `st-${st}` : "";
 
       return `
-        <article class="job-card ${isApplied ? "is-applied" : ""}" data-id="${escapeHtml(job.id)}">
+        <article class="job-card ${cardCrmCls}" data-id="${escapeHtml(job.id)}">
           <div class="job-badges">
+            ${newBadge}
             ${tierBadge}
             <span class="badge ${role.cls}">${role.text}</span>
+            ${score ? `<span class="badge-score ${scoreCls}">${score}% Match</span>` : ""}
             <span class="badge-source">${escapeHtml(job.source)}</span>
           </div>
           <h2 class="job-title">
@@ -192,12 +223,19 @@ function render() {
           </div>
           ${job.summary ? `<p class="job-summary">${escapeHtml(job.summary)}</p>` : ""}
           ${kws ? `<div class="kw-list">${kws}</div>` : ""}
+          <div class="crm-bar">
+            <select class="crm-select ${selectCls}" data-action="crm-status" data-id="${escapeHtml(job.id)}" aria-label="Application status">
+              <option value="none" ${st === "none" ? "selected" : ""}>Status: None</option>
+              <option value="review" ${st === "review" ? "selected" : ""}>To Review</option>
+              <option value="sent" ${st === "sent" ? "selected" : ""}>✓ CV Sent</option>
+              <option value="interview" ${st === "interview" ? "selected" : ""}>★ Interview</option>
+              <option value="rejected" ${st === "rejected" ? "selected" : ""}>✕ Rejected</option>
+            </select>
+            <input class="crm-note" type="text" data-action="crm-note" data-id="${escapeHtml(job.id)}"
+                   value="${escapeHtml(crmEntry.note || "")}" placeholder="Add note (deadline, contact…)" />
+          </div>
           <div class="job-footer">
             <div class="job-actions">
-              <label class="cv-check ${isApplied ? "applied" : ""}" title="Check if you sent your CV">
-                <input type="checkbox" data-action="applied" data-id="${escapeHtml(job.id)}" ${isApplied ? "checked" : ""} />
-                <span>CV Sent</span>
-              </label>
               <button class="action-btn ${isSaved ? "saved" : ""}" data-action="save" data-id="${escapeHtml(job.id)}" type="button">
                 ${isSaved ? "★ Saved" : "☆ Save"}
               </button>
@@ -367,11 +405,13 @@ function initEvents() {
   const setTab = (tabName) => {
     state.tab = tabName;
     els.tabAll.classList.toggle("active", tabName === "all");
+    els.tabNew.classList.toggle("active", tabName === "new");
     els.tabSaved.classList.toggle("active", tabName === "saved");
     els.tabApplied.classList.toggle("active", tabName === "applied");
     render();
   };
   els.tabAll.addEventListener("click", () => setTab("all"));
+  els.tabNew.addEventListener("click", () => setTab("new"));
   els.tabSaved.addEventListener("click", () => setTab("saved"));
   els.tabApplied.addEventListener("click", () => setTab("applied"));
 
@@ -398,13 +438,22 @@ function initEvents() {
   });
 
   els.container.addEventListener("change", (e) => {
-    const cb = e.target.closest('input[data-action="applied"]');
-    if (!cb) return;
-    const { id } = cb.dataset;
-    if (cb.checked) state.applied.add(id);
-    else state.applied.delete(id);
-    persistSets();
-    render();
+    const sel = e.target.closest('select[data-action="crm-status"]');
+    if (sel) {
+      const { id } = sel.dataset;
+      const prev = state.crm[id] || { status: "none", note: "" };
+      state.crm[id] = { ...prev, status: sel.value };
+      persistSets();
+      render();
+      return;
+    }
+    const noteEl = e.target.closest('input[data-action="crm-note"]');
+    if (noteEl) {
+      const { id } = noteEl.dataset;
+      const prev = state.crm[id] || { status: "none", note: "" };
+      state.crm[id] = { ...prev, note: noteEl.value };
+      persistSets();
+    }
   });
 
   els.container.addEventListener("click", (e) => {

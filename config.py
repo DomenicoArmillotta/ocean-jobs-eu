@@ -1,6 +1,92 @@
-"""Configuration: keywords, European geography, and classification rules."""
+"""Configuration: keywords, blacklist, technical bonus, and European geography."""
 
 from __future__ import annotations
+
+# ---------------------------------------------------------------------------
+# TITLE BLACKLIST — Immediate rejection to eliminate HR / Admin false positives
+# ---------------------------------------------------------------------------
+EXCLUDE_TITLE_KEYWORDS: list[str] = [
+    "human resources",
+    "hr ",
+    " hr",
+    "hr-",
+    "recruiter",
+    "talent acquisition",
+    "people operations",
+    "accountant",
+    "accounting",
+    "bookkeeper",
+    "payroll",
+    "finance manager",
+    "financial controller",
+    "chief financial",
+    "receptionist",
+    "office manager",
+    "administrative assistant",
+    "executive assistant",
+    "personal assistant",
+    "secretary",
+    "procurement",
+    "purchasing",
+    "buyer",
+    "sales ",
+    "account executive",
+    "business development",
+    "marketing manager",
+    "social media manager",
+    "communications officer",
+    "press officer",
+    "public relations",
+    "lawyer",
+    "legal counsel",
+    "paralegal",
+    "attorney",
+    "cleaner",
+    "janitor",
+    "housekeeper",
+    "driver",
+    "chauffeur",
+    "security guard",
+    "cook",
+    "chef",
+    "catering",
+    "waiter",
+    "helpdesk",
+    "it support",
+    "desktop support",
+    "facility manager",
+    "building maintenance",
+    "electrician",
+    "plumber",
+    "carpenter",
+    "nurse",
+    "physician",
+    "pharmacist",
+    "dentist",
+]
+
+# Generic scientific titles that warrant opening the job page for deep keyword check
+GENERIC_SCIENTIFIC_TITLES: list[str] = [
+    "phd",
+    "ph.d",
+    "doctoral",
+    "postdoc",
+    "post-doc",
+    "researcher",
+    "research fellow",
+    "research assistant",
+    "scientist",
+    "intern",
+    "internship",
+    "trainee",
+    "fellowship",
+    "professor",
+    "lecturer",
+    "data scientist",
+    "modeler",
+    "modeller",
+    "engineer",
+]
 
 # ---------------------------------------------------------------------------
 # CORE KEYWORDS (Always included)
@@ -34,6 +120,9 @@ CORE_KEYWORDS: list[str] = [
     "zooplankton",
     "benthic",
     "pelagic",
+    "coral reef",
+    "cetacean",
+    "marine mammal",
     # Carbon Cycle & Biogeochemistry
     "carbon cycle",
     "ocean carbon",
@@ -48,6 +137,7 @@ CORE_KEYWORDS: list[str] = [
     "air-sea interaction",
     "carbon sequestration",
     "carbon budget",
+    "carbon sink",
     # Ocean Modeling
     "ocean modeling",
     "ocean modelling",
@@ -79,7 +169,7 @@ RELATED_KEYWORDS: list[str] = [
     "earth system model",
     "climate science",
     "climate scientist",
-    "climate change",
+    "climate dynamics",
     "atmospheric science",
     "meteorology",
     "cryosphere",
@@ -119,12 +209,31 @@ RELATED_KEYWORDS: list[str] = [
     "environmental modelling",
     "environmental data science",
     "geospatial",
-    "gis marine",
     "hydrology",
     "limnology",
     "water quality",
     "ecotoxicology",
     "microplastics",
+]
+
+# Technical skills that boost relevance score when combined with marine/climate context
+TECH_BONUS_KEYWORDS: list[str] = [
+    "python",
+    "matlab",
+    "netcdf",
+    "fortran",
+    "nemo",
+    "roms",
+    "mitgcm",
+    "cmems",
+    "copernicus",
+    "gis",
+    "qgis",
+    "xarray",
+    "hpc",
+    "data assimilation",
+    "machine learning",
+    "satellite",
 ]
 
 # ---------------------------------------------------------------------------
@@ -173,7 +282,7 @@ PHD_POSTDOC_KEYWORDS: list[str] = [
 EUROPE_COUNTRIES: dict[str, list[str]] = {
     "Italy": ["italy", "italia", "trieste", "bologna", "venice", "venezia", "naples", "napoli", "genoa", "genova", "rome", "roma", "milan", "milano", "pisa", "lecce", "ancona", "palermo", "la spezia", "ispra"],
     "France": ["france", "francia", "toulouse", "brest", "paris", "marseille", "nice", "villefranche", "montpellier", "nantes", "bordeaux", "grenoble", "lyon", "sete", "sète", "roscoff", "banyuls"],
-    "Germany": ["germany", "deutschland", "germania", "kiel", "bremen", "bremerhaven", "hamburg", "rostock", "oldenburg", "berlin", "munich", "münchen", "potsdam", "leipzig", "sylt", "helgoland"],
+    "Germany": ["germany", "deutschland", "germania", "kiel", "bremen", "bremerhaven", "hamburg", "rostock", "oldenburg", "berlin", "munich", "münchen", "potsdam", "leipzig", "sylt", "helgoland", "geesthacht"],
     "United Kingdom": ["united kingdom", "uk", "england", "scotland", "wales", "southampton", "plymouth", "edinburgh", "london", "cambridge", "oxford", "exeter", "norwich", "liverpool", "bangor", "oban", "aberdeen", "bristol", "reading"],
     "Spain": ["spain", "españa", "spagna", "barcelona", "madrid", "vigo", "palma", "mallorca", "cadiz", "cádiz", "malaga", "málaga", "valencia", "bilbao", "santander", "las palmas", "tenerife", "canary"],
     "Norway": ["norway", "norge", "norvegia", "bergen", "tromsø", "tromso", "oslo", "trondheim", "stavanger", "bodø", "bodo", "svalbard"],

@@ -93,7 +93,7 @@
         <strong id="stat-saved" class="stat-value">0</strong>
       </div>
       <div class="stat-card">
-        <span class="stat-label">CV Sent</span>
+        <span class="stat-label">CV Sent / CRM</span>
         <strong id="stat-applied" class="stat-value accent-applied">0</strong>
       </div>
     </section>
@@ -141,6 +141,7 @@
           </select>
 
           <select id="sort-select" aria-label="Sort results">
+            <option value="score">Best Match</option>
             <option value="newest">Newest first</option>
             <option value="core">Core first</option>
           </select>
@@ -150,8 +151,9 @@
       <div class="view-tabs">
         <div class="tab-buttons">
           <button id="tab-all" class="tab-btn active" type="button">All Listings</button>
+          <button id="tab-new" class="tab-btn" type="button">New 48h (<span id="tab-new-count">0</span>)</button>
           <button id="tab-saved" class="tab-btn" type="button">Saved (<span id="tab-saved-count">0</span>)</button>
-          <button id="tab-applied" class="tab-btn" type="button">CV Sent (<span id="tab-applied-count">0</span>)</button>
+          <button id="tab-applied" class="tab-btn" type="button">My Applications (<span id="tab-applied-count">0</span>)</button>
         </div>
         <div class="tab-utils">
           <button id="reset-hidden" class="text-btn hidden" type="button">Restore hidden (<span id="hidden-count">0</span>)</button>

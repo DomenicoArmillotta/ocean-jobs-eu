@@ -1,10 +1,14 @@
 """
-OceanJobs EU — Automated European Oceanography, Marine Biology, Carbon Cycle
+OceanJobs EU — Professional European Oceanography, Marine Biology, Carbon Cycle
 & Ocean Modeling job/internship aggregator.
 
-Fetches from RSS feeds, public JSON APIs, and European marine/research boards,
-deduplicates, classifies (Core vs Related, Internship vs PhD/Postdoc vs Job,
-European country), and writes docs/data/jobs.json for GitHub Pages.
+Features:
+- 25+ European university portals, marine research institutes & science job boards
+- 3-layer anti-false-positive engine:
+    1. Title blacklist (eliminates HR, Finance, Admin, Marketing, Legal, etc.)
+    2. Deep application-page inspection for generic scientific titles
+    3. Relevance Score (0-100) with Core vs Related classification
+- Persistent `first_seen_at` tracking for accurate NEW (48h) badges
 """
 
 from __future__ import annotations
@@ -28,10 +32,13 @@ from bs4 import BeautifulSoup
 from config import (
     CORE_KEYWORDS,
     EUROPE_COUNTRIES,
+    EXCLUDE_TITLE_KEYWORDS,
+    GENERIC_SCIENTIFIC_TITLES,
     INTERNSHIP_KEYWORDS,
     NON_EUROPE_INDICATORS,
     PHD_POSTDOC_KEYWORDS,
     RELATED_KEYWORDS,
+    TECH_BONUS_KEYWORDS,
 )
 
 logging.basicConfig(
@@ -45,11 +52,14 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
-HTTP_TIMEOUT = 20.0
+HTTP_TIMEOUT = 18.0
+DEEP_CHECK_TIMEOUT = 10.0
+MAX_DEEP_CHECKS = 45
+MIN_RELEVANCE_SCORE = 20
 
 
 # ---------------------------------------------------------------------------
-# Helpers: text normalization, date parsing, classification
+# Helpers: text normalization, date parsing, scoring & classification
 # ---------------------------------------------------------------------------
 def clean_text(text: str | None) -> str:
     if not text:
@@ -60,7 +70,6 @@ def clean_text(text: str | None) -> str:
 
 
 def parse_date(raw: str | None) -> str:
-    """Return ISO-8601 UTC date string (YYYY-MM-DD) or today if unparseable."""
     now = datetime.now(timezone.utc)
     if not raw:
         return now.strftime("%Y-%m-%d")
@@ -94,49 +103,116 @@ def find_matches(text_lower: str, keywords: list[str]) -> list[str]:
     found: list[str] = []
     for kw in keywords:
         if len(kw) <= 4:
-            if re.search(rf"\b{re.escape(kw)}\b", text_lower):
-                found.append(kw)
+            if re.search(rf"\b{re.escape(kw.strip())}\b", text_lower):
+                found.append(kw.strip())
         elif kw in text_lower:
-            found.append(kw)
+            found.append(kw.strip())
     return found
 
 
-def detect_country(location: str, full_text: str, force_europe: bool = False) -> tuple[str, bool]:
-    """Return (country_name, is_europe)."""
-    loc_lower = location.lower()
-    text_lower = f"{loc_lower} {full_text[:800].lower()}"
+def is_blacklisted_title(title_lower: str) -> bool:
+    for bad in EXCLUDE_TITLE_KEYWORDS:
+        if len(bad.strip()) <= 3:
+            if re.search(rf"\b{re.escape(bad.strip())}\b", title_lower):
+                return True
+        elif bad in title_lower:
+            return True
+    return False
 
-    # Reject only if explicitly outside Europe
+
+def is_generic_scientific_title(title_lower: str) -> bool:
+    return any(tok in title_lower for tok in GENERIC_SCIENTIFIC_TITLES)
+
+
+def detect_country(location: str, full_text: str, force_europe: bool = False) -> tuple[str, bool]:
+    loc_lower = location.lower()
+    text_lower = f"{loc_lower} {full_text[:900].lower()}"
+
     for non_eu in NON_EUROPE_INDICATORS:
         if re.search(rf"\b{re.escape(non_eu)}\b", loc_lower):
             return ("Outside Europe", False)
 
-    # Check location field against European countries
     for country, aliases in EUROPE_COUNTRIES.items():
         for alias in aliases:
             if re.search(rf"\b{re.escape(alias)}\b", loc_lower):
                 return (country, True)
 
-    # Check full text for European countries
     for country, aliases in EUROPE_COUNTRIES.items():
         for alias in aliases:
             if len(alias) > 2 and re.search(rf"\b{re.escape(alias)}\b", text_lower):
                 return (country, True)
 
-    # Check full text for explicit non-Europe indicators
     for non_eu in NON_EUROPE_INDICATORS:
         if re.search(rf"\b{re.escape(non_eu)}\b", text_lower):
             return ("Outside Europe", False)
 
     if force_europe:
         return ("Europe", True)
-
-    # If no non-EU indicator was found anywhere, keep as Europe / International
     return ("Europe / International", True)
 
 
-def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[str, Any] | None:
-    """Classify a raw job dict. Returns enriched dict or None if irrelevant."""
+def fetch_page_text(url: str) -> str:
+    """Fetch application page text to verify generic scientific titles."""
+    try:
+        with httpx.Client(
+            headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
+            timeout=DEEP_CHECK_TIMEOUT,
+            follow_redirects=True,
+        ) as client:
+            resp = client.get(url)
+            if resp.status_code != 200:
+                return ""
+            soup = BeautifulSoup(resp.text, "lxml")
+            for tag in soup(["script", "style", "nav", "footer", "header"]):
+                tag.decompose()
+            return clean_text(soup.get_text(" ", strip=True))[:4500]
+    except Exception:
+        return ""
+
+
+def compute_score_and_tier(
+    title_lower: str,
+    body_lower: str,
+) -> tuple[int, str | None, list[str]]:
+    """Return (score 0-100, tier 'core'|'related'|None, matched_keywords)."""
+    title_core = find_matches(title_lower, CORE_KEYWORDS)
+    body_core = find_matches(body_lower, CORE_KEYWORDS)
+    title_rel = find_matches(title_lower, RELATED_KEYWORDS)
+    body_rel = find_matches(body_lower, RELATED_KEYWORDS)
+    tech_hits = find_matches(f"{title_lower} {body_lower}", TECH_BONUS_KEYWORDS)
+
+    score = 0
+    score += min(70, len(set(title_core)) * 45)
+    score += min(40, len(set(body_core)) * 16)
+    score += min(35, len(set(title_rel)) * 24)
+    score += min(24, len(set(body_rel)) * 10)
+
+    # Tech bonus only counts if there is at least one domain match
+    has_domain = bool(title_core or body_core or title_rel or body_rel)
+    if has_domain:
+        score += min(20, len(set(tech_hits)) * 5)
+
+    score = min(100, score)
+
+    if title_core or body_core:
+        tier = "core"
+        matched = sorted(set(title_core + body_core + tech_hits))[:6]
+    elif title_rel or body_rel:
+        tier = "related"
+        matched = sorted(set(title_rel + body_rel + tech_hits))[:6]
+    else:
+        tier = None
+        matched = []
+
+    return score, tier, matched
+
+
+def classify_job(
+    raw_job: dict[str, Any],
+    *,
+    deep_text: str = "",
+    force_europe: bool = False,
+) -> dict[str, Any] | None:
     title = clean_text(raw_job.get("title"))
     org = clean_text(raw_job.get("organization")) or "Not specified"
     location = clean_text(raw_job.get("location"))
@@ -144,39 +220,37 @@ def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[st
     url = (raw_job.get("url") or "").strip()
     source = raw_job.get("source", "Unknown")
 
-    if not title or len(title) < 5 or not url or not url.startswith("http"):
+    if not title or len(title) < 6 or not url or not url.startswith("http"):
         return None
 
-    combined_lower = f"{title} {org} {description}".lower()
-    core_hits = find_matches(combined_lower, CORE_KEYWORDS)
-    related_hits = find_matches(combined_lower, RELATED_KEYWORDS)
-
-    if core_hits:
-        tier = "core"
-        matched = sorted(set(core_hits + related_hits))[:6]
-    elif related_hits:
-        tier = "related"
-        matched = sorted(set(related_hits))[:6]
-    elif raw_job.get("always_marine"):
-        tier = "related"
-        matched = ["marine science"]
-    else:
+    title_lower = title.lower()
+    if is_blacklisted_title(title_lower):
         return None
 
-    country, is_eu = detect_country(location, f"{title} {org} {description}", force_europe=force_europe)
+    body_text = f"{org} {description} {deep_text}".strip()
+    body_lower = body_text.lower()
+
+    score, tier, matched = compute_score_and_tier(title_lower, body_lower)
+    if not tier or score < MIN_RELEVANCE_SCORE:
+        return None
+
+    country, is_eu = detect_country(location, f"{title} {body_text}", force_europe=force_europe)
     if not is_eu:
         return None
 
-    title_desc_lower = f"{title} {description[:500]}".lower()
-    if find_matches(title_desc_lower, INTERNSHIP_KEYWORDS):
+    role_hay = f"{title} {description[:500]} {deep_text[:500]}".lower()
+    if find_matches(role_hay, INTERNSHIP_KEYWORDS):
         role_type = "internship"
-    elif find_matches(title_desc_lower, PHD_POSTDOC_KEYWORDS):
+    elif find_matches(role_hay, PHD_POSTDOC_KEYWORDS):
         role_type = "phd_postdoc"
     else:
         role_type = "job"
 
     uid_seed = url.lower().split("?")[0].rstrip("/")
     job_id = hashlib.sha256(uid_seed.encode("utf-8")).hexdigest()[:12]
+
+    summary_src = description if len(description) >= 40 else (deep_text or description)
+    summary = (summary_src[:240] + "…") if len(summary_src) > 240 else summary_src
 
     return {
         "id": job_id,
@@ -186,11 +260,12 @@ def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[st
         "country": country,
         "role_type": role_type,
         "tier": tier,
+        "score": score,
         "matched_keywords": matched,
         "source": source,
         "published_at": parse_date(raw_job.get("published_at")),
         "url": url,
-        "summary": (description[:240] + "…") if len(description) > 240 else description,
+        "summary": summary,
     }
 
 
@@ -210,7 +285,6 @@ def fetch_rss_source(
     urls: list[str],
     *,
     force_europe: bool = False,
-    always_marine: bool = False,
 ) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     with make_client() as client:
@@ -239,7 +313,6 @@ def fetch_rss_source(
                             "url": link,
                             "published_at": published,
                             "source": name,
-                            "always_marine": always_marine,
                             "_force_europe": force_europe,
                         }
                     )
@@ -248,49 +321,62 @@ def fetch_rss_source(
     return results
 
 
-def fetch_institute_links(
+def fetch_html_portal(
     name: str,
-    page_url: str,
+    urls: list[str],
     *,
     country: str,
-    link_selector: str = "a[href]",
     href_must_contain: tuple[str, ...] = (),
-    always_marine: bool = True,
+    force_europe: bool = True,
 ) -> list[dict[str, Any]]:
-    """Generic clean HTML scraper for European marine research institute career pages."""
+    """Clean HTML link extractor for European universities and research institutes."""
     results: list[dict[str, Any]] = []
+    skip_words = (
+        "cookie",
+        "privacy",
+        "login",
+        "sign in",
+        "read more",
+        "apply now",
+        "contact us",
+        "about us",
+        "skip to",
+        "imprint",
+        "sitemap",
+        "accessibility",
+    )
     with make_client() as client:
-        try:
-            resp = client.get(page_url)
-            resp.raise_for_status()
-            soup = BeautifulSoup(resp.text, "lxml")
-            for a in soup.select(link_selector):
-                href = a.get("href", "")
-                if not href or href.startswith("#") or href.startswith("mailto:"):
-                    continue
-                if href_must_contain and not any(tok in href.lower() for tok in href_must_contain):
-                    continue
-                title = clean_text(a.get_text(" ", strip=True))
-                if len(title) < 12 or len(title) > 180:
-                    continue
-                if any(skip in title.lower() for skip in ("cookie", "privacy", "login", "sign in", "read more", "apply now")):
-                    continue
-                parent_text = clean_text(a.parent.get_text(" ", strip=True)) if a.parent else title
-                results.append(
-                    {
-                        "title": title,
-                        "organization": name,
-                        "location": country,
-                        "description": parent_text,
-                        "url": urljoin(page_url, href),
-                        "published_at": "",
-                        "source": name,
-                        "always_marine": always_marine,
-                        "_force_europe": True,
-                    }
-                )
-        except Exception as exc:
-            logger.warning("[%s] Error (%s): %s", name, page_url, exc)
+        for page_url in urls:
+            try:
+                resp = client.get(page_url)
+                resp.raise_for_status()
+                soup = BeautifulSoup(resp.text, "lxml")
+                for a in soup.select("a[href]"):
+                    href = a.get("href", "")
+                    if not href or href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
+                        continue
+                    if href_must_contain and not any(tok in href.lower() for tok in href_must_contain):
+                        continue
+                    title = clean_text(a.get_text(" ", strip=True))
+                    if len(title) < 12 or len(title) > 180:
+                        continue
+                    if any(skip in title.lower() for skip in skip_words):
+                        continue
+                    parent_text = clean_text(a.parent.get_text(" ", strip=True)) if a.parent else title
+                    results.append(
+                        {
+                            "title": title,
+                            "organization": name,
+                            "location": country,
+                            "description": parent_text,
+                            "url": urljoin(page_url, href),
+                            "published_at": "",
+                            "source": name,
+                            "_force_europe": force_europe,
+                        }
+                    )
+            except Exception as exc:
+                logger.warning("[%s] Error (%s): %s", name, page_url, exc)
     return results
 
 
@@ -304,39 +390,13 @@ def fetch_earthworks() -> list[dict[str, Any]]:
         "https://www.earthworks-jobs.com/climat.html",
         "https://www.earthworks-jobs.com/enviro.html",
     ]
-    results: list[dict[str, Any]] = []
-    with make_client() as client:
-        for page_url in urls:
-            try:
-                resp = client.get(page_url)
-                resp.raise_for_status()
-                soup = BeautifulSoup(resp.text, "lxml")
-                for a in soup.select("a[href]"):
-                    href = a.get("href", "")
-                    text = clean_text(a.get_text(" ", strip=True))
-                    if not text or len(text) < 12:
-                        continue
-                    if any(
-                        seg in href
-                        for seg in ("/ocean/", "/marine/", "/climat/", "/enviro/", "/geoscience/")
-                    ) and href.endswith(".html"):
-                        full_url = urljoin(page_url, href)
-                        parent_text = clean_text(a.parent.get_text(" ", strip=True)) if a.parent else text
-                        results.append(
-                            {
-                                "title": text,
-                                "organization": "EarthWorks-Jobs",
-                                "location": parent_text,
-                                "description": parent_text,
-                                "url": full_url,
-                                "published_at": "",
-                                "source": "EarthWorks-Jobs",
-                                "always_marine": "ocean" in page_url or "marine" in page_url,
-                            }
-                        )
-            except Exception as exc:
-                logger.warning("[EarthWorks-Jobs] Error (%s): %s", page_url, exc)
-    return results
+    return fetch_html_portal(
+        "EarthWorks-Jobs",
+        urls,
+        country="",
+        href_must_contain=("/ocean/", "/marine/", "/climat/", "/enviro/", "/geoscience/"),
+        force_europe=False,
+    )
 
 
 def fetch_euraxess() -> list[dict[str, Any]]:
@@ -368,7 +428,7 @@ def fetch_euraxess() -> list[dict[str, Any]]:
                     results.append(
                         {
                             "title": title,
-                            "organization": "EURAXESS Institution",
+                            "organization": "EURAXESS University / Institute",
                             "location": card_text[:200],
                             "description": card_text,
                             "url": urljoin("https://euraxess.ec.europa.eu", href),
@@ -407,7 +467,6 @@ def fetch_wiseoceans() -> list[dict[str, Any]]:
                         "url": urljoin(url, link_el.get("href", "")),
                         "published_at": "",
                         "source": "WiseOceans",
-                        "always_marine": True,
                     }
                 )
         except Exception as exc:
@@ -515,14 +574,69 @@ def fetch_adzuna() -> list[dict[str, Any]]:
     return results
 
 
+def load_previous_first_seen() -> dict[str, str]:
+    if not OUTPUT_PATH.exists():
+        return {}
+    try:
+        prev = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        return {
+            j["id"]: j.get("first_seen_at") or prev.get("updated_at", "")
+            for j in prev.get("jobs", [])
+            if j.get("id")
+        }
+    except Exception:
+        return {}
+
+
 # ---------------------------------------------------------------------------
 # Main orchestrator
 # ---------------------------------------------------------------------------
 def run_all_sources() -> dict[str, Any]:
     tasks = {
-        "EarthWorks-Jobs": fetch_earthworks,
+        # --- European University Meta-Portals (cover hundreds of universities) ---
         "EURAXESS": fetch_euraxess,
-        "WiseOceans": fetch_wiseoceans,
+        "AcademicPositions": lambda: fetch_html_portal(
+            "AcademicPositions",
+            [
+                "https://academicpositions.com/find-jobs/oceanography",
+                "https://academicpositions.com/find-jobs/marine-biology",
+                "https://academicpositions.com/find-jobs/climate-science",
+                "https://academicpositions.com/find-jobs/biogeochemistry",
+            ],
+            country="Europe",
+            href_must_contain=("/ad/",),
+        ),
+        "EuroScienceJobs": lambda: fetch_html_portal(
+            "EuroScienceJobs",
+            [
+                "https://www.eurosciencejobs.com/jobs/environmental",
+                "https://www.eurosciencejobs.com/jobs/earth_science",
+                "https://www.eurosciencejobs.com/jobs/biology",
+            ],
+            country="Europe",
+            href_must_contain=("/job_display/",),
+        ),
+        "AcademicTransfer (NL)": lambda: fetch_html_portal(
+            "AcademicTransfer",
+            [
+                "https://www.academictransfer.com/en/jobs/?q=oceanography",
+                "https://www.academictransfer.com/en/jobs/?q=marine",
+                "https://www.academictransfer.com/en/jobs/?q=climate",
+                "https://www.academictransfer.com/en/jobs/?q=carbon",
+            ],
+            country="Netherlands",
+            href_must_contain=("/en/jobs/",),
+        ),
+        "Jobbnorge (NO)": lambda: fetch_html_portal(
+            "Jobbnorge",
+            [
+                "https://www.jobbnorge.no/en/available-jobs?q=oceanography",
+                "https://www.jobbnorge.no/en/available-jobs?q=marine",
+                "https://www.jobbnorge.no/en/available-jobs?q=climate",
+            ],
+            country="Norway",
+            href_must_contain=("/available-jobs/job/",),
+        ),
         "Jobs.ac.uk": lambda: fetch_rss_source(
             "Jobs.ac.uk",
             [
@@ -531,6 +645,14 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.jobs.ac.uk/jobs/biological-sciences/?format=rss",
             ],
             force_europe=True,
+        ),
+        "THEunijobs": lambda: fetch_rss_source(
+            "THEunijobs",
+            [
+                "https://www.timeshighereducation.com/unijobs/jobsrss/?Keywords=oceanography",
+                "https://www.timeshighereducation.com/unijobs/jobsrss/?Keywords=marine",
+                "https://www.timeshighereducation.com/unijobs/jobsrss/?Keywords=climate",
+            ],
         ),
         "Nature Careers": lambda: fetch_rss_source(
             "Nature Careers",
@@ -549,54 +671,106 @@ def run_all_sources() -> dict[str, Any]:
                 "https://jobs.sciencecareers.org/jobsrss/?Keywords=carbon+cycle",
             ],
         ),
-        "THEunijobs": lambda: fetch_rss_source(
-            "THEunijobs",
-            [
-                "https://www.timeshighereducation.com/unijobs/jobsrss/?Keywords=oceanography",
-                "https://www.timeshighereducation.com/unijobs/jobsrss/?Keywords=marine",
-            ],
-        ),
-        "CMCC (Italy)": lambda: fetch_institute_links(
+        # --- Top European Marine Research Institutes ---
+        "CMCC (Italy)": lambda: fetch_html_portal(
             "CMCC",
-            "https://www.cmcc.it/jobs",
+            ["https://www.cmcc.it/jobs"],
             country="Italy",
-            href_must_contain=("/jobs/", "job", "position", "fellow", "research"),
-            always_marine=False,
+            href_must_contain=("/jobs/", "position", "fellow", "research"),
         ),
-        "Mercator Ocean (FR)": lambda: fetch_institute_links(
+        "OGS (Italy)": lambda: fetch_html_portal(
+            "OGS",
+            ["https://www.ogs.it/en/concorsi", "https://www.ogs.it/it/concorsi"],
+            country="Italy",
+            href_must_contain=("concors", "bando", "call", "job"),
+        ),
+        "SZN Anton Dohrn (Italy)": lambda: fetch_html_portal(
+            "SZN Anton Dohrn",
+            ["https://www.szn.it/index.php/en/bandi-e-concorsi"],
+            country="Italy",
+            href_must_contain=("bandi", "concors", "call", "assegni"),
+        ),
+        "Mercator Ocean (FR)": lambda: fetch_html_portal(
             "Mercator Ocean",
-            "https://www.mercator-ocean.eu/en/jobs/",
+            ["https://www.mercator-ocean.eu/en/jobs/"],
             country="France",
             href_must_contain=("job", "career", "offer", "mercator"),
-            always_marine=True,
         ),
-        "AWI (Germany)": lambda: fetch_institute_links(
+        "Ifremer (FR)": lambda: fetch_html_portal(
+            "Ifremer",
+            ["https://www.ifremer.fr/en/careers/job-offers"],
+            country="France",
+            href_must_contain=("job", "offer", "career", "offre"),
+        ),
+        "AWI (Germany)": lambda: fetch_html_portal(
             "AWI",
-            "https://www.awi.de/en/work-study/jobs.html",
+            ["https://www.awi.de/en/work-study/jobs.html"],
             country="Germany",
             href_must_contain=("job", "career", "stellenausschreibung", "detail"),
-            always_marine=True,
         ),
-        "GEOMAR (Germany)": lambda: fetch_institute_links(
+        "GEOMAR (Germany)": lambda: fetch_html_portal(
             "GEOMAR",
-            "https://www.geomar.de/en/centre/jobs",
+            ["https://www.geomar.de/en/centre/jobs"],
             country="Germany",
             href_must_contain=("job", "career", "vacancy", "detail"),
-            always_marine=True,
         ),
-        "EuroMarine": lambda: fetch_institute_links(
+        "MARUM Bremen (DE)": lambda: fetch_html_portal(
+            "MARUM",
+            ["https://www.marum.de/en/About-us/Jobs.html"],
+            country="Germany",
+            href_must_contain=("job", "stelle", "phd", "postdoc", "career"),
+        ),
+        "Hereon (Germany)": lambda: fetch_html_portal(
+            "Hereon",
+            ["https://www.hereon.de/career/vacancies/index.php.en"],
+            country="Germany",
+            href_must_contain=("vacanc", "job", "career", "detail"),
+        ),
+        "NOC (UK)": lambda: fetch_html_portal(
+            "NOC",
+            ["https://noc.ac.uk/working-at-noc/vacancies"],
+            country="United Kingdom",
+            href_must_contain=("vacanc", "job", "career"),
+        ),
+        "PML (UK)": lambda: fetch_html_portal(
+            "PML",
+            ["https://pml.ac.uk/about/careers/"],
+            country="United Kingdom",
+            href_must_contain=("career", "job", "vacanc"),
+        ),
+        "BAS (UK)": lambda: fetch_html_portal(
+            "BAS",
+            ["https://www.bas.ac.uk/jobs/vacancies/"],
+            country="United Kingdom",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "NIOZ (Netherlands)": lambda: fetch_html_portal(
+            "NIOZ",
+            ["https://www.nioz.nl/en/about/working-at-nioz/vacancies"],
+            country="Netherlands",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "VLIZ (Belgium)": lambda: fetch_html_portal(
+            "VLIZ",
+            ["https://www.vliz.be/en/vacancies"],
+            country="Belgium",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "EuroMarine": lambda: fetch_html_portal(
             "EuroMarine",
-            "https://www.euromarinenetwork.eu/opportunities",
+            ["https://www.euromarinenetwork.eu/opportunities"],
             country="Europe",
             href_must_contain=("opportunit", "job", "call", "phd", "postdoc"),
-            always_marine=True,
         ),
-        "ConservationCareers": lambda: fetch_institute_links(
+        # --- Specialized Marine Boards & Corporate Aggregators ---
+        "EarthWorks-Jobs": fetch_earthworks,
+        "WiseOceans": fetch_wiseoceans,
+        "ConservationCareers": lambda: fetch_html_portal(
             "ConservationCareers",
-            "https://www.conservation-careers.com/job-category/marine-conservation-jobs/",
+            ["https://www.conservation-careers.com/job-category/marine-conservation-jobs/"],
             country="",
             href_must_contain=("/job/",),
-            always_marine=True,
+            force_europe=False,
         ),
         "Arbeitnow": fetch_arbeitnow,
         "Remotive": fetch_remotive,
@@ -606,7 +780,7 @@ def run_all_sources() -> dict[str, Any]:
     raw_items: list[dict[str, Any]] = []
     source_stats: dict[str, dict[str, Any]] = {}
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=10) as pool:
         future_map = {pool.submit(fn): name for name, fn in tasks.items()}
         for fut in as_completed(future_map):
             name = future_map[fut]
@@ -619,28 +793,71 @@ def run_all_sources() -> dict[str, Any]:
                 logger.error("[%s] Failed: %s", name, exc)
                 source_stats[name] = {"raw": 0, "kept": 0, "status": "error"}
 
+    # Pass 1: Fast classification + collect candidates that need deep page inspection
+    prev_first_seen = load_previous_first_seen()
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     seen_ids: set[str] = set()
     seen_title_org: set[str] = set()
     jobs: list[dict[str, Any]] = []
+    deep_candidates: list[dict[str, Any]] = []
 
     for raw in raw_items:
-        classified = classify_job(raw, force_europe=bool(raw.get("_force_europe")))
-        if not classified:
+        title = clean_text(raw.get("title"))
+        url = (raw.get("url") or "").strip()
+        if not title or not url or not url.startswith("http"):
             continue
-        title_org_key = re.sub(r"\W+", "", f"{classified['title']}{classified['organization']}".lower())
-        if classified["id"] in seen_ids or title_org_key in seen_title_org:
+        if is_blacklisted_title(title.lower()):
             continue
-        seen_ids.add(classified["id"])
-        seen_title_org.add(title_org_key)
-        jobs.append(classified)
-        src = classified["source"]
-        if src in source_stats:
-            source_stats[src]["kept"] += 1
 
-    jobs.sort(key=lambda j: (j["published_at"], 1 if j["tier"] == "core" else 0), reverse=True)
+        classified = classify_job(raw, force_europe=bool(raw.get("_force_europe")))
+        if classified:
+            title_org_key = re.sub(r"\W+", "", f"{classified['title']}{classified['organization']}".lower())
+            if classified["id"] in seen_ids or title_org_key in seen_title_org:
+                continue
+            seen_ids.add(classified["id"])
+            seen_title_org.add(title_org_key)
+            classified["first_seen_at"] = prev_first_seen.get(classified["id"], now_iso)
+            jobs.append(classified)
+            src = classified["source"]
+            if src in source_stats:
+                source_stats[src]["kept"] += 1
+        elif is_generic_scientific_title(title.lower()) and len(deep_candidates) < MAX_DEEP_CHECKS:
+            deep_candidates.append(raw)
+
+    # Pass 2: Deep-check application pages for generic scientific titles
+    if deep_candidates:
+        logger.info("Deep-checking %d generic scientific listings…", len(deep_candidates))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            deep_futs = {pool.submit(fetch_page_text, r["url"]): r for r in deep_candidates}
+            for fut in as_completed(deep_futs):
+                raw = deep_futs[fut]
+                page_text = fut.result()
+                if not page_text:
+                    continue
+                classified = classify_job(
+                    raw,
+                    deep_text=page_text,
+                    force_europe=bool(raw.get("_force_europe")),
+                )
+                if not classified:
+                    continue
+                title_org_key = re.sub(r"\W+", "", f"{classified['title']}{classified['organization']}".lower())
+                if classified["id"] in seen_ids or title_org_key in seen_title_org:
+                    continue
+                seen_ids.add(classified["id"])
+                seen_title_org.add(title_org_key)
+                classified["first_seen_at"] = prev_first_seen.get(classified["id"], now_iso)
+                jobs.append(classified)
+                src = classified["source"]
+                if src in source_stats:
+                    source_stats[src]["kept"] += 1
+
+    # Sort: newest first, then highest relevance score
+    jobs.sort(key=lambda j: (j["published_at"], j.get("score", 0)), reverse=True)
 
     payload = {
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_at": now_iso,
         "schedule_utc_hours": [6, 18],
         "total_count": len(jobs),
         "core_count": sum(1 for j in jobs if j["tier"] == "core"),
