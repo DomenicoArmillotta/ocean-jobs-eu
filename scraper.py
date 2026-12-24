@@ -469,7 +469,7 @@ def extract_links_from_html(
         "apply", "recruit", ".pdf",
     )
     non_job_url_tokens = (
-        "/science/", "/labs", "/research/", "/news/", "/publications",
+        "/science/", "/labs", "/news/", "/publications",
         "/people/", "/staff/", "/department", "/projects/", "/events/",
         "/blog/", "/press/", "/wiki/", "/about-us/history", "/contact",
         "/imprint", "/privacy", "/cookie", "/sitemap",
@@ -491,7 +491,11 @@ def extract_links_from_html(
         if not href or href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
             continue
         h_low = href.lower()
-        if any(bad in h_low for bad in non_job_url_tokens):
+        has_job_url = (
+            (href_must_contain and any(tok in h_low for tok in href_must_contain))
+            or any(tok in h_low for tok in ats_tokens)
+        )
+        if any(bad in h_low for bad in non_job_url_tokens) and not has_job_url:
             continue
         title = clean_text(a.get_text(" ", strip=True))
         if len(title) < 12 or len(title) > 180:
@@ -499,10 +503,6 @@ def extract_links_from_html(
         t_low = title.lower()
         if any(skip in t_low for skip in skip_words):
             continue
-        has_job_url = (
-            (href_must_contain and any(tok in h_low for tok in href_must_contain))
-            or any(tok in h_low for tok in ats_tokens)
-        )
         has_role_word = any(rw in t_low for rw in role_title_words)
         if not (has_job_url or has_role_word):
             continue
@@ -636,49 +636,72 @@ def fetch_earthworks() -> list[dict[str, Any]]:
 
 
 def fetch_euraxess() -> list[dict[str, Any]]:
+    """Fetch EURAXESS & MSCA jobs via numeric /jobs/<id> links + Chrome TLS."""
     queries = [
         "oceanography",
         "marine+biology",
         "carbon+cycle",
         "ocean+modeling",
         "biogeochemistry",
-        "climate+modeling",
         "microplastics",
         "marine+bioinformatics",
         "msca+marine",
         "msca+ocean",
+        "zooplankton",
     ]
     results: list[dict[str, Any]] = []
-    with make_client() as client:
-        for q in queries:
-            url = f"https://euraxess.ec.europa.eu/jobs/search?keywords={q}"
-            try:
-                resp = client.get(url)
-                resp.raise_for_status()
-                soup = BeautifulSoup(resp.text, "lxml")
-                for card in soup.select("article, .ecl-content-item, .views-row"):
-                    link_el = card.select_one("h2 a, h3 a, a[href*='/jobs/']")
-                    if not link_el:
-                        continue
-                    href = link_el.get("href", "")
-                    if "/jobs/search" in href or not href:
-                        continue
-                    title = clean_text(link_el.get_text(" ", strip=True))
-                    card_text = clean_text(card.get_text(" ", strip=True))
-                    results.append(
-                        {
-                            "title": title,
-                            "organization": "EURAXESS University / Institute",
-                            "location": card_text[:200],
-                            "description": card_text,
-                            "url": urljoin("https://euraxess.ec.europa.eu", href),
-                            "published_at": "",
-                            "source": "EURAXESS",
-                            "_force_europe": True,
-                        }
-                    )
-            except Exception as exc:
-                logger.warning("[EURAXESS] Error (%s): %s", q, exc)
+    seen_urls: set[str] = set()
+
+    for q in queries:
+        url = f"https://euraxess.ec.europa.eu/jobs/search?keywords={q}"
+        html, status = fetch_url_text(url, source_name="EURAXESS & MSCA")
+        if not html:
+            continue
+        soup = BeautifulSoup(html, "lxml")
+        q_clean = q.replace("+", " ")
+        found_on_page = 0
+
+        for a in soup.select("a[href]"):
+            href = (a.get("href") or "").strip()
+            if not re.search(r"/jobs/\d+", href):
+                continue
+            full_url = urljoin("https://euraxess.ec.europa.eu", href).split("?")[0]
+            if full_url in seen_urls:
+                continue
+
+            title = clean_text(a.get_text(" ", strip=True))
+            card = a.find_parent(["article", "li", "div"])
+            if len(title) < 10 and card:
+                h = card.select_one("h2, h3, h4, .ecl-content-block__title")
+                if h:
+                    title = clean_text(h.get_text(" ", strip=True))
+            if len(title) < 10 or title.lower() in ("view offer", "read more", "see more", "apply"):
+                continue
+
+            seen_urls.add(full_url)
+            card_text = clean_text(card.get_text(" ", strip=True)) if card else title
+            # Extract organization if EURAXESS shows it, otherwise fallback
+            org = "EURAXESS Institution"
+            if card:
+                org_el = card.select_one(".ecl-content-block__secondary-meta-label, .field--name-field-organisation, .organisation")
+                if org_el:
+                    org = clean_text(org_el.get_text(" ", strip=True)) or org
+
+            results.append(
+                {
+                    "title": title,
+                    "organization": org,
+                    "location": card_text[:250],
+                    "description": f"{card_text} (Matched EURAXESS query: {q_clean})",
+                    "url": full_url,
+                    "published_at": "",
+                    "source": "EURAXESS",
+                    "_force_europe": True,
+                }
+            )
+            found_on_page += 1
+        log_source("EURAXESS & MSCA", f"Query '{q_clean}': extracted {found_on_page} numeric /jobs/<id> listings")
+
     return results
 
 
