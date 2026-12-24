@@ -21,7 +21,7 @@ const state = {
   country: "all",
   source: "all",
   days: "all",
-  sort: "score",
+  sort: "newest",
   tab: "all",
 };
 
@@ -55,6 +55,10 @@ const els = {
   resetFilters: document.getElementById("reset-filters"),
   sourceHealth: document.getElementById("source-health"),
   themeToggle: document.getElementById("theme-toggle"),
+  crmStatsBars: document.getElementById("crm-stats-bars"),
+  crmRate: document.getElementById("crm-rate"),
+  roleStatsBars: document.getElementById("role-stats-bars"),
+  countryStatsBars: document.getElementById("country-stats-bars"),
 };
 
 function persistSets() {
@@ -148,9 +152,72 @@ function getFilteredJobs() {
   return list;
 }
 
+function renderBarRows(items, maxVal) {
+  const denom = Math.max(1, maxVal);
+  return items
+    .map(
+      ({ label, count, cls = "" }) => `
+      <div class="bar-row">
+        <div class="bar-row-top"><span>${escapeHtml(label)}</span><span>${count}</span></div>
+        <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.round((count / denom) * 100)}%"></div></div>
+      </div>`
+    )
+    .join("");
+}
+
+function renderAnalytics() {
+  const entries = Object.values(state.crm);
+  const cReview = entries.filter((e) => e && e.status === "review").length;
+  const cSent = entries.filter((e) => e && e.status === "sent").length;
+  const cInterview = entries.filter((e) => e && e.status === "interview").length;
+  const cRejected = entries.filter((e) => e && e.status === "rejected").length;
+  const maxCrm = Math.max(1, cReview, cSent, cInterview, cRejected);
+
+  els.crmStatsBars.innerHTML = renderBarRows(
+    [
+      { label: "To Review", count: cReview, cls: "fill-review" },
+      { label: "CV Sent", count: cSent, cls: "fill-sent" },
+      { label: "Interview", count: cInterview, cls: "fill-interview" },
+      { label: "Rejected", count: cRejected, cls: "fill-rejected" },
+    ],
+    maxCrm
+  );
+
+  const totalApplied = cSent + cInterview + cRejected;
+  const interviewRate = totalApplied > 0 ? Math.round((cInterview / totalApplied) * 100) : 0;
+  els.crmRate.textContent = `Total applied: ${totalApplied} · Interview rate: ${interviewRate}%`;
+
+  const visiblePool = state.jobs.filter((j) => !state.hidden.has(j.id));
+  const rIntern = visiblePool.filter((j) => j.role_type === "internship").length;
+  const rJob = visiblePool.filter((j) => j.role_type === "job").length;
+  const rPhd = visiblePool.filter((j) => j.role_type === "phd_postdoc").length;
+  els.roleStatsBars.innerHTML = renderBarRows(
+    [
+      { label: "Internship", count: rIntern, cls: "fill-review" },
+      { label: "Job", count: rJob, cls: "" },
+      { label: "PhD / Postdoc", count: rPhd, cls: "fill-core" },
+    ],
+    Math.max(1, rIntern, rJob, rPhd)
+  );
+
+  const countryCounts = {};
+  for (const j of visiblePool) {
+    const c = j.country || "Europe";
+    countryCounts[c] = (countryCounts[c] || 0) + 1;
+  }
+  const topCountries = Object.entries(countryCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([label, count]) => ({ label, count, cls: "fill-core" }));
+  els.countryStatsBars.innerHTML = topCountries.length
+    ? renderBarRows(topCountries, topCountries[0].count)
+    : '<span class="analytics-hint">No data yet</span>';
+}
+
 function render() {
   const filtered = getFilteredJobs();
   const relatedCount = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
+  renderAnalytics();
 
   const newCount = state.jobs.filter((j) => !state.hidden.has(j.id) && isNewJob(j) && (state.includeRelated || j.tier === "core")).length;
   const tracked = crmCount();

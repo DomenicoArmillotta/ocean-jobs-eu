@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -98,6 +98,29 @@
       </div>
     </section>
 
+    <!-- Analytics / Statistics Panel (Collapsible) -->
+    <details class="analytics-panel" id="analytics-panel">
+      <summary class="analytics-summary">
+        <span>📊 Application &amp; Market Statistics</span>
+        <span class="analytics-hint">Click to expand</span>
+      </summary>
+      <div class="analytics-grid">
+        <div class="analytics-box">
+          <h3>My Applications (CRM)</h3>
+          <div id="crm-stats-bars" class="bar-list"></div>
+          <p id="crm-rate" class="analytics-footnote"></p>
+        </div>
+        <div class="analytics-box">
+          <h3>Listings by Role Type</h3>
+          <div id="role-stats-bars" class="bar-list"></div>
+        </div>
+        <div class="analytics-box">
+          <h3>Top EU Countries</h3>
+          <div id="country-stats-bars" class="bar-list"></div>
+        </div>
+      </div>
+    </details>
+
     <!-- Controls Panel -->
     <section class="controls-panel" aria-label="Search filters">
       <div class="controls-top">
@@ -141,7 +164,6 @@
           </select>
 
           <select id="sort-select" aria-label="Sort results">
-            <option value="score">Best Match</option>
             <option value="newest">Newest first</option>
             <option value="core">Core first</option>
           </select>
@@ -175,6 +197,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
