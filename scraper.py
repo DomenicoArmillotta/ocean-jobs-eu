@@ -888,11 +888,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "Jobbnorge (NO)": lambda: fetch_html_portal(
             "Jobbnorge",
-            [
-                "https://www.jobbnorge.no/en/available-jobs?q=oceanography",
-                "https://www.jobbnorge.no/en/available-jobs?q=marine",
-                "https://www.jobbnorge.no/en/available-jobs?q=climate",
-            ],
+            ["https://www.jobbnorge.no/en/available-jobs"],
             country="Norway",
             href_must_contain=("/available-jobs/job/",),
         ),
@@ -947,13 +943,13 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "ILVO (Belgium)": lambda: fetch_html_portal(
             "ILVO",
-            ["https://ilvo.vlaanderen.be/en/vacancies"],
+            ["https://ilvo.vlaanderen.be/nl/vacatures"],
             country="Belgium",
-            href_must_contain=("vacanc", "job"),
+            href_must_contain=("vacat", "job"),
         ),
         "UGent (Belgium)": lambda: fetch_html_portal(
             "UGent",
-            ["https://www.ugent.be/en/work/vacancies"],
+            ["https://jobs.ugent.be/"],
             country="Belgium",
             href_must_contain=("vacanc", "job"),
         ),
@@ -972,13 +968,13 @@ def run_all_sources() -> dict[str, Any]:
         # --- France ---
         "Mercator Ocean (FR)": lambda: fetch_html_portal(
             "Mercator Ocean",
-            ["https://www.mercator-ocean.eu/en/jobs/"],
+            ["https://www.mercator-ocean.eu/en/join-us/"],
             country="France",
             href_must_contain=("job", "career", "offer", "mercator"),
         ),
         "Ifremer (FR)": lambda: fetch_html_portal(
             "Ifremer",
-            ["https://www.ifremer.fr/en/careers/job-offers"],
+            ["https://www.ifremer.fr/en/join-us"],
             country="France",
             href_must_contain=("job", "offer", "career", "offre"),
         ),
@@ -993,7 +989,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "IRD (FR)": lambda: fetch_html_portal(
             "IRD",
-            ["https://www.ird.fr/recrutement"],
+            ["https://www.ird.fr/nous-rejoindre"],
             country="France",
             href_must_contain=("offre", "poste", "job", "recrut"),
         ),
@@ -1006,7 +1002,7 @@ def run_all_sources() -> dict[str, Any]:
         # --- Spain & Portugal ---
         "ICM-CSIC (Spain)": lambda: fetch_html_portal(
             "ICM-CSIC",
-            ["https://www.icm.csic.es/en/jobs"],
+            ["https://www.icm.csic.es/en/calls"],
             country="Spain",
             href_must_contain=("job", "offer", "position", "call"),
         ),
@@ -1049,7 +1045,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "GEOMAR (Germany)": lambda: fetch_html_portal(
             "GEOMAR",
-            ["https://www.geomar.de/en/centre/jobs"],
+            ["https://www.geomar.de/en/about/jobs"],
             country="Germany",
             href_must_contain=("job", "career", "vacancy", "detail"),
         ),
@@ -1091,13 +1087,13 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "NIOZ (Netherlands)": lambda: fetch_html_portal(
             "NIOZ",
-            ["https://www.nioz.nl/en/about/working-at-nioz/vacancies"],
+            ["https://www.nioz.nl/en/about/working-at-nioz"],
             country="Netherlands",
             href_must_contain=("vacanc", "job"),
         ),
         "Deltares (Netherlands)": lambda: fetch_html_portal(
             "Deltares",
-            ["https://www.deltares.nl/en/careers/vacancies"],
+            ["https://www.deltares.nl/en/working-at-deltares"],
             country="Netherlands",
             href_must_contain=("vacanc", "job"),
         ),
@@ -1122,7 +1118,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "SMHI (Sweden)": lambda: fetch_html_portal(
             "SMHI",
-            ["https://www.smhi.se/en/about-smhi/work-with-us"],
+            ["https://www.smhi.se/en/about-smhi/careers"],
             country="Sweden",
             href_must_contain=("job", "vacanc", "position", "varbi"),
         ),
@@ -1172,13 +1168,13 @@ def run_all_sources() -> dict[str, Any]:
         # --- UK, EU Networks, NGOs, Bioinformatics & Marine Companies ---
         "NOC (UK)": lambda: fetch_html_portal(
             "NOC",
-            ["https://noc.ac.uk/working-at-noc/vacancies"],
+            ["https://noc.ac.uk/careers"],
             country="United Kingdom",
             href_must_contain=("vacanc", "job", "career"),
         ),
         "PML (UK)": lambda: fetch_html_portal(
             "PML",
-            ["https://pml.ac.uk/about/careers/"],
+            ["https://pml.ac.uk/careers/"],
             country="United Kingdom",
             href_must_contain=("career", "job", "vacanc"),
         ),
@@ -1214,7 +1210,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "EEA (EU Agency)": lambda: fetch_html_portal(
             "EEA",
-            ["https://www.eea.europa.eu/en/about/who-we-are/jobs"],
+            ["https://www.eea.europa.eu/en/about/careers"],
             country="Denmark",
             href_must_contain=("job", "vacanc", "career"),
         ),
@@ -1452,7 +1448,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "SAMS (UK)": lambda: fetch_html_portal(
             "SAMS",
-            ["https://www.sams.ac.uk/about/vacancies/"],
+            ["https://www.sams.ac.uk/vacancies/"],
             country="United Kingdom",
             href_must_contain=("vacanc", "job"),
         ),
@@ -1535,13 +1531,13 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "Jan De Nul (BE)": lambda: fetch_html_portal(
             "Jan De Nul",
-            ["https://jobs.jandenul.com/en/vacancies"],
+            ["https://jobs.jandenul.com/"],
             country="Belgium",
             href_must_contain=("vacanc", "job"),
         ),
         "DEME (Belgium)": lambda: fetch_html_portal(
             "DEME",
-            ["https://www.deme-group.com/careers/vacancies"],
+            ["https://careers.deme-group.com/"],
             country="Belgium",
             href_must_contain=("vacanc", "job"),
         ),
@@ -1577,7 +1573,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "NatureScot (UK)": lambda: fetch_html_portal(
             "NatureScot",
-            ["https://www.nature.scot/about-us/careers"],
+            ["https://careers.nature.scot/"],
             country="United Kingdom",
             href_must_contain=("career", "job", "vacanc"),
         ),
@@ -1650,7 +1646,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "Univ. of Bergen (NO)": lambda: fetch_html_portal(
             "Univ. of Bergen",
-            ["https://www.uib.no/en/about/84777/vacant-positions-uib"],
+            ["https://www.uib.no/en/about/vacancies"],
             country="Norway",
             href_must_contain=("jobbnorge", "vacan", "job"),
         ),
@@ -1722,7 +1718,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "ULB Brussels (BE)": lambda: fetch_html_portal(
             "ULB Brussels",
-            ["https://www.ulb.be/en/jobs"],
+            ["https://www.ulb.be/en/about-ulb/jobs"],
             country="Belgium",
             href_must_contain=("job", "emploi", "offre"),
         ),
