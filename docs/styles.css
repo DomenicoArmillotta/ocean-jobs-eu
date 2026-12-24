@@ -1,26 +1,26 @@
-/* OceanJobs EU — Pinterest Aesthetic Editorial Forest & Sage Theme */
+/* OceanJobs EU — Editorial Charcoal Dark & Warm Forest Light Theme */
 :root {
-  --bg: #07110d;
-  --bg-elevated: #0d1c16;
-  --bg-card: #11241c;
-  --bg-card-hover: #162e24;
-  --border: rgba(167, 243, 208, 0.12);
-  --border-strong: rgba(52, 211, 153, 0.42);
-  --inner-glow: inset 0 1px 0 rgba(209, 250, 229, 0.07);
-  --text: #f3f7f4;
-  --text-muted: #8fb0a1;
+  --bg: #0b0c0e;
+  --bg-elevated: #121417;
+  --bg-card: #16181c;
+  --bg-card-hover: #1c1f24;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(52, 211, 153, 0.38);
+  --inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
   --accent: #34d399;
   --accent-strong: #10b981;
   --sand: #e2c799;
-  --core: #6ee7b7;
-  --core-bg: rgba(52, 211, 153, 0.14);
+  --core: #34d399;
+  --core-bg: rgba(52, 211, 153, 0.12);
   --related: #e2c799;
-  --related-bg: rgba(226, 199, 153, 0.14);
+  --related-bg: rgba(226, 199, 153, 0.12);
   --intern: #fbbf24;
-  --intern-bg: rgba(251, 191, 36, 0.14);
+  --intern-bg: rgba(251, 191, 36, 0.12);
   --phd: #f0abfc;
-  --phd-bg: rgba(240, 171, 252, 0.13);
-  --radius: 16px;
+  --phd-bg: rgba(240, 171, 252, 0.11);
+  --radius: 14px;
 }
 
 [data-theme="light"] {
@@ -64,8 +64,8 @@ body {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(760px circle at 14% -10%, rgba(16, 185, 129, 0.2), transparent 62%),
-    radial-gradient(620px circle at 88% 0%, rgba(226, 199, 153, 0.11), transparent 58%);
+    radial-gradient(640px circle at 15% -15%, rgba(16, 185, 129, 0.07), transparent 60%),
+    radial-gradient(540px circle at 88% -5%, rgba(226, 199, 153, 0.05), transparent 55%);
 }
 
 [data-theme="light"] .bg-glow {
