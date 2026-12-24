@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-24T19:48:29Z",
+  "updated_at": "2026-12-24T20:25:32Z",
   "schedule_utc_hours": [
     6,
     18
   ],
-  "total_count": 18,
-  "core_count": 3,
-  "related_count": 15,
+  "total_count": 26,
+  "core_count": 6,
+  "related_count": 20,
   "source_stats": {
-    "THEunijobs": {
+    "AcademicPositions": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "WiseOceans": {
+    "THEunijobs": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -23,8 +23,18 @@
       "kept": 0,
       "status": "ok"
     },
+    "Jobbnorge (NO)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "SZN Anton Dohrn (Italy)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
     "CMCC (Italy)": {
-      "raw": 9,
+      "raw": 6,
       "kept": 0,
       "status": "ok"
     },
@@ -33,33 +43,13 @@
       "kept": 0,
       "status": "ok"
     },
-    "EarthWorks-Jobs": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Mercator Ocean (FR)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "AWI (Germany)": {
-      "raw": 11,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Adzuna": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
     "Nature Careers": {
       "raw": 64,
       "kept": 6,
       "status": "ok"
     },
-    "Remotive": {
-      "raw": 60,
+    "Mercator Ocean (FR)": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
@@ -73,6 +63,71 @@
       "kept": 0,
       "status": "ok"
     },
+    "Ifremer (FR)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "MARUM Bremen (DE)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "AWI (Germany)": {
+      "raw": 11,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Hereon (Germany)": {
+      "raw": 27,
+      "kept": 0,
+      "status": "ok"
+    },
+    "OGS (Italy)": {
+      "raw": 8,
+      "kept": 0,
+      "status": "ok"
+    },
+    "PML (UK)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "NIOZ (Netherlands)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "WiseOceans": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "AcademicTransfer (NL)": {
+      "raw": 4,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Adzuna": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Remotive": {
+      "raw": 60,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Arbeitnow": {
+      "raw": 900,
+      "kept": 0,
+      "status": "ok"
+    },
+    "BAS (UK)": {
+      "raw": 31,
+      "kept": 0,
+      "status": "ok"
+    },
     "EuroMarine": {
       "raw": 0,
       "kept": 0,
@@ -83,204 +138,405 @@
       "kept": 0,
       "status": "ok"
     },
-    "Arbeitnow": {
-      "raw": 900,
-      "kept": 8,
+    "EarthWorks-Jobs": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "NOC (UK)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EuroScienceJobs": {
+      "raw": 139,
+      "kept": 5,
+      "status": "ok"
+    },
+    "VLIZ (Belgium)": {
+      "raw": 7,
+      "kept": 0,
       "status": "ok"
     }
   },
   "jobs": [
     {
-      "id": "a2bffb6367a0",
-      "title": "Career and prospects",
-      "organization": "AWI",
-      "location": "Germany",
-      "country": "Germany",
-      "role_type": "job",
-      "tier": "related",
+      "id": "3ad7ad8562af",
+      "title": "Fellowship Programs",
+      "organization": "CMCC",
+      "location": "Italy",
+      "country": "Italy",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 64,
       "matched_keywords": [
+        "biogeochemical",
+        "carbon cycle",
         "marine science"
       ],
-      "source": "AWI",
+      "source": "CMCC",
       "published_at": "2026-12-24",
-      "url": "https://www.awi.de/en/work-study/postdocs/career-and-prospects.html",
-      "summary": "Career and prospects"
+      "url": "https://www.cmcc.it/what-we-do/cmcc-fellowship-programs",
+      "summary": "CMCC Fellowship Programs - CMCC English Italiano EN X English Italiano Home About us – The CMCC Foundation Our Team Where we are Contact us – Communication and Outreach Tenders and announcements Careers social-icons-megamenu What we do – Re…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
-      "id": "f5d1a1a092ee",
-      "title": "How to apply",
-      "organization": "AWI",
-      "location": "Germany",
-      "country": "Germany",
+      "id": "a97c84905766",
+      "title": "Oceanographer",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "core",
+      "score": 61,
+      "matched_keywords": [
+        "oceanographer"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3105",
+      "summary": "Oceanographer",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "b2eba35cc20c",
+      "title": "Oceanographer",
+      "organization": "EuroScienceJobs",
+      "location": "Europe",
+      "country": "Europe",
+      "role_type": "job",
+      "tier": "core",
+      "score": 61,
+      "matched_keywords": [
+        "oceanographer"
+      ],
+      "source": "EuroScienceJobs",
+      "published_at": "2026-12-24",
+      "url": "https://www.eurosciencejobs.com/job_display/299864/Oceanographer_BAS_British_Antarctic_Survey_Cambridge_United_Kingdom",
+      "summary": "Oceanographer",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "0049eae1bc95",
+      "title": "Jobs in Antarctica",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
       "role_type": "job",
       "tier": "related",
+      "score": 55,
       "matched_keywords": [
-        "marine science"
+        "antarctic",
+        "arctic"
       ],
-      "source": "AWI",
+      "source": "BAS",
       "published_at": "2026-12-24",
-      "url": "https://www.awi.de/en/work-study/jobs/how-to-apply.html",
-      "summary": "How to apply"
+      "url": "https://www.bas.ac.uk/jobs/jobs-in-antarctica/",
+      "summary": "Jobs in Antarctica",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
-      "id": "51b8fed5815f",
-      "title": "job vacancies",
-      "organization": "AWI",
-      "location": "Germany",
-      "country": "Germany",
+      "id": "ea4d0d830229",
+      "title": "Director, Fisheries and Aquaculture Division, D-2",
+      "organization": "EuroScienceJobs",
+      "location": "Europe",
+      "country": "Europe",
       "role_type": "job",
       "tier": "related",
+      "score": 55,
       "matched_keywords": [
-        "marine science"
+        "aquaculture",
+        "fisheries"
       ],
-      "source": "AWI",
+      "source": "EuroScienceJobs",
       "published_at": "2026-12-24",
-      "url": "https://www.awi.de/en/work-study/jobs/job-offer.html",
-      "summary": "On these webpages, you will find all current job vacancies of the Alfred Wegener Institute at our various locations, as well as advice for your application with us."
+      "url": "https://www.eurosciencejobs.com/job_display/299970/Director_Fisheries_and_Aquaculture_Division_D_2_FAO_Food_and_Agriculture_Organization_of_the_United_Nations_Rome_Italy",
+      "summary": "Director, Fisheries and Aquaculture Division, D-2",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
-      "id": "98903b2a4acc",
-      "title": "INSPIRES PhD positions",
-      "organization": "AWI",
-      "location": "Germany",
-      "country": "Germany",
+      "id": "26d2fef19d15",
+      "title": "Postdoctoral Researcher, Atmospheric Sciences",
+      "organization": "EuroScienceJobs",
+      "location": "Europe",
+      "country": "Europe",
       "role_type": "phd_postdoc",
       "tier": "related",
+      "score": 34,
       "matched_keywords": [
-        "marine science"
+        "atmospheric science"
       ],
-      "source": "AWI",
+      "source": "EuroScienceJobs",
       "published_at": "2026-12-24",
-      "url": "https://www.awi.de/en/work-study/jobs/job-offer/inspires.html#c71334",
-      "summary": "Job vacancies INSPIRES PhD positions"
+      "url": "https://www.eurosciencejobs.com/job_display/300340/Postdoctoral_Researcher_Atmospheric_Sciences_University_of_Helsinki_Helsinki_Finland",
+      "summary": "Postdoctoral Researcher, Atmospheric Sciences",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
-      "id": "4157a3e5e7ac",
-      "title": "Full Stack Engineer",
-      "organization": "Spruce",
-      "location": "London",
-      "country": "United Kingdom",
-      "role_type": "job",
-      "tier": "related",
-      "matched_keywords": [
-        "geospatial"
-      ],
-      "source": "Arbeitnow",
-      "published_at": "2026-12-24",
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/spruce/full-stack-engineer-london-402507",
-      "summary": "Getting homes off fossil fuels means fitting millions of heat pumps, solar panels and batteries, and every one has to be designed, sold and fitted by an installer. The assets themselves already work brilliantly, but getting them into homes …"
-    },
-    {
-      "id": "95bafcbe3974",
-      "title": "Product Engineer",
-      "organization": "Spruce",
-      "location": "London",
-      "country": "United Kingdom",
-      "role_type": "job",
-      "tier": "related",
-      "matched_keywords": [
-        "geospatial"
-      ],
-      "source": "Arbeitnow",
-      "published_at": "2026-12-24",
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/spruce/product-engineer-london-13069",
-      "summary": "Getting homes off fossil fuels means fitting millions of heat pumps, solar panels and batteries, and every one has to be designed, sold and fitted by an installer. The assets themselves already work brilliantly, but getting them into homes …"
-    },
-    {
-      "id": "580546914ca7",
-      "title": "Senior Stack Scientist",
-      "organization": "Eh Energy",
-      "location": "Nyon",
+      "id": "c073989778d8",
+      "title": "Researcher in Forest Inventory and Remote Sensing",
+      "organization": "EuroScienceJobs",
+      "location": "Europe",
       "country": "Europe",
       "role_type": "job",
       "tier": "related",
+      "score": 34,
       "matched_keywords": [
-        "climate change"
+        "remote sensing"
       ],
-      "source": "Arbeitnow",
+      "source": "EuroScienceJobs",
       "published_at": "2026-12-24",
-      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/senior-stack-scientist-nyon-425400",
-      "summary": "Senior Stack Scientist About EH Energy Engineering EH Energy develops fuel cell technology for heavy-duty mobility and large-scale stationary power. Our redesigned fuel cell is more compact, has higher power density and costs less to produc…"
+      "url": "https://www.eurosciencejobs.com/job_display/300493/Researcher_in_Forest_Inventory_and_Remote_Sensing_SLU_Swedish_University_of_Agricultural_Sciences_Ume_Sweden",
+      "summary": "Researcher in Forest Inventory and Remote Sensing",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
-      "id": "1005e0546747",
-      "title": "Functional Safety Engineer",
-      "organization": "Eh Energy",
-      "location": "Nyon",
+      "id": "c71ded10b095",
+      "title": "PostDoc in Optical and Microwave Remote Sensing of Forest Water Dynamics",
+      "organization": "EuroScienceJobs",
+      "location": "Europe",
       "country": "Europe",
-      "role_type": "job",
+      "role_type": "phd_postdoc",
       "tier": "related",
+      "score": 34,
       "matched_keywords": [
-        "climate change"
+        "remote sensing"
       ],
-      "source": "Arbeitnow",
+      "source": "EuroScienceJobs",
       "published_at": "2026-12-24",
-      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/functional-safety-engineer-nyon-94433",
-      "summary": "About EH Energy Engineering EH Energy is developing cutting-edge fuel cell technology for heavy duty mobility and large-scale stationary power applications. Our uniquely redesigned product is a significantly more compact fuel cell with high…"
+      "url": "https://www.eurosciencejobs.com/job_display/299200/PostDoc_in_Optical_and_Microwave_Remote_Sensing_of_Forest_Water_Dynamics_WSL_Swiss_Federal_Institute_for_Forest_Snow_and_Landscape_Research_Birmensdorf_Switzerland",
+      "summary": "PostDoc in Optical and Microwave Remote Sensing of Forest Water Dynamics",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
-      "id": "e701ad6ba92c",
-      "title": "Senior Control Engineer",
-      "organization": "Eh Energy",
-      "location": "Nyon",
-      "country": "Europe",
-      "role_type": "job",
-      "tier": "related",
-      "matched_keywords": [
-        "climate change"
-      ],
-      "source": "Arbeitnow",
-      "published_at": "2026-12-24",
-      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/senior-control-engineer-nyon-395746",
-      "summary": "About EH Energy EH Energy is developing cutting-edge fuel cell technology for heavy duty mobility and large-scale stationary power applications. Our uniquely redesigned product is a significantly more compact fuel cell with high power densi…"
-    },
-    {
-      "id": "dd22660b609a",
-      "title": "Design Mechanical Engineer",
-      "organization": "Eh Energy",
-      "location": "Nyon",
-      "country": "Switzerland",
-      "role_type": "job",
-      "tier": "related",
-      "matched_keywords": [
-        "climate change"
-      ],
-      "source": "Arbeitnow",
-      "published_at": "2026-12-24",
-      "url": "https://www.arbeitnow.ch/jobs/companies/eh-energy/design-mechanical-engineer-nyon-319411",
-      "summary": "About EH Group Engineering EHG is developing cutting-edge fuel cell technology for heavy duty mobility and large-scale stationary power applications. Our uniquely redesigned product is a significantly more compact fuel cell with high power …"
-    },
-    {
-      "id": "a03f43f5efbd",
-      "title": "(Senior) Accountmanager Overheid – New Business",
-      "organization": "Cyclomedia Technology",
-      "location": "Zaltbommel, Gelderland, Netherlands",
-      "country": "Netherlands",
-      "role_type": "job",
-      "tier": "related",
-      "matched_keywords": [
-        "geospatial"
-      ],
-      "source": "Arbeitnow",
-      "published_at": "2026-12-23",
-      "url": "https://www.arbeitnow.nl/jobs/companies/cyclomedia-technology/senior-accountmanager-overheid-new-business-zaltbommel-237213",
-      "summary": "Cyclomedia heeft een sterke positie bij de Nederlandse overheid. Vrijwel alle Nederlandse overheidsorganisaties gebruiken onze beelddata in tal van werkprocessen. Als Senior Accountmanager Overheid gebruik je die positie om nieuwe opdrachte…"
-    },
-    {
-      "id": "c1ccf7d09335",
-      "title": "Senior Document Manager (m/f/d)",
-      "organization": "TIS GmbH",
-      "location": "Charlottenburg, Berlin, Germany",
-      "country": "Germany",
+      "id": "8b4bc70a0dba",
+      "title": "Early Career Researcher-Environmental Scientist-Coastal hazard",
+      "organization": "CMCC",
+      "location": "Italy",
+      "country": "Italy",
       "role_type": "internship",
       "tier": "related",
+      "score": 29,
       "matched_keywords": [
-        "offshore wind"
+        "climate model",
+        "climate modelling",
+        "earth system",
+        "satellite"
       ],
-      "source": "Arbeitnow",
-      "published_at": "2026-12-23",
-      "url": "https://www.arbeitnow.com/jobs/companies/tis-gmbh/senior-document-manager-charlottenburg-312747",
-      "summary": "We’re Hiring: Senior Document Manager (m/f/d) Offshore Wind | Onshore & Offshore Projects | Permanent Position T.I.S. GmbH has been a specialised consulting and service company in offshore wind energy for over 20 years . We support internat…"
+      "source": "CMCC",
+      "published_at": "2026-12-24",
+      "url": "https://cmccfoundation.applytojob.com/apply/IQkYZFS7w0/12859-early-career-researcher-environmental-scientist-coastal-hazard",
+      "summary": "Early Career Researcher-Environmental Scientist-Coastal hazard",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "e52047f168b6",
+      "title": "Find out more about the Marine Operator role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3225",
+      "summary": "Marine Operator British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 20 months | £31,183 per annum (pro rata)| Closing date 7 March 2027 | Interview date 13 April 2027 with practical assessments in late April 2027…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "03a5d6174c7b",
+      "title": "Find out more about the Field Diving Officer role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3224",
+      "summary": "Field Diving Officer British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 20 months | £31,183 per annum (pro rata)| Closing date 7 March 2027 | Interview date 12 April 2027 with practical assessments in late April…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "5edaeac562d9",
+      "title": "Find out more about the Agricultural Plant Mechanic role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3157",
+      "summary": "Agricultural Plant Mechanic British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 6 months and 22 months | £30,224 - £31.183 per annum (pro rata) plus a £3,000 allowance per annum (pro rata) | Closing date 28 Febru…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "d945a13913ba",
+      "title": "Find out more about the Boating Officer role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3187",
+      "summary": "Boating Officer British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 12 or 16 months| £31,183 per annum (pro rata)| Closing date 7 March 2027 | Interview date 14 April 2027 with practical assessments in late April…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "0c82e61d3e03",
+      "title": "Find out more about the Agricultural Plant Operator role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3158",
+      "summary": "Agricultural Plant Operator British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 6 months and 22 months | £30,224 - £31,183 per annum (pro rata) plus a £3,000 allowance per annum (pro rata) | Closing date 28 Febru…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "241c45332c05",
+      "title": "Find out more about the Field Guide role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3190",
+      "summary": "Field Guide British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - between 12 and 18 months | £30,224 - £31,183 per annum (pro rata)| Closing date 14 March 2027 | Interview date w/c 19 April 2027 Location: Antarctic…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "16af412d0711",
+      "title": "Find out more about the Field Coordinator role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3186",
+      "summary": "Field Coordinator British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 12-18 months | £31,183 per annum (pro rata)| Closing date 14 March 2027 | Interview date w/c 19 April 2026. Panel and practical interview in C…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "dbbc66437667",
+      "title": "Find out more about the Zoological Field Assistant – Birds role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3136",
+      "summary": "Zoological Field Assistant – Birds British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 20 months | £31,183 per annum (pro rata)| Closing date 31 January 2027 | Interview date w/c 8 March 2027 Location: Antarctica…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "67a5f06bded0",
+      "title": "Find out more about the Zoological Field Assistant – Seals role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3137",
+      "summary": "Zoological Field Assistant – Seals British Antarctic Survey | Antarctic Employment Pool | Fixed-Term Appointment - 20 months | £31,183 per annum (pro rata)| Closing date 31 January 2027 | Interview date w/c 8 March 2027 Location: Antarctica…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "f738fa456460",
+      "title": "Find out more about the Technology Analyst – Net Zero Field Instrumentation role",
+      "organization": "BAS",
+      "location": "United Kingdom",
+      "country": "United Kingdom",
+      "role_type": "job",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "antarctic",
+        "arctic"
+      ],
+      "source": "BAS",
+      "published_at": "2026-12-24",
+      "url": "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3091",
+      "summary": "Technology Analyst – Net Zero Field Instrumentation British Antarctic Survey Contract type FTC finishing in March 2028 Salary £46,444- £51,088 Closing date 13 January Interview date TBC Location: Cambridge,Cambridgeshire,United Kingdom Appl…",
+      "first_seen_at": "2026-12-24T20:25:32Z"
+    },
+    {
+      "id": "43abe6f2c65b",
+      "title": "Early career postgraduate and postdoctoral researchers - Climate Risk Assessment Analysts",
+      "organization": "CMCC",
+      "location": "Italy",
+      "country": "Italy",
+      "role_type": "internship",
+      "tier": "related",
+      "score": 20,
+      "matched_keywords": [
+        "climate model",
+        "climate modelling"
+      ],
+      "source": "CMCC",
+      "published_at": "2026-12-24",
+      "url": "https://cmccfoundation.applytojob.com/apply/nBNJnCCziA/12860-early-career-postgraduate-and-postdoctoral-researchers-climate-risk-assessment-analysts",
+      "summary": "Early career postgraduate and postdoctoral researchers - Climate Risk Assessment Analysts",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
       "id": "92e5f01f8e65",
@@ -290,13 +546,34 @@
       "country": "Denmark",
       "role_type": "internship",
       "tier": "core",
+      "score": 45,
       "matched_keywords": [
         "benthic"
       ],
       "source": "Nature Careers",
       "published_at": "2026-12-17",
       "url": "https://www.nature.com/naturecareers/job/12867858/phd-scholarship-in-hyperspectral-and-fluorescence-imaging-of-benthic-fauna-and-flora-at-shallow-a-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
-      "summary": "Competitive: Aarhus University (AU): The PhD student will join an international team in BlueOcean, an EU-funded Marie Skłodowska-Curie Doctoral Network Roskilde (By), Region Sjælland (DK)"
+      "summary": "Competitive: Aarhus University (AU): The PhD student will join an international team in BlueOcean, an EU-funded Marie Skłodowska-Curie Doctoral Network Roskilde (By), Region Sjælland (DK)",
+      "first_seen_at": "2026-12-24T19:48:29Z"
+    },
+    {
+      "id": "f5fb15ed7449",
+      "title": "Helmholtz Association of German Research Centres: PostDoc or Senior Scientist (m/f/d) on physically interpretable machine learning in climate dynamics",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "score": 29,
+      "matched_keywords": [
+        "climate dynamics",
+        "machine learning"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-10",
+      "url": "https://www.nature.com/naturecareers/job/12867666/postdoc-or-senior-scientist-m-f-d-on-physically-interpretable-machine-learning-in-climate-dynamics/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Other Job description:GEOMAR Helmholtz Centre for Ocean Research Kiel is a foundation under public law jointly financed by the Feder Kiel",
+      "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
       "id": "34a34864cbe3",
@@ -306,30 +583,15 @@
       "country": "Germany",
       "role_type": "internship",
       "tier": "core",
+      "score": 45,
       "matched_keywords": [
-        "climate change",
         "marine biology"
       ],
       "source": "Nature Careers",
       "published_at": "2026-12-09",
       "url": "https://www.nature.com/naturecareers/job/12867636/bachelors-thesis-project-in-marine-biology-transgenerational-effects-of-climate-change-stress-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
-      "summary": "Helmholtz Association of German Research Centres: Area of research:Diploma & Master Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:Bachelors Thesis Pr Helgoland"
-    },
-    {
-      "id": "cf893512eaad",
-      "title": "Helmholtz Association of German Research Centres: Doctoral researcher (f_m_x) – Seismic hazard and climate change: tectonics, hydrological loadin...",
-      "organization": "Nature Careers",
-      "location": "Germany",
-      "country": "Germany",
-      "role_type": "phd_postdoc",
-      "tier": "related",
-      "matched_keywords": [
-        "climate change"
-      ],
-      "source": "Nature Careers",
-      "published_at": "2026-12-03",
-      "url": "https://www.nature.com/naturecareers/job/12867457/doctoral-researcher-f_m_x-seismic-hazard-and-climate-change-tectonics-hydrological-loadin-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
-      "summary": "Helmholtz Association of German Research Centres: Area of research:PHD Thesis Job description:The GFZ Helmholtz Centre for Geosciences is one of the world's leading institutions in the field of geosc Potsdam"
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Diploma & Master Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:Bachelors Thesis Pr Helgoland",
+      "first_seen_at": "2026-12-24T19:48:29Z"
     },
     {
       "id": "76ef62ef9cac",
@@ -339,6 +601,7 @@
       "country": "Germany",
       "role_type": "phd_postdoc",
       "tier": "core",
+      "score": 70,
       "matched_keywords": [
         "plankton",
         "zooplankton"
@@ -346,7 +609,8 @@
       "source": "Nature Careers",
       "published_at": "2026-11-16",
       "url": "https://www.nature.com/naturecareers/job/12866965/phd-position-on-marine-chronobiology-and-zooplankton-f-x-d-m-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
-      "summary": "Helmholtz Association of German Research Centres: Area of research:PHD Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:PhD position on marine chronobio Bremerhaven"
+      "summary": "Helmholtz Association of German Research Centres: Area of research:PHD Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:PhD position on marine chronobio Bremerhaven",
+      "first_seen_at": "2026-12-24T19:48:29Z"
     },
     {
       "id": "b112d167b143",
@@ -356,13 +620,15 @@
       "country": "Europe / International",
       "role_type": "job",
       "tier": "related",
+      "score": 24,
       "matched_keywords": [
         "atmospheric science"
       ],
       "source": "Nature Careers",
       "published_at": "2026-11-16",
       "url": "https://www.nature.com/naturecareers/job/12867282/university-professorship-w3-computational-methods-in-atmospheric-science-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
-      "summary": "Helmholtz Association of German Research Centres: Area of research:Other Starting date:27.11.2026 Job description:Your ambition is advancing efficient and reliable weather forecasting and Karlsruhe"
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Other Starting date:27.11.2026 Job description:Your ambition is advancing efficient and reliable weather forecasting and Karlsruhe",
+      "first_seen_at": "2026-12-24T19:48:29Z"
     },
     {
       "id": "0c43c881de47",
@@ -372,6 +638,7 @@
       "country": "Germany",
       "role_type": "internship",
       "tier": "related",
+      "score": 35,
       "matched_keywords": [
         "arctic",
         "microplastics"
@@ -379,7 +646,8 @@
       "source": "Nature Careers",
       "published_at": "2026-11-05",
       "url": "https://www.nature.com/naturecareers/job/12866471/master-thesis-effects-of-microplastics-on-microbial-communities-in-arctic-deep-sea-sediments/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
-      "summary": "Helmholtz Association of German Research Centres: Area of research:Diploma & Master Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:Master thesis: Effe Germany"
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Diploma & Master Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:Master thesis: Effe Germany",
+      "first_seen_at": "2026-12-24T19:48:29Z"
     }
   ]
 }
