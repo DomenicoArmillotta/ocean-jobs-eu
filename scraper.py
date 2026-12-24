@@ -609,11 +609,7 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
 # Dedicated Source Fetchers
 # ---------------------------------------------------------------------------
 def fetch_earthworks() -> list[dict[str, Any]]:
-    urls = [
-        "https://www.earthworks-jobs.com/",
-        "https://www.earthworks-jobs.com/oceanography.html",
-        "https://www.earthworks-jobs.com/marine.html",
-    ]
+    urls = ["https://www.earthworks-jobs.com/"]
     return fetch_html_portal(
         "EarthWorks-Jobs",
         urls,
@@ -1477,9 +1473,9 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "EUMETSAT": lambda: fetch_html_portal(
             "EUMETSAT",
-            ["https://jobs.eumetsat.int/"],
+            ["https://www.eumetsat.int/careers"],
             country="Germany",
-            href_must_contain=("/job/", "vacanc"),
+            href_must_contain=("career", "job", "vacanc"),
         ),
         "Seas At Risk (BE)": lambda: fetch_html_portal(
             "Seas At Risk",
