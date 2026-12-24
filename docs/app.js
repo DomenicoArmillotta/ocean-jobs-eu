@@ -60,6 +60,10 @@ const els = {
   countryStatsBars: document.getElementById("country-stats-bars"),
   healthSummaryPill: document.getElementById("health-summary-pill"),
   healthGrid: document.getElementById("health-grid"),
+  logsBtn: document.getElementById("logs-btn"),
+  logsModal: document.getElementById("logs-modal"),
+  closeLogsBtn: document.getElementById("close-logs-btn"),
+  logsContent: document.getElementById("logs-content"),
 };
 
 function renderSourceHealth(stats) {
@@ -76,6 +80,15 @@ function renderSourceHealth(stats) {
       return `<div class="health-item ${cls}" title="${escapeHtml(info.note || info.status)}"><span>${escapeHtml(name)}</span><span class="health-counts">${info.kept}/${info.raw}${note}</span></div>`;
     })
     .join("");
+
+  if (els.logsContent) {
+    const lines = entries.map(([name, info]) => {
+      const head = `${name} [${info.kept}/${info.raw}] ${info.note || info.status}`;
+      const details = (info.logs || []).map((l) => `    ${l}`).join("\n");
+      return details ? `${head}\n${details}` : head;
+    });
+    els.logsContent.textContent = lines.join("\n\n");
+  }
 }
 
 function persistSets() {
@@ -447,6 +460,10 @@ async function checkSyncStatus() {
 function initEvents() {
   els.includeRelated.addEventListener("change", (e) => { state.includeRelated = e.target.checked; render(); });
   els.manualUpdateBtn.addEventListener("click", triggerManualUpdate);
+  if (els.logsBtn && els.logsModal) {
+    els.logsBtn.addEventListener("click", () => els.logsModal.showModal());
+    els.closeLogsBtn.addEventListener("click", () => els.logsModal.close());
+  }
 
   document.querySelectorAll(".seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {

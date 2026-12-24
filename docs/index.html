@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -43,6 +43,9 @@
         </a>
         <span id="next-update" class="meta-pill" title="Next scheduled run (06:00 / 18:00 UTC)">Next: --</span>
         <span id="last-updated" class="meta-pill" title="Last completed update">Updated: --</span>
+        <button id="logs-btn" class="meta-pill" type="button" style="cursor:pointer" title="View scraper diagnostic logs">
+          📋 Logs
+        </button>
         <button id="manual-update-btn" class="update-btn" type="button" title="Trigger a manual scrape now">
           ↻ Update
         </button>
@@ -220,6 +223,15 @@
     </button>
   </nav>
 
-  <script src="app.js?v=13"></script>
+  <!-- Scraper Logs Modal -->
+  <dialog id="logs-modal" class="logs-modal">
+    <div class="logs-modal-head">
+      <strong>📋 Scraper Diagnostic Logs</strong>
+      <button id="close-logs-btn" class="icon-btn" type="button" aria-label="Close logs">✕</button>
+    </div>
+    <pre id="logs-content" class="logs-content">Loading logs…</pre>
+  </dialog>
+
+  <script src="app.js?v=14"></script>
 </body>
 </html>

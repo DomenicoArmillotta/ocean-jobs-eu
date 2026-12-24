@@ -69,9 +69,14 @@ DEEP_CHECK_TIMEOUT = 10.0
 MAX_DEEP_CHECKS = 45
 MIN_RELEVANCE_SCORE = 20
 
-# Tracks per-source HTTP errors and JS-fallback candidates
+# Tracks per-source HTTP errors, detailed logs, and JS-fallback candidates
 SOURCE_NOTES: dict[str, str] = {}
+SOURCE_LOGS: dict[str, list[str]] = {}
 PLAYWRIGHT_QUEUE: list[dict[str, Any]] = []
+
+
+def log_source(name: str, msg: str) -> None:
+    SOURCE_LOGS.setdefault(name, []).append(msg)
 
 
 # ---------------------------------------------------------------------------
@@ -416,22 +421,28 @@ def fetch_url_text(url: str, source_name: str = "") -> tuple[str, int]:
                 timeout=HTTP_TIMEOUT,
                 allow_redirects=True,
             )
+            if source_name:
+                log_source(source_name, f"[Stage 1 curl_cffi] {resp.status_code} {url}")
             if resp.status_code >= 400 and source_name:
                 SOURCE_NOTES[source_name] = f"HTTP {resp.status_code}"
             return (resp.text if resp.status_code < 400 else ""), resp.status_code
         except Exception as exc:
             if source_name:
                 SOURCE_NOTES[source_name] = type(exc).__name__
+                log_source(source_name, f"[Stage 1 curl_cffi] ERROR {type(exc).__name__}: {exc}")
             return "", 0
     try:
         with make_client() as client:
             resp = client.get(url)
+            if source_name:
+                log_source(source_name, f"[Stage 1 httpx] {resp.status_code} {url}")
             if resp.status_code >= 400 and source_name:
                 SOURCE_NOTES[source_name] = f"HTTP {resp.status_code}"
             return (resp.text if resp.status_code < 400 else ""), resp.status_code
     except Exception as exc:
         if source_name:
             SOURCE_NOTES[source_name] = type(exc).__name__
+            log_source(source_name, f"[Stage 1 httpx] ERROR {type(exc).__name__}: {exc}")
         return "", 0
 
 
@@ -554,12 +565,14 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
                 viewport={"width": 1280, "height": 900},
             )
             page = context.new_page()
-            for item in queue[:55]:
+            for item in queue:
                 name = item["name"]
                 url = item["url"]
                 try:
-                    resp = page.goto(url, wait_until="domcontentloaded", timeout=15000)
-                    page.wait_for_timeout(1800)
+                    resp = page.goto(url, wait_until="domcontentloaded", timeout=12000)
+                    page.wait_for_timeout(1500)
+                    st = resp.status if resp else 0
+                    log_source(name, f"[Stage 2 Playwright] HTTP {st} {url}")
                     if resp and resp.status >= 400:
                         SOURCE_NOTES[name] = f"HTTP {resp.status}"
                         continue
@@ -572,6 +585,7 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
                         item["href_must_contain"],
                         item["force_europe"],
                     )
+                    log_source(name, f"[Stage 2 Playwright] Extracted {len(found)} candidate links")
                     if found:
                         for it in found:
                             it["_task_name"] = name
@@ -583,6 +597,7 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
                         SOURCE_NOTES[name] = "0 links (JS/empty)"
                 except Exception as exc:
                     SOURCE_NOTES[name] = f"PW:{type(exc).__name__}"
+                    log_source(name, f"[Stage 2 Playwright] ERROR {type(exc).__name__}: {str(exc)[:120]}")
             browser.close()
     except Exception as exc:
         logger.warning("Playwright fallback failed: %s", exc)
@@ -595,16 +610,15 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
 # ---------------------------------------------------------------------------
 def fetch_earthworks() -> list[dict[str, Any]]:
     urls = [
-        "https://www.earthworks-jobs.com/ocean.html",
+        "https://www.earthworks-jobs.com/",
+        "https://www.earthworks-jobs.com/oceanography.html",
         "https://www.earthworks-jobs.com/marine.html",
-        "https://www.earthworks-jobs.com/climat.html",
-        "https://www.earthworks-jobs.com/enviro.html",
     ]
     return fetch_html_portal(
         "EarthWorks-Jobs",
         urls,
         country="",
-        href_must_contain=("/ocean/", "/marine/", "/climat/", "/enviro/", "/geoscience/"),
+        href_must_contain=("/ocean/", "/marine/", "/climat/", "/enviro/", "/geoscience/", ".html"),
         force_europe=False,
     )
 
@@ -1195,7 +1209,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "ICES": lambda: fetch_html_portal(
             "ICES",
-            ["https://www.ices.dk/about-ICES/vacancies/Pages/default.aspx"],
+            ["https://www.ices.dk/about-ICES/Pages/Vacancies.aspx"],
             country="Denmark",
             href_must_contain=("vacanc", "job"),
         ),
@@ -1219,7 +1233,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "Fugro": lambda: fetch_html_portal(
             "Fugro",
-            ["https://www.fugro.com/careers/search-for-vacancies"],
+            ["https://www.fugro.com/careers"],
             country="Europe",
             href_must_contain=("vacanc", "job", "career"),
             force_europe=False,
@@ -1252,7 +1266,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "ASLO": lambda: fetch_html_portal(
             "ASLO",
-            ["https://www.aslo.org/opportunities-in-aslo/job-board/"],
+            ["https://www.aslo.org/opportunities-in-aslo/"],
             country="",
             href_must_contain=("job", "opportunit"),
             force_europe=False,
@@ -1327,15 +1341,15 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "Oceana Europe": lambda: fetch_html_portal(
             "Oceana Europe",
-            ["https://europe.oceana.org/careers/"],
+            ["https://europe.oceana.org/employment-opportunities/"],
             country="Europe",
-            href_must_contain=("career", "job", "position"),
+            href_must_contain=("career", "job", "position", "employ"),
         ),
         "Surfrider Europe": lambda: fetch_html_portal(
             "Surfrider Europe",
-            ["https://surfrider.eu/en/jobs/"],
+            ["https://surfrider.eu/offres-demploi/"],
             country="France",
-            href_must_contain=("job", "offre", "career"),
+            href_must_contain=("job", "offre", "career", "emploi"),
         ),
         "Tara Ocean Foundation": lambda: fetch_html_portal(
             "Tara Ocean",
@@ -1345,9 +1359,9 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "Blue Marine Foundation": lambda: fetch_html_portal(
             "Blue Marine Foundation",
-            ["https://www.bluemarinefoundation.com/vacancies/"],
+            ["https://www.bluemarinefoundation.com/work-with-us/"],
             country="United Kingdom",
-            href_must_contain=("vacanc", "job"),
+            href_must_contain=("vacanc", "job", "work"),
         ),
         "MedPAN": lambda: fetch_html_portal(
             "MedPAN",
@@ -1357,7 +1371,7 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "Plastic Soup Foundation": lambda: fetch_html_portal(
             "Plastic Soup Foundation",
-            ["https://www.plasticsoupfoundation.org/en/about-us/vacancies/"],
+            ["https://www.plasticsoupfoundation.org/en/vacancies/"],
             country="Netherlands",
             href_must_contain=("vacanc", "job"),
         ),
@@ -1760,7 +1774,7 @@ def run_all_sources() -> dict[str, Any]:
         "WiseOceans": fetch_wiseoceans,
         "ConservationCareers": lambda: fetch_html_portal(
             "ConservationCareers",
-            ["https://www.conservation-careers.com/job-category/marine-conservation-jobs/"],
+            ["https://www.conservation-careers.com/conservation-jobs/"],
             country="",
             href_must_contain=("/job/",),
             force_europe=False,
@@ -1793,10 +1807,12 @@ def run_all_sources() -> dict[str, Any]:
     if pw_items:
         raw_items.extend(pw_items)
 
-    # Attach diagnostic notes to source_stats
+    # Attach diagnostic notes and logs to source_stats
     for s_name, s_info in source_stats.items():
         if s_name in SOURCE_NOTES:
             s_info["note"] = SOURCE_NOTES[s_name]
+        if s_name in SOURCE_LOGS:
+            s_info["logs"] = SOURCE_LOGS[s_name][-6:]
 
     # Pass 1: Fast classification + collect candidates that need deep page inspection
     prev_first_seen = load_previous_first_seen()
