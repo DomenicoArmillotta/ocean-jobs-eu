@@ -2,13 +2,18 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
   <title>OceanJobs EU — European Marine &amp; Ocean Careers</title>
   <meta name="description" content="Automated European job &amp; internship aggregator for oceanography, marine biology, carbon cycle, marine bioinformatics, and microplastics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -132,6 +137,26 @@
       </div>
     </details>
 
+    <!-- Collapsible Interactive Europe Map (Hidden by default) -->
+    <details class="analytics-panel" id="map-panel">
+      <summary class="analytics-summary">
+        <span class="analytics-title">🗺️ Europe Job Map</span>
+        <span class="meta-pill">Click to open</span>
+      </summary>
+      <div class="map-wrap">
+        <div id="eu-map" class="eu-map" aria-label="Interactive map of European jobs"></div>
+      </div>
+    </details>
+
+    <!-- Collapsible Source Health Monitor (Hidden by default) -->
+    <details class="analytics-panel" id="health-panel">
+      <summary class="analytics-summary">
+        <span class="analytics-title">⚙️ Source Health Monitor</span>
+        <span id="health-summary-pill" class="meta-pill">-- active</span>
+      </summary>
+      <div id="health-grid" class="health-grid"></div>
+    </details>
+
     <!-- Minimal Controls Panel (No keyword search) -->
     <section class="controls-panel" aria-label="Filters">
       <div class="controls-row">
@@ -191,6 +216,23 @@
     </section>
   </main>
 
-  <script src="app.js?v=7"></script>
+  <!-- Mobile Bottom App Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button class="mnav-btn active" data-mtab="all" type="button">
+      <span>All</span>
+    </button>
+    <button class="mnav-btn" data-mtab="new" type="button">
+      <span>New 48h</span>
+    </button>
+    <button class="mnav-btn" data-mtab="saved" type="button">
+      <span>Saved</span>
+    </button>
+    <button class="mnav-btn" data-mtab="applied" type="button">
+      <span>My CRM</span>
+    </button>
+  </nav>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

@@ -58,7 +58,79 @@ const els = {
   crmRatePill: document.getElementById("crm-rate-pill"),
   roleStatsBars: document.getElementById("role-stats-bars"),
   countryStatsBars: document.getElementById("country-stats-bars"),
+  mapPanel: document.getElementById("map-panel"),
+  euMap: document.getElementById("eu-map"),
+  healthSummaryPill: document.getElementById("health-summary-pill"),
+  healthGrid: document.getElementById("health-grid"),
 };
+
+const EU_COORDS = {
+  Italy: [42.5, 12.5], France: [46.6, 2.2], Germany: [51.1, 10.4],
+  "United Kingdom": [54.0, -2.5], Spain: [40.4, -3.7], Norway: [61.5, 8.5],
+  Netherlands: [52.1, 5.3], Denmark: [56.2, 9.5], Sweden: [60.1, 18.6],
+  Portugal: [39.5, -8.0], Belgium: [50.85, 4.35], Ireland: [53.1, -8.0],
+  Switzerland: [46.8, 8.2], Finland: [61.9, 25.7], Greece: [39.0, 22.0],
+  Austria: [47.5, 14.5], Poland: [52.0, 19.1], Iceland: [64.9, -19.0],
+  Croatia: [45.1, 15.2], Monaco: [43.73, 7.42], Estonia: [58.6, 25.0],
+  Latvia: [56.9, 24.6], Lithuania: [55.2, 23.9], Malta: [35.9, 14.4],
+  Cyprus: [35.1, 33.4], Europe: [50.1, 8.6],
+};
+
+let mapInstance = null;
+let mapMarkersLayer = null;
+
+function renderEuropeMap() {
+  if (!window.L || !els.euMap || !els.mapPanel.open) return;
+  if (!mapInstance) {
+    mapInstance = L.map(els.euMap, { scrollWheelZoom: false }).setView([51.5, 9.5], 4);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxZoom: 12,
+    }).addTo(mapInstance);
+    mapMarkersLayer = L.layerGroup().addTo(mapInstance);
+  }
+  mapMarkersLayer.clearLayers();
+  const counts = {};
+  for (const j of getFilteredJobs()) {
+    const c = EU_COORDS[j.country] ? j.country : "Europe";
+    counts[c] = (counts[c] || 0) + 1;
+  }
+  for (const [country, count] of Object.entries(counts)) {
+    const coords = EU_COORDS[country];
+    if (!coords) continue;
+    const radius = Math.min(24, 7 + Math.sqrt(count) * 3.5);
+    const marker = L.circleMarker(coords, {
+      radius,
+      color: "#34d399",
+      fillColor: "#10b981",
+      fillOpacity: 0.65,
+      weight: 2,
+    });
+    marker.bindPopup(`<strong>${escapeHtml(country)}</strong><br>${count} open listing${count > 1 ? "s" : ""}`);
+    marker.on("click", () => {
+      if (country !== "Europe" && [...els.country.options].some((o) => o.value === country)) {
+        state.country = country;
+        els.country.value = country;
+        render();
+      }
+    });
+    marker.addTo(mapMarkersLayer);
+  }
+  setTimeout(() => mapInstance && mapInstance.invalidateSize(), 120);
+}
+
+function renderSourceHealth(stats) {
+  if (!stats || !els.healthGrid) return;
+  const entries = Object.entries(stats).sort((a, b) => (b[1].kept || 0) - (a[1].kept || 0));
+  const okCount = entries.filter(([, v]) => v.status === "ok").length;
+  els.healthSummaryPill.textContent = `${okCount}/${entries.length} OK`;
+  els.healthGrid.innerHTML = entries
+    .map(([name, info]) => {
+      const cls = info.status !== "ok" ? "err" : info.kept > 0 ? "ok" : "empty";
+      return `<div class="health-item ${cls}"><span>${escapeHtml(name)}</span><span class="health-counts">${info.kept}/${info.raw}</span></div>`;
+    })
+    .join("");
+}
 
 function persistSets() {
   localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
@@ -219,6 +291,7 @@ function render() {
   const tracked = crmCount();
 
   renderAnalytics();
+  renderEuropeMap();
 
   els.statVisible.textContent = filtered.length;
   els.statCore.textContent = state.jobs.filter((j) => j.tier === "core" && !state.hidden.has(j.id)).length;
@@ -450,12 +523,22 @@ function initEvents() {
     els.tabNew.classList.toggle("active", tabName === "new");
     els.tabSaved.classList.toggle("active", tabName === "saved");
     els.tabApplied.classList.toggle("active", tabName === "applied");
+    document.querySelectorAll(".mnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.mtab === tabName));
     render();
   };
   els.tabAll.addEventListener("click", () => setTab("all"));
   els.tabNew.addEventListener("click", () => setTab("new"));
   els.tabSaved.addEventListener("click", () => setTab("saved"));
   els.tabApplied.addEventListener("click", () => setTab("applied"));
+  document.querySelectorAll(".mnav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.mtab));
+  });
+
+  if (els.mapPanel) {
+    els.mapPanel.addEventListener("toggle", () => {
+      if (els.mapPanel.open) renderEuropeMap();
+    });
+  }
 
   els.resetHidden.addEventListener("click", () => { state.hidden.clear(); persistSets(); render(); });
 
@@ -527,7 +610,8 @@ async function loadData() {
     if (Array.isArray(payload.schedule_utc_hours)) state.scheduleHours = payload.schedule_utc_hours;
 
     const sourceCount = payload.source_stats ? Object.keys(payload.source_stats).length : 0;
-    els.sourcesCountPill.textContent = sourceCount ? `${sourceCount} sources` : "132 sources";
+    els.sourcesCountPill.textContent = sourceCount ? `${sourceCount} sources` : "154 sources";
+    renderSourceHealth(payload.source_stats);
 
     if (payload.updated_at) {
       const dt = new Date(payload.updated_at);

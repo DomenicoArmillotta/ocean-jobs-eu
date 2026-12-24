@@ -1,0 +1,17 @@
+{
+  "name": "OceanJobs EU",
+  "short_name": "OceanJobs",
+  "description": "European Oceanography, Marine Biology, Carbon Cycle & Bioinformatics Job Aggregator",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2310b981'/%3E%3Cpath d='M24 44c8 6 16 12 32 12s24-16 48-16' stroke='%2305160f' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M24 68c8 6 16 12 32 12s24-16 48-16' stroke='%2305160f' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M24 92c8 6 16 12 32 12s24-16 48-16' stroke='%2305160f' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

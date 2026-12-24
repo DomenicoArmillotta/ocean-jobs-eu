@@ -433,3 +433,81 @@ select:focus { border-color: var(--accent); }
   .analytics-grid { grid-template-columns: 1fr; }
   .jobs-grid { grid-template-columns: 1fr; }
 }
+
+/* Interactive Map & Source Health Monitor */
+.map-wrap { margin-top: 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.eu-map { width: 100%; height: 380px; background: var(--bg); z-index: 1; }
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  max-height: 280px;
+  overflow-y: auto;
+}
+.health-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+}
+.health-item.ok { border-left: 3px solid #10b981; }
+.health-item.empty { border-left: 3px solid var(--text-muted); opacity: 0.75; }
+.health-item.err { border-left: 3px solid #ef4444; }
+.health-counts { font-family: "JetBrains Mono", monospace; color: var(--text-muted); font-size: 0.68rem; }
+
+/* Mobile Bottom Nav (Hidden on Desktop) */
+.mobile-bottom-nav { display: none; }
+
+@media (max-width: 680px) {
+  body { padding-bottom: 72px; }
+  .container { padding: 0 14px; }
+  .subtitle, #next-update, #last-updated { display: none; }
+  .topbar-inner { padding: 10px 0; }
+  .view-tabs .tab-buttons { display: none; }
+  .controls-row { flex-direction: column; align-items: stretch; }
+  .segmented { width: 100%; justify-content: space-between; }
+  .seg-btn { flex: 1; text-align: center; padding: 8px 4px; font-size: 0.76rem; }
+  .select-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  select { width: 100%; padding: 9px 10px; }
+  .action-btn, .apply-btn { padding: 8px 12px; font-size: 0.8rem; }
+  .eu-map { height: 290px; }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  .mnav-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 9px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .mnav-btn.active {
+    background: var(--core-bg);
+    color: var(--core);
+  }
+}

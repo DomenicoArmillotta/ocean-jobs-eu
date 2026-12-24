@@ -16,8 +16,10 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import os
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -170,6 +172,44 @@ def fetch_page_text(url: str) -> str:
         return ""
 
 
+CV_REFERENCE_TEXT = (
+    "oceanography marine biology marine ecology carbon cycle zooplankton biomass "
+    "metabolism optical respirometry nekton microplastics textile fibers ionian sea "
+    "oceanographic cruise sampling laboratory filtration ftir spectroscopy statistics "
+    "bioinformatics next generation sequencing ngs de novo rna assembly bash genome "
+    "curation python r data analysis environmental dna edna metabarcoding metagenomics "
+    "marine genomics biogeochemistry ocean modeling scientific diving scuba instructor "
+    "water quality ecotoxicology marine conservation coastal biodiversity"
+)
+
+_STOPWORDS = {
+    "the", "and", "for", "with", "from", "that", "this", "are", "was", "were",
+    "have", "has", "will", "your", "our", "you", "not", "but", "all", "can",
+    "more", "into", "about", "work", "job", "position", "role", "team",
+}
+
+
+def _tokenize(text: str) -> list[str]:
+    return [
+        w for w in re.findall(r"[a-z]{3,}", text.lower())
+        if w not in _STOPWORDS
+    ]
+
+
+_CV_VEC = Counter(_tokenize(CV_REFERENCE_TEXT))
+_CV_NORM = math.sqrt(sum(v * v for v in _CV_VEC.values())) or 1.0
+
+
+def cv_cosine_similarity(text: str) -> float:
+    """Compute lightweight cosine similarity (0.0 - 1.0) between a job and the CV."""
+    vec = Counter(_tokenize(text))
+    if not vec:
+        return 0.0
+    dot = sum(vec[k] * _CV_VEC[k] for k in vec.keys() & _CV_VEC.keys())
+    norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+    return dot / (norm * _CV_NORM)
+
+
 def compute_score_and_tier(
     title_lower: str,
     body_lower: str,
@@ -182,15 +222,16 @@ def compute_score_and_tier(
     tech_hits = find_matches(f"{title_lower} {body_lower}", TECH_BONUS_KEYWORDS)
 
     score = 0
-    score += min(70, len(set(title_core)) * 45)
-    score += min(40, len(set(body_core)) * 16)
-    score += min(35, len(set(title_rel)) * 24)
-    score += min(24, len(set(body_rel)) * 10)
+    score += min(60, len(set(title_core)) * 40)
+    score += min(35, len(set(body_core)) * 14)
+    score += min(30, len(set(title_rel)) * 20)
+    score += min(20, len(set(body_rel)) * 8)
 
-    # Tech bonus only counts if there is at least one domain match
     has_domain = bool(title_core or body_core or title_rel or body_rel)
     if has_domain:
-        score += min(20, len(set(tech_hits)) * 5)
+        score += min(18, len(set(tech_hits)) * 5)
+        sim = cv_cosine_similarity(f"{title_lower} {body_lower}")
+        score += min(22, int(round(sim * 95)))
 
     score = min(100, score)
 
@@ -205,6 +246,32 @@ def compute_score_and_tier(
         matched = []
 
     return score, tier, matched
+
+
+def extract_deadline(text: str) -> str:
+    """Extract application deadline if explicitly mentioned in text."""
+    patterns = [
+        r"(?:deadline|closing date|apply by|application deadline|close date)[:\s]+(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})",
+        r"(?:deadline|closing date|apply by|application deadline)[:\s]+(\d{4}-\d{2}-\d{2})",
+        r"(?:deadline|closing date|apply by|application deadline)[:\s]+(\d{1,2}/\d{1,2}/\d{4})",
+    ]
+    for pat in patterns:
+        m = re.search(pat, text, flags=re.IGNORECASE)
+        if m:
+            return parse_date(m.group(1))
+    return ""
+
+
+def detect_profiles(text_lower: str) -> list[str]:
+    """Tag job with matching CV tracks: marine, lab, bioinfo."""
+    tracks: list[str] = []
+    if any(k in text_lower for k in ("oceanograph", "marine biolog", "marine ecolog", "carbon cycle", "zooplankton", "plankton", "ocean model", "biogeochem", "scientific div", "research cruise", "coastal")):
+        tracks.append("marine")
+    if any(k in text_lower for k in ("microplastic", "ftir", "pollution", "ecotoxicolog", "water quality", "laboratory", "contaminant", "analytical", "marine litter", "filtration")):
+        tracks.append("lab")
+    if any(k in text_lower for k in ("bioinformatic", "edna", "environmental dna", "metagenom", "metabarcod", "genomic", "ngs", "transcriptom", "molecular ecolog", "rna", "sequencing")):
+        tracks.append("bioinfo")
+    return tracks or ["marine"]
 
 
 def classify_job(
@@ -251,6 +318,7 @@ def classify_job(
 
     summary_src = description if len(description) >= 40 else (deep_text or description)
     summary = (summary_src[:240] + "…") if len(summary_src) > 240 else summary_src
+    full_for_meta = f"{title} {description} {deep_text}"
 
     return {
         "id": job_id,
@@ -261,6 +329,8 @@ def classify_job(
         "role_type": role_type,
         "tier": tier,
         "score": score,
+        "profiles": detect_profiles(f"{title_lower} {body_lower}"),
+        "deadline": extract_deadline(full_for_meta),
         "matched_keywords": matched,
         "source": source,
         "published_at": parse_date(raw_job.get("published_at")),
@@ -1520,6 +1590,30 @@ def run_all_sources() -> dict[str, Any]:
             ["https://ecoaqua.ulpgc.es/en/job-offers"],
             country="Spain",
             href_must_contain=("job", "offer", "call", "phd"),
+        ),
+        "Univ. of East Anglia (UK)": lambda: fetch_html_portal(
+            "Univ. of East Anglia",
+            ["https://vacancies.uea.ac.uk/vacancies/vacancy-search-results.aspx"],
+            country="United Kingdom",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "Uppsala University (SE)": lambda: fetch_html_portal(
+            "Uppsala University",
+            ["https://www.uu.se/en/about-uu/join-us/jobs-and-vacancies"],
+            country="Sweden",
+            href_must_contain=("job", "varbi", "vacanc"),
+        ),
+        "Univ. of Oslo (NO)": lambda: fetch_html_portal(
+            "Univ. of Oslo",
+            ["https://www.uio.no/english/about/vacancies/"],
+            country="Norway",
+            href_must_contain=("jobbnorge", "vacanc", "job"),
+        ),
+        "UBO Brest (FR)": lambda: fetch_html_portal(
+            "UBO Brest",
+            ["https://www.univ-brest.fr/fr/page/offres-demploi"],
+            country="France",
+            href_must_contain=("offre", "emploi", "job"),
         ),
         # --- Specialized Marine Boards & Corporate Aggregators ---
         "EarthWorks-Jobs": fetch_earthworks,
