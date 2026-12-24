@@ -668,8 +668,12 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
                             it["_task_name"] = name
                         pw_results.extend(found)
                         SOURCE_NOTES[name] = "Playwright OK"
-                        if name in source_stats:
-                            source_stats[name]["raw"] += len(found)
+                        for s_key in source_stats:
+                            if s_key == name or s_key.split(" (")[0].strip() == name:
+                                source_stats[s_key]["raw"] += len(found)
+                                for it in found:
+                                    it["_task_name"] = s_key
+                                break
                     elif name not in SOURCE_NOTES:
                         SOURCE_NOTES[name] = "0 links (JS/empty)"
                 except Exception as exc:
@@ -1387,18 +1391,11 @@ def run_all_sources() -> dict[str, Any]:
             force_europe=False,
         ),
         # --- Microplastics / FTIR Labs & Environmental Consultancy ---
-        "Eurofins (BE/EU)": lambda: fetch_html_portal(
+        "Eurofins (UK/EU)": lambda: fetch_html_portal(
             "Eurofins",
-            ["https://careers.eurofins.com/be/", "https://careers.eurofins.com/uk/"],
-            country="Belgium",
+            ["https://careers.eurofins.com/uk/"],
+            country="United Kingdom",
             href_must_contain=("job", "career", "vacanc"),
-        ),
-        "SGS": lambda: fetch_html_portal(
-            "SGS",
-            ["https://www.sgs.com/en/careers"],
-            country="Europe",
-            href_must_contain=("job", "career", "smartrecruiters"),
-            force_europe=False,
         ),
         "Bureau Veritas": lambda: fetch_html_portal(
             "Bureau Veritas",
@@ -1421,25 +1418,11 @@ def run_all_sources() -> dict[str, Any]:
             href_must_contain=("job", "career"),
             force_europe=False,
         ),
-        "Ramboll": lambda: fetch_html_portal(
-            "Ramboll",
-            ["https://www.ramboll.com/careers"],
-            country="Denmark",
-            href_must_contain=("job", "career", "vacanc"),
-            force_europe=False,
-        ),
         "ERM": lambda: fetch_html_portal(
             "ERM",
             ["https://www.erm.com/careers/"],
             country="United Kingdom",
             href_must_contain=("job", "career", "workday"),
-            force_europe=False,
-        ),
-        "WSP": lambda: fetch_html_portal(
-            "WSP",
-            ["https://www.wsp.com/en-gl/careers"],
-            country="Europe",
-            href_must_contain=("job", "career"),
             force_europe=False,
         ),
         "Mott MacDonald": lambda: fetch_html_portal(
@@ -1481,25 +1464,13 @@ def run_all_sources() -> dict[str, Any]:
             country="United Kingdom",
             href_must_contain=("job", "career", "greenhouse"),
         ),
-        "BaseClear (NL)": lambda: fetch_html_portal(
-            "BaseClear",
-            ["https://www.baseclear.com/about-us/careers/"],
-            country="Netherlands",
-            href_must_contain=("job", "career", "vacanc"),
-        ),
-        "NIBIO (Norway)": lambda: fetch_html_portal(
-            "NIBIO",
-            ["https://www.nibio.no/en/about-nibio/vacancies"],
-            country="Norway",
-            href_must_contain=("jobbnorge", "vacanc", "job"),
-        ),
         "Bioinformatics BCN (ES)": lambda: fetch_html_portal(
             "Bioinformatics Barcelona",
             ["https://bioinformaticsbarcelona.eu/jobs/"],
             country="Spain",
             href_must_contain=("/job/",),
         ),
-        # --- Additional European Marine Universities & Research ---
+        # --- Additional European Marine Universities & Aquatic Research ---
         "Univ. of Plymouth (UK)": lambda: fetch_html_portal(
             "Univ. of Plymouth",
             ["https://www.plymouth.ac.uk/about-us/jobs"],
@@ -1512,11 +1483,23 @@ def run_all_sources() -> dict[str, Any]:
             country="United Kingdom",
             href_must_contain=("job", "vacanc"),
         ),
-        "SDU Denmark": lambda: fetch_html_portal(
-            "Univ. of Southern Denmark",
-            ["https://www.sdu.dk/en/om_sdu/ledige_stillinger"],
-            country="Denmark",
-            href_must_contain=("job", "stilling", "vacanc"),
+        "Univ. of Aberdeen (UK)": lambda: fetch_html_portal(
+            "Univ. of Aberdeen",
+            ["https://www.abdnjobs.co.uk/"],
+            country="United Kingdom",
+            href_must_contain=("job", "vacanc"),
+        ),
+        "Univ. of St Andrews (UK)": lambda: fetch_html_portal(
+            "Univ. of St Andrews",
+            ["https://www.vacancies.st-andrews.ac.uk/"],
+            country="United Kingdom",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "Univ. of Bristol (UK)": lambda: fetch_html_portal(
+            "Univ. of Bristol",
+            ["https://www.bristol.ac.uk/jobs/"],
+            country="United Kingdom",
+            href_must_contain=("job", "vacanc"),
         ),
         "Aalto University (FI)": lambda: fetch_html_portal(
             "Aalto University",
@@ -1524,29 +1507,95 @@ def run_all_sources() -> dict[str, Any]:
             country="Finland",
             href_must_contain=("position", "job", "workday"),
         ),
-        "KTH Stockholm (SE)": lambda: fetch_html_portal(
-            "KTH Stockholm",
-            ["https://www.kth.se/en/om/work-at-kth/lediga-jobb-1.572888"],
-            country="Sweden",
-            href_must_contain=("job", "varbi", "vacanc"),
-        ),
-        "EPA Ireland": lambda: fetch_html_portal(
-            "EPA Ireland",
-            ["https://www.epa.ie/who-we-are/work-with-us/"],
-            country="Ireland",
-            href_must_contain=("job", "vacanc", "career"),
-        ),
         "Archipelagos (Greece)": lambda: fetch_html_portal(
             "Archipelagos Institute",
             ["https://archipelago.gr/get-involved/placements-and-internships/"],
             country="Greece",
             href_must_contain=("intern", "placement", "research", "apply"),
         ),
-        "One Ocean Foundation (IT)": lambda: fetch_html_portal(
-            "One Ocean Foundation",
-            ["https://www.1ocean.org/work-with-us"],
+        "ETH Zurich (CH)": lambda: fetch_html_portal(
+            "ETH Zurich",
+            ["https://jobs.ethz.ch/"],
+            country="Switzerland",
+            href_must_contain=("/job/", "view"),
+        ),
+        "Eawag Aquatic (CH)": lambda: fetch_html_portal(
+            "Eawag",
+            ["https://apply.refline.ch/673277/search.html"],
+            country="Switzerland",
+            href_must_contain=("refline", "pub", "job"),
+        ),
+        "TU Delft (NL)": lambda: fetch_html_portal(
+            "TU Delft",
+            ["https://www.tudelft.nl/en/about-tu-delft/working-at-tu-delft/search-jobs"],
+            country="Netherlands",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "Utrecht University (NL)": lambda: fetch_html_portal(
+            "Utrecht University",
+            ["https://www.uu.nl/en/organisation/working-at-utrecht-university/jobs"],
+            country="Netherlands",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "Univ. of Amsterdam (NL)": lambda: fetch_html_portal(
+            "Univ. of Amsterdam",
+            ["https://vacatures.uva.nl/"],
+            country="Netherlands",
+            href_must_contain=("vacat", "job"),
+        ),
+        "Univ. of Groningen (NL)": lambda: fetch_html_portal(
+            "Univ. of Groningen",
+            ["https://www.rug.nl/about-ug/work-with-us/job-opportunities/"],
+            country="Netherlands",
+            href_must_contain=("job", "vacanc"),
+        ),
+        "Leiden University (NL)": lambda: fetch_html_portal(
+            "Leiden University",
+            ["https://www.universiteitleiden.nl/en/vacancies"],
+            country="Netherlands",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "Univ. of Bremen (DE)": lambda: fetch_html_portal(
+            "Univ. of Bremen",
+            ["https://www.uni-bremen.de/en/university/the-university-as-an-employer/job-vacancies-1"],
+            country="Germany",
+            href_must_contain=("job", "stelle", "vacanc"),
+        ),
+        "Univ. of Hamburg (DE)": lambda: fetch_html_portal(
+            "Univ. of Hamburg",
+            ["https://www.uni-hamburg.de/en/stellenangebote.html"],
+            country="Germany",
+            href_must_contain=("stelle", "job", "vacanc"),
+        ),
+        "Univ. of Kiel CAU (DE)": lambda: fetch_html_portal(
+            "Univ. of Kiel",
+            ["https://www.uni-kiel.de/en/university/working-at-cau/job-openings"],
+            country="Germany",
+            href_must_contain=("stelle", "job", "vacanc"),
+        ),
+        "Univ. of Oldenburg (DE)": lambda: fetch_html_portal(
+            "Univ. of Oldenburg",
+            ["https://uol.de/en/jobs"],
+            country="Germany",
+            href_must_contain=("stelle", "job", "vacanc"),
+        ),
+        "Univ. of Rostock (DE)": lambda: fetch_html_portal(
+            "Univ. of Rostock",
+            ["https://www.uni-rostock.de/en/university/working-at-the-university/job-openings/"],
+            country="Germany",
+            href_must_contain=("stelle", "job", "vacanc"),
+        ),
+        "Univ. of Bologna (IT)": lambda: fetch_html_portal(
+            "Univ. of Bologna",
+            ["https://bandi.unibo.it/"],
             country="Italy",
-            href_must_contain=("work", "job", "career", "position"),
+            href_must_contain=("bando", "assegni", "ricerca", "call"),
+        ),
+        "Univ. of Trieste (IT)": lambda: fetch_html_portal(
+            "Univ. of Trieste",
+            ["https://www.units.it/en/about/jobs"],
+            country="Italy",
+            href_must_contain=("bando", "job", "concors", "call"),
         ),
         "Arbeitnow": fetch_arbeitnow,
         "Remotive": fetch_remotive,
