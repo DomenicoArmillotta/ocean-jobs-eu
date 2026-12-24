@@ -160,6 +160,21 @@ body {
 }
 
 .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+.update-btn {
+  border: 1px solid var(--border-strong);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+.update-btn:hover { background: var(--accent); color: #04131c; transform: translateY(-1px); }
+.update-btn:disabled { opacity: 0.6; cursor: wait; }
 [data-theme="dark"] .moon-icon { display: none; }
 [data-theme="light"] .sun-icon { display: none; }
 

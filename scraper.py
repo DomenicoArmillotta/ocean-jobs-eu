@@ -101,30 +101,38 @@ def find_matches(text_lower: str, keywords: list[str]) -> list[str]:
     return found
 
 
-def detect_country(location: str, full_text: str) -> tuple[str, bool]:
+def detect_country(location: str, full_text: str, force_europe: bool = False) -> tuple[str, bool]:
     """Return (country_name, is_europe)."""
     loc_lower = location.lower()
-    text_lower = f"{loc_lower} {full_text[:600].lower()}"
+    text_lower = f"{loc_lower} {full_text[:800].lower()}"
 
+    # Reject only if explicitly outside Europe
     for non_eu in NON_EUROPE_INDICATORS:
         if re.search(rf"\b{re.escape(non_eu)}\b", loc_lower):
             return ("Outside Europe", False)
 
+    # Check location field against European countries
     for country, aliases in EUROPE_COUNTRIES.items():
         for alias in aliases:
             if re.search(rf"\b{re.escape(alias)}\b", loc_lower):
                 return (country, True)
 
-    if not loc_lower or loc_lower in ("various", "remote", "tbd", "not specified"):
-        for non_eu in NON_EUROPE_INDICATORS:
-            if re.search(rf"\b{re.escape(non_eu)}\b", text_lower):
-                return ("Outside Europe", False)
-        for country, aliases in EUROPE_COUNTRIES.items():
-            for alias in aliases:
-                if len(alias) > 2 and re.search(rf"\b{re.escape(alias)}\b", text_lower):
-                    return (country, True)
+    # Check full text for European countries
+    for country, aliases in EUROPE_COUNTRIES.items():
+        for alias in aliases:
+            if len(alias) > 2 and re.search(rf"\b{re.escape(alias)}\b", text_lower):
+                return (country, True)
 
-    return ("Europe / Unspecified", True) if not loc_lower else (location[:40], False)
+    # Check full text for explicit non-Europe indicators
+    for non_eu in NON_EUROPE_INDICATORS:
+        if re.search(rf"\b{re.escape(non_eu)}\b", text_lower):
+            return ("Outside Europe", False)
+
+    if force_europe:
+        return ("Europe", True)
+
+    # If no non-EU indicator was found anywhere, keep as Europe / International
+    return ("Europe / International", True)
 
 
 def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[str, Any] | None:
@@ -155,11 +163,7 @@ def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[st
     else:
         return None
 
-    country, is_eu = detect_country(location, f"{title} {org} {description}")
-    if force_europe and not is_eu and country != "Outside Europe":
-        is_eu = True
-        if not location:
-            country = "Europe"
+    country, is_eu = detect_country(location, f"{title} {org} {description}", force_europe=force_europe)
     if not is_eu:
         return None
 

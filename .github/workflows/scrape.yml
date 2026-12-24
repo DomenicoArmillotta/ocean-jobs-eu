@@ -4,6 +4,11 @@ on:
   schedule:
     # Runs twice a day at 06:00 and 18:00 UTC
     - cron: "0 6,18 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scraper.py"
+      - "config.py"
   workflow_dispatch:
 
 permissions:

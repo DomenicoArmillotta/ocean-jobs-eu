@@ -1,9 +1,10 @@
-/* OceanJobs EU — Client-side filtering, bookmarks & theme */
+/* OceanJobs EU — Client-side filtering, bookmarks, CV tracking & live sync */
 
 const STORAGE_SAVED = "oceanjobs_saved_ids_v1";
 const STORAGE_HIDDEN = "oceanjobs_hidden_ids_v1";
 const STORAGE_APPLIED = "oceanjobs_applied_ids_v1";
 const STORAGE_THEME = "oceanjobs_theme_v1";
+const STORAGE_GH_TOKEN = "oceanjobs_gh_pat_v1";
 
 const DEFAULT_REPO = "DomenicoArmillotta/ocean-jobs-eu";
 
@@ -30,6 +31,7 @@ const els = {
   nextUpdate: document.getElementById("next-update"),
   syncStatus: document.getElementById("sync-status"),
   syncStatusText: document.getElementById("sync-status-text"),
+  manualUpdateBtn: document.getElementById("manual-update-btn"),
   statVisible: document.getElementById("stat-visible"),
   statCore: document.getElementById("stat-core"),
   statRelated: document.getElementById("stat-related"),
@@ -85,11 +87,11 @@ function populateSelects() {
   const sources = [...new Set(state.jobs.map((j) => j.source).filter(Boolean))].sort();
 
   els.country.innerHTML =
-    '<option value="all">Tutti i Paesi EU</option>' +
+    '<option value="all">All EU Countries</option>' +
     countries.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
 
   els.source.innerHTML =
-    '<option value="all">Tutte le fonti</option>' +
+    '<option value="all">All Sources</option>' +
     sources.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
 }
 
@@ -129,11 +131,11 @@ function getFilteredJobs() {
 
 function render() {
   const filtered = getFilteredJobs();
+  const relatedCount = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
 
-  // Stats
   els.statVisible.textContent = filtered.length;
   els.statCore.textContent = state.jobs.filter((j) => j.tier === "core" && !state.hidden.has(j.id)).length;
-  els.statRelated.textContent = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
+  els.statRelated.textContent = relatedCount;
   els.statSaved.textContent = state.saved.size;
   els.statApplied.textContent = state.applied.size;
   els.tabSavedCount.textContent = state.saved.size;
@@ -147,10 +149,14 @@ function render() {
   }
 
   if (filtered.length === 0) {
+    const hint =
+      !state.includeRelated && relatedCount > 0 && state.tab === "all"
+        ? `<p>There are <strong>${relatedCount}</strong> listings in related fields. Toggle <em>"Include related fields"</em> above to view them.</p>`
+        : `<p>Try enabling <em>"Include related fields"</em>, clearing filters, or clicking <strong>↻ Update Now</strong>.</p>`;
     els.container.innerHTML = `
       <div class="empty-state">
-        <strong>Nessuna offerta trovata con questi filtri.</strong>
-        <p>Prova ad attivare il flag <em>"Includi campi affini"</em> o ad ampliare i filtri.</p>
+        <strong>No listings match the current filters.</strong>
+        ${hint}
       </div>`;
     return;
   }
@@ -163,7 +169,7 @@ function render() {
       const tierBadge =
         job.tier === "core"
           ? '<span class="badge badge-core">Core</span>'
-          : '<span class="badge badge-related">Campo affine</span>';
+          : '<span class="badge badge-related">Related Field</span>';
       const kws = (job.matched_keywords || [])
         .slice(0, 5)
         .map((k) => `<span class="kw-chip">${escapeHtml(k)}</span>`)
@@ -188,18 +194,18 @@ function render() {
           ${kws ? `<div class="kw-list">${kws}</div>` : ""}
           <div class="job-footer">
             <div class="job-actions">
-              <label class="cv-check ${isApplied ? "applied" : ""}" title="Spunta se hai inviato il CV">
+              <label class="cv-check ${isApplied ? "applied" : ""}" title="Check if you sent your CV">
                 <input type="checkbox" data-action="applied" data-id="${escapeHtml(job.id)}" ${isApplied ? "checked" : ""} />
-                <span>CV inviato</span>
+                <span>CV Sent</span>
               </label>
               <button class="action-btn ${isSaved ? "saved" : ""}" data-action="save" data-id="${escapeHtml(job.id)}" type="button">
-                ${isSaved ? "★ Salvata" : "☆ Salva"}
+                ${isSaved ? "★ Saved" : "☆ Save"}
               </button>
-              <button class="action-btn" data-action="hide" data-id="${escapeHtml(job.id)}" type="button" title="Nascondi offerta">
-                Nascondi
+              <button class="action-btn" data-action="hide" data-id="${escapeHtml(job.id)}" type="button" title="Hide listing">
+                Hide
               </button>
             </div>
-            <a class="apply-btn" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">Apri ↗</a>
+            <a class="apply-btn" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
         </article>
       `;
@@ -207,16 +213,142 @@ function render() {
     .join("");
 }
 
-function initEvents() {
-  els.search.addEventListener("input", (e) => {
-    state.search = e.target.value;
-    render();
-  });
+function detectRepoSlug() {
+  const host = window.location.hostname;
+  if (host.endsWith(".github.io")) {
+    const owner = host.replace(".github.io", "");
+    const repo = window.location.pathname.split("/").filter(Boolean)[0];
+    if (owner && repo) return `${owner}/${repo}`;
+  }
+  return DEFAULT_REPO;
+}
 
-  els.includeRelated.addEventListener("change", (e) => {
-    state.includeRelated = e.target.checked;
-    render();
-  });
+async function triggerManualUpdate() {
+  const slug = detectRepoSlug();
+  const workflowUrl = `https://github.com/${slug}/actions/workflows/scrape.yml`;
+  const token = localStorage.getItem(STORAGE_GH_TOKEN);
+
+  if (!token) {
+    const entered = window.prompt(
+      "To trigger updates in 1 click directly from this page, paste a GitHub Personal Access Token (with Actions: Read & Write permission).\n\nLeave blank and click OK to open the GitHub Actions page instead."
+    );
+    if (entered === null) return;
+    if (entered.trim()) {
+      localStorage.setItem(STORAGE_GH_TOKEN, entered.trim());
+    } else {
+      window.open(workflowUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+  }
+
+  const activeToken = localStorage.getItem(STORAGE_GH_TOKEN);
+  els.manualUpdateBtn.disabled = true;
+  els.manualUpdateBtn.textContent = "↻ Triggering…";
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${slug}/actions/workflows/scrape.yml/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${activeToken}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ ref: "main" }),
+      }
+    );
+
+    if (res.status === 204) {
+      els.syncStatus.className = "status-pill status-running";
+      els.syncStatusText.textContent = "Updating now…";
+      els.manualUpdateBtn.textContent = "✓ Started!";
+      setTimeout(() => {
+        els.manualUpdateBtn.disabled = false;
+        els.manualUpdateBtn.textContent = "↻ Update Now";
+        checkSyncStatus();
+      }, 4000);
+    } else if (res.status === 401 || res.status === 403) {
+      localStorage.removeItem(STORAGE_GH_TOKEN);
+      alert("Invalid or expired GitHub token. Opening GitHub Actions page instead.");
+      window.open(workflowUrl, "_blank", "noopener,noreferrer");
+      els.manualUpdateBtn.disabled = false;
+      els.manualUpdateBtn.textContent = "↻ Update Now";
+    } else {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch {
+    window.open(workflowUrl, "_blank", "noopener,noreferrer");
+    els.manualUpdateBtn.disabled = false;
+    els.manualUpdateBtn.textContent = "↻ Update Now";
+  }
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const hours = state.scheduleHours || [6, 18];
+  const candidates = [];
+  for (const dayOffset of [0, 1]) {
+    for (const h of hours) {
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, h, 0, 0));
+      if (d > now) candidates.push(d);
+    }
+  }
+  candidates.sort((a, b) => a - b);
+  if (!candidates.length) return;
+  const diffMs = candidates[0] - now;
+  const totalMins = Math.max(1, Math.floor(diffMs / 60000));
+  const hh = Math.floor(totalMins / 60);
+  const mm = totalMins % 60;
+  els.nextUpdate.textContent = `Next update: in ${hh}h ${mm}m`;
+}
+
+async function checkSyncStatus() {
+  const slug = detectRepoSlug();
+  els.syncStatus.href = `https://github.com/${slug}/actions`;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${slug}/actions/runs?per_page=1`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const run = (data.workflow_runs || [])[0];
+    if (!run) {
+      els.syncStatus.className = "status-pill status-idle";
+      els.syncStatusText.textContent = "Awaiting 1st run";
+      return;
+    }
+    els.syncStatus.href = run.html_url || els.syncStatus.href;
+    if (run.status === "in_progress" || run.status === "queued") {
+      els.syncStatus.className = "status-pill status-running";
+      els.syncStatusText.textContent = "Updating now…";
+    } else if (run.conclusion === "success") {
+      const ageHours = (Date.now() - new Date(run.updated_at).getTime()) / 3600000;
+      if (ageHours > 15) {
+        els.syncStatus.className = "status-pill status-error";
+        els.syncStatusText.textContent = "Stale (>15h)";
+      } else {
+        els.syncStatus.className = "status-pill status-ok";
+        els.syncStatusText.textContent = "Active · OK";
+      }
+    } else {
+      els.syncStatus.className = "status-pill status-error";
+      els.syncStatusText.textContent = `Failed (${run.conclusion || "error"})`;
+    }
+  } catch {
+    if (state.updatedAt) {
+      const ageHours = (Date.now() - new Date(state.updatedAt).getTime()) / 3600000;
+      els.syncStatus.className = ageHours > 15 ? "status-pill status-error" : "status-pill status-ok";
+      els.syncStatusText.textContent = ageHours > 15 ? "Stale (>15h)" : "Active · OK";
+    } else {
+      els.syncStatus.className = "status-pill status-idle";
+      els.syncStatusText.textContent = "Status N/A";
+    }
+  }
+}
+
+function initEvents() {
+  els.search.addEventListener("input", (e) => { state.search = e.target.value; render(); });
+  els.includeRelated.addEventListener("change", (e) => { state.includeRelated = e.target.checked; render(); });
+  els.manualUpdateBtn.addEventListener("click", triggerManualUpdate);
 
   document.querySelectorAll(".seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -291,7 +423,6 @@ function initEvents() {
     }
   });
 
-  // Theme
   const savedTheme = localStorage.getItem(STORAGE_THEME) || "dark";
   document.documentElement.setAttribute("data-theme", savedTheme);
   els.themeToggle.addEventListener("click", () => {
@@ -300,78 +431,6 @@ function initEvents() {
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem(STORAGE_THEME, next);
   });
-}
-
-function updateCountdown() {
-  const now = new Date();
-  const hours = state.scheduleHours || [6, 18];
-  const candidates = [];
-  for (const dayOffset of [0, 1]) {
-    for (const h of hours) {
-      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, h, 0, 0));
-      if (d > now) candidates.push(d);
-    }
-  }
-  candidates.sort((a, b) => a - b);
-  if (!candidates.length) return;
-  const diffMs = candidates[0] - now;
-  const totalMins = Math.max(1, Math.floor(diffMs / 60000));
-  const hh = Math.floor(totalMins / 60);
-  const mm = totalMins % 60;
-  els.nextUpdate.textContent = `Prossimo agg.: tra ${hh}h ${mm}m`;
-}
-
-function detectRepoSlug() {
-  const host = window.location.hostname;
-  if (host.endsWith(".github.io")) {
-    const owner = host.replace(".github.io", "");
-    const repo = window.location.pathname.split("/").filter(Boolean)[0];
-    if (owner && repo) return `${owner}/${repo}`;
-  }
-  return DEFAULT_REPO;
-}
-
-async function checkSyncStatus() {
-  const slug = detectRepoSlug();
-  els.syncStatus.href = `https://github.com/${slug}/actions`;
-  try {
-    const res = await fetch(`https://api.github.com/repos/${slug}/actions/runs?per_page=1`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const run = (data.workflow_runs || [])[0];
-    if (!run) {
-      els.syncStatus.className = "status-pill status-idle";
-      els.syncStatusText.textContent = "In attesa 1° avvio";
-      return;
-    }
-    els.syncStatus.href = run.html_url || els.syncStatus.href;
-    if (run.status === "in_progress" || run.status === "queued") {
-      els.syncStatus.className = "status-pill status-running";
-      els.syncStatusText.textContent = "In aggiornamento…";
-    } else if (run.conclusion === "success") {
-      const ageHours = (Date.now() - new Date(run.updated_at).getTime()) / 3600000;
-      if (ageHours > 15) {
-        els.syncStatus.className = "status-pill status-error";
-        els.syncStatusText.textContent = "Possibile blocco (>15h)";
-      } else {
-        els.syncStatus.className = "status-pill status-ok";
-        els.syncStatusText.textContent = "Attivo · OK";
-      }
-    } else {
-      els.syncStatus.className = "status-pill status-error";
-      els.syncStatusText.textContent = `Bloccato (${run.conclusion || "errore"})`;
-    }
-  } catch {
-    // Fallback to updated_at timestamp if GitHub API rate-limits
-    if (state.updatedAt) {
-      const ageHours = (Date.now() - new Date(state.updatedAt).getTime()) / 3600000;
-      els.syncStatus.className = ageHours > 15 ? "status-pill status-error" : "status-pill status-ok";
-      els.syncStatusText.textContent = ageHours > 15 ? "Non aggiornato (>15h)" : "Attivo · OK";
-    } else {
-      els.syncStatus.className = "status-pill status-idle";
-      els.syncStatusText.textContent = "Stato N/D";
-    }
-  }
 }
 
 async function loadData() {
@@ -387,9 +446,11 @@ async function loadData() {
 
     if (payload.updated_at) {
       const dt = new Date(payload.updated_at);
-      els.lastUpdated.textContent = "Aggiornato: " + dt.toLocaleString("it-IT", {
+      els.lastUpdated.textContent = "Updated: " + dt.toLocaleString("en-GB", {
         day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
       });
+    } else {
+      els.lastUpdated.textContent = "Updated: never";
     }
 
     if (payload.source_stats) {
@@ -400,11 +461,11 @@ async function loadData() {
 
     populateSelects();
     render();
-  } catch (err) {
+  } catch {
     els.container.innerHTML = `
       <div class="empty-state">
-        <strong>Dati non ancora disponibili.</strong>
-        <p>Esegui <code>python scraper.py</code> oppure avvia la GitHub Action <em>Scrape Ocean Jobs</em> per generare <code>docs/data/jobs.json</code>.</p>
+        <strong>No data available yet.</strong>
+        <p>Click <strong>↻ Update Now</strong> above to run the GitHub Actions scraper and populate <code>docs/data/jobs.json</code>.</p>
       </div>`;
   } finally {
     updateCountdown();
