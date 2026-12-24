@@ -564,10 +564,10 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
                 locale="en-US",
                 viewport={"width": 1280, "height": 900},
             )
-            page = context.new_page()
             for item in queue:
                 name = item["name"]
                 url = item["url"]
+                page = context.new_page()
                 try:
                     resp = page.goto(url, wait_until="domcontentloaded", timeout=12000)
                     page.wait_for_timeout(1500)
@@ -598,6 +598,8 @@ def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dic
                 except Exception as exc:
                     SOURCE_NOTES[name] = f"PW:{type(exc).__name__}"
                     log_source(name, f"[Stage 2 Playwright] ERROR {type(exc).__name__}: {str(exc)[:120]}")
+                finally:
+                    page.close()
             browser.close()
     except Exception as exc:
         logger.warning("Playwright fallback failed: %s", exc)
