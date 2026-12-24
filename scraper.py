@@ -1129,9 +1129,9 @@ def run_all_sources() -> dict[str, Any]:
         ),
         "CMCC (Italy)": lambda: fetch_html_portal(
             "CMCC",
-            ["https://www.cmcc.it/jobs"],
+            ["https://www.cmcc.it/careers"],
             country="Italy",
-            href_must_contain=("/jobs/", "position", "fellow", "research"),
+            href_must_contain=("/jobs/", "/careers/", "position", "fellow", "research"),
         ),
         "OGS (Italy)": lambda: fetch_html_portal(
             "OGS",
@@ -1568,29 +1568,11 @@ def run_all_sources() -> dict[str, Any]:
             href_must_contain=("bando", "assegni", "ricerca", "call"),
         ),
         # --- Top Switzerland, Austria, Germany, UK, Italy & Portugal Universities ---
-        "EPFL (Switzerland)": lambda: fetch_html_portal(
-            "EPFL",
-            ["https://recruiting.epfl.ch/"],
-            country="Switzerland",
-            href_must_contain=("job", "vacanc", "position"),
-        ),
-        "Univ. of Zurich (CH)": lambda: fetch_html_portal(
-            "Univ. of Zurich",
-            ["https://jobs.uzh.ch/"],
-            country="Switzerland",
-            href_must_contain=("job", "offene-stellen", "view"),
-        ),
         "Univ. of Basel (CH)": lambda: fetch_html_portal(
             "Univ. of Basel",
             ["https://jobs.unibas.ch/"],
             country="Switzerland",
             href_must_contain=("job", "offene-stellen", "view"),
-        ),
-        "Univ. of Geneva (CH)": lambda: fetch_html_portal(
-            "Univ. of Geneva",
-            ["https://jobs.unige.ch/"],
-            country="Switzerland",
-            href_must_contain=("job", "offre", "view"),
         ),
         "PSI Switzerland": lambda: fetch_html_portal(
             "PSI Switzerland",
@@ -1616,12 +1598,6 @@ def run_all_sources() -> dict[str, Any]:
             country="Germany",
             href_must_contain=("job", "wissenschaftler", "stelle"),
         ),
-        "LMU Munich (DE)": lambda: fetch_html_portal(
-            "LMU Munich",
-            ["https://job-portal.lmu.de/"],
-            country="Germany",
-            href_must_contain=("job", "stelle", "posting"),
-        ),
         "Univ. of Göttingen (DE)": lambda: fetch_html_portal(
             "Univ. of Göttingen",
             ["https://www.uni-goettingen.de/en/305402.html"],
@@ -1639,12 +1615,6 @@ def run_all_sources() -> dict[str, Any]:
             ["https://www.gfz-potsdam.de/en/career/job-offers"],
             country="Germany",
             href_must_contain=("job", "offer", "stelle"),
-        ),
-        "UFZ Helmholtz (DE)": lambda: fetch_html_portal(
-            "UFZ Helmholtz",
-            ["https://www.ufz.de/index.php?en=34274"],
-            country="Germany",
-            href_must_contain=("job", "stelle", "vacanc"),
         ),
         "Univ. of Cambridge (UK)": lambda: fetch_html_portal(
             "Univ. of Cambridge",
@@ -1675,18 +1645,6 @@ def run_all_sources() -> dict[str, Any]:
             ["https://www.jobs.manchester.ac.uk/"],
             country="United Kingdom",
             href_must_contain=("vacanc", "job"),
-        ),
-        "Univ. of Porto (PT)": lambda: fetch_html_portal(
-            "Univ. of Porto",
-            ["https://sigarra.up.pt/up/en/cnt_cand_geral.concursos_list"],
-            country="Portugal",
-            href_must_contain=("concurso", "bolsa", "job"),
-        ),
-        "Univ. of Padua (IT)": lambda: fetch_html_portal(
-            "Univ. of Padua",
-            ["https://www.unipd.it/en/working-university-padova"],
-            country="Italy",
-            href_must_contain=("bando", "assegni", "call", "job"),
         ),
         # --- Live-Verified 200 OK EU Research Networks, PhD Portals & Universities (25) ---
         "AcademicJobsOnline": lambda: fetch_html_portal(
@@ -1798,12 +1756,6 @@ def run_all_sources() -> dict[str, Any]:
             country="United Kingdom",
             href_must_contain=("job", "vacanc"),
         ),
-        "Chalmers (SE)": lambda: fetch_html_portal(
-            "Chalmers",
-            ["https://www.chalmers.se/en/about-chalmers/work-with-us/vacancies/"],
-            country="Sweden",
-            href_must_contain=("vacanc", "job", "varbi"),
-        ),
         "Nord University (NO)": lambda: fetch_html_portal(
             "Nord University",
             ["https://www.nord.no/en/about/vacancies"],
@@ -1834,19 +1786,7 @@ def run_all_sources() -> dict[str, Any]:
             country="Italy",
             href_must_contain=("concors", "bando", "assegni"),
         ),
-        "CSIC Spain": lambda: fetch_html_portal(
-            "CSIC Spain",
-            ["https://sede.csic.gob.es/servicios/formacion-y-empleo/convocatorias-personal"],
-            country="Spain",
-            href_must_contain=("convocator", "empleo", "contrato", "job"),
-        ),
         # --- Live-Verified 200 OK Batch 2: 32 EU Marine & Research Universities ---
-        "Univ. Bordeaux (FR)": lambda: fetch_html_portal(
-            "Univ. Bordeaux",
-            ["https://www.u-bordeaux.fr/universite/travailler-a-l-universite/offres-demploi"],
-            country="France",
-            href_must_contain=("offre", "emploi", "job", "recrut"),
-        ),
         "Univ. Nantes (FR)": lambda: fetch_html_portal(
             "Univ. Nantes",
             ["https://www.univ-nantes.fr/universite/recrutement"],
@@ -1883,12 +1823,6 @@ def run_all_sources() -> dict[str, Any]:
             country="France",
             href_must_contain=("offre", "emploi", "job", "recrut"),
         ),
-        "Univ. Politecnica Marche (IT)": lambda: fetch_html_portal(
-            "Univ. Politecnica Marche",
-            ["https://www.univpm.it/Entra/Concorsi"],
-            country="Italy",
-            href_must_contain=("concors", "bando", "assegni"),
-        ),
         "Univ. Florence (IT)": lambda: fetch_html_portal(
             "Univ. Florence",
             ["https://www.unifi.it/it/ateneo/lavora-con-noi"],
@@ -1907,23 +1841,11 @@ def run_all_sources() -> dict[str, Any]:
             country="Spain",
             href_must_contain=("enplegu", "empleo", "convocator", "job"),
         ),
-        "Univ. Azores (PT)": lambda: fetch_html_portal(
-            "Univ. Azores",
-            ["https://uac.pt/concursos/"],
-            country="Portugal",
-            href_must_contain=("concurso", "bolsa", "edital"),
-        ),
         "NOVA Lisbon (PT)": lambda: fetch_html_portal(
             "NOVA Lisbon",
             ["https://www.unl.pt/en/nova/recruitment"],
             country="Portugal",
             href_must_contain=("recruit", "concurso", "bolsa", "job"),
-        ),
-        "Univ. of Warwick (UK)": lambda: fetch_html_portal(
-            "Univ. of Warwick",
-            ["https://warwick-careers.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/xf-4b23c6c2/candidate/jobboard/vacancy/1/adv/"],
-            country="United Kingdom",
-            href_must_contain=("vacancy", "job"),
         ),
         "Univ. of Birmingham (UK)": lambda: fetch_html_portal(
             "Univ. of Birmingham",
@@ -1961,12 +1883,6 @@ def run_all_sources() -> dict[str, Any]:
             country="Ireland",
             href_must_contain=("vacanc", "job"),
         ),
-        "Univ. of Leipzig (DE)": lambda: fetch_html_portal(
-            "Univ. of Leipzig",
-            ["https://www.uni-leipzig.de/en/university/working-at-leipzig-university/job-opportunities"],
-            country="Germany",
-            href_must_contain=("stelle", "job", "vacanc"),
-        ),
         "Univ. of Greifswald (DE)": lambda: fetch_html_portal(
             "Univ. of Greifswald",
             ["https://www.uni-greifswald.de/en/university/information/jobs/"],
@@ -1997,12 +1913,6 @@ def run_all_sources() -> dict[str, Any]:
             country="Switzerland",
             href_must_contain=("refline", "pub", "job"),
         ),
-        "Linköping Univ (SE)": lambda: fetch_html_portal(
-            "Linköping University",
-            ["https://liu.se/en/work-at-liu/vacancies"],
-            country="Sweden",
-            href_must_contain=("vacanc", "job", "varbi"),
-        ),
         "Umeå University (SE)": lambda: fetch_html_portal(
             "Umeå University",
             ["https://www.umu.se/en/work-with-us/open-positions/"],
@@ -2026,12 +1936,6 @@ def run_all_sources() -> dict[str, Any]:
             ["https://cuni.cz/UKEN-109.html"],
             country="Europe",
             href_must_contain=("job", "vacanc", "position", "cuni"),
-        ),
-        "Univ. of Ljubljana (SI)": lambda: fetch_html_portal(
-            "Univ. of Ljubljana",
-            ["https://www.uni-lj.si/en/university/jobs"],
-            country="Europe",
-            href_must_contain=("job", "vacanc", "razpis"),
         ),
         # --- Live-Verified 200 OK Batch 3: 28 EU Universities & Research Centers ---
         "Univ. Pau UPPA (FR)": lambda: fetch_html_portal(
@@ -2057,18 +1961,6 @@ def run_all_sources() -> dict[str, Any]:
             ["https://www.emploi.cea.fr/accueil.aspx"],
             country="France",
             href_must_contain=("offre", "emploi", "job"),
-        ),
-        "Univ. Münster (DE)": lambda: fetch_html_portal(
-            "Univ. Münster",
-            ["https://www.uni-muenster.de/Rektorat/Stellen/"],
-            country="Germany",
-            href_must_contain=("stelle", "job", "ausschreibung"),
-        ),
-        "KIT Karlsruhe (DE)": lambda: fetch_html_portal(
-            "KIT Karlsruhe",
-            ["https://www.pse.kit.edu/english/karriere/joboffer.php"],
-            country="Germany",
-            href_must_contain=("job", "stelle", "offer"),
         ),
         "FU Berlin (DE)": lambda: fetch_html_portal(
             "FU Berlin",
@@ -2106,12 +1998,6 @@ def run_all_sources() -> dict[str, Any]:
             country="United Kingdom",
             href_must_contain=("vacanc", "job"),
         ),
-        "Univ. of Leicester (UK)": lambda: fetch_html_portal(
-            "Univ. of Leicester",
-            ["https://jobs.le.ac.uk/"],
-            country="United Kingdom",
-            href_must_contain=("vacanc", "job"),
-        ),
         "Univ. of Bath (UK)": lambda: fetch_html_portal(
             "Univ. of Bath",
             ["https://www.bath.ac.uk/jobs/"],
@@ -2130,21 +2016,9 @@ def run_all_sources() -> dict[str, Any]:
             country="United Kingdom",
             href_must_contain=("vacanc", "job"),
         ),
-        "Univ. of Limerick (IE)": lambda: fetch_html_portal(
-            "Univ. of Limerick",
-            ["https://www.ul.ie/hrvacancies/"],
-            country="Ireland",
-            href_must_contain=("vacanc", "job"),
-        ),
         "Univ. of Jyväskylä (FI)": lambda: fetch_html_portal(
             "Univ. of Jyväskylä",
             ["https://www.jyu.fi/en/about-us/work-with-us"],
-            country="Finland",
-            href_must_contain=("job", "vacanc", "rekry"),
-        ),
-        "Tampere Univ (FI)": lambda: fetch_html_portal(
-            "Tampere University",
-            ["https://www.tuni.fi/en/about-us/working-at-tampere-universities"],
             country="Finland",
             href_must_contain=("job", "vacanc", "rekry"),
         ),
@@ -2172,18 +2046,6 @@ def run_all_sources() -> dict[str, Any]:
             country="Italy",
             href_must_contain=("concors", "bando", "assegni"),
         ),
-        "Univ. Cagliari (IT)": lambda: fetch_html_portal(
-            "Univ. Cagliari",
-            ["https://www.unica.it/unica/it/ateneo_s14_ss1.page"],
-            country="Italy",
-            href_must_contain=("concors", "bando", "assegni"),
-        ),
-        "Univ. Sassari (IT)": lambda: fetch_html_portal(
-            "Univ. Sassari",
-            ["https://www.uniss.it/bandi"],
-            country="Italy",
-            href_must_contain=("bando", "concors", "assegni"),
-        ),
         "Univ. Malaga (ES)": lambda: fetch_html_portal(
             "Univ. Malaga",
             ["https://www.uma.es/servicio-de-investigacion/info/128945/contratos-de-personal-investigador/"],
@@ -2201,6 +2063,99 @@ def run_all_sources() -> dict[str, Any]:
             ["https://www.elte.hu/en/career"],
             country="Europe",
             href_must_contain=("career", "job", "call"),
+        ),
+        # --- Live-Verified 200 OK Batch 4: CV-Matched Genomics, Climate, Water & Conservation (11) ---
+        "Earlham Genomics (UK)": lambda: fetch_html_portal(
+            "Earlham Institute",
+            ["https://www.earlham.ac.uk/careers"],
+            country="United Kingdom",
+            href_must_contain=("career", "job", "vacanc"),
+        ),
+        "Francis Crick (UK)": lambda: fetch_html_portal(
+            "Francis Crick Institute",
+            ["https://www.crick.ac.uk/careers-study/vacancies"],
+            country="United Kingdom",
+            href_must_contain=("vacanc", "job", "career"),
+        ),
+        "Kew Gardens Bio (UK)": lambda: fetch_html_portal(
+            "Kew Gardens",
+            ["https://careers.kew.org/"],
+            country="United Kingdom",
+            href_must_contain=("job", "vacanc", "career"),
+        ),
+        "CIRAD Agroecology (FR)": lambda: fetch_html_portal(
+            "CIRAD",
+            ["https://recrutement.cirad.fr/"],
+            country="France",
+            href_must_contain=("offre", "job", "recrut"),
+        ),
+        "CREAF Ecology (ES)": lambda: fetch_html_portal(
+            "CREAF Barcelona",
+            ["https://www.creaf.cat/work-with-us"],
+            country="Spain",
+            href_must_contain=("job", "offer", "work", "call"),
+        ),
+        "BC3 Climate (ES)": lambda: fetch_html_portal(
+            "BC3 Climate Change",
+            ["https://www.bc3research.org/en/careers/"],
+            country="Spain",
+            href_must_contain=("career", "job", "call", "position"),
+        ),
+        "Champalimaud (PT)": lambda: fetch_html_portal(
+            "Champalimaud",
+            ["https://fchampalimaud.org/careers"],
+            country="Portugal",
+            href_must_contain=("career", "job", "position"),
+        ),
+        "IVL Swedish Env (SE)": lambda: fetch_html_portal(
+            "IVL Sweden",
+            ["https://www.ivl.se/english/ivl/career.html"],
+            country="Sweden",
+            href_must_contain=("career", "job", "vacanc"),
+        ),
+        "Teagasc Ireland (IE)": lambda: fetch_html_portal(
+            "Teagasc Ireland",
+            ["https://www.teagasc.ie/about/opportunities/current-vacancies/"],
+            country="Ireland",
+            href_must_contain=("vacanc", "job", "opportunit"),
+        ),
+        "IUCN Conservation": lambda: fetch_html_portal(
+            "IUCN",
+            ["https://hrms.iucn.org/iresy/index.cfm?event=vac.showOpenList"],
+            country="Switzerland",
+            href_must_contain=("vac", "job"),
+            force_europe=False,
+        ),
+        "FAO Fisheries & Ocean": lambda: fetch_html_portal(
+            "FAO",
+            ["https://jobs.fao.org/careersection/fao_external/jobsearch.ftl"],
+            country="Italy",
+            href_must_contain=("job", "career"),
+            force_europe=False,
+        ),
+        "Mercator Ocean Intl (FR)": lambda: fetch_html_portal(
+            "Mercator Ocean",
+            ["https://www.mercator-ocean.eu/en/careers/"],
+            country="France",
+            href_must_contain=("career", "job", "offer", "mercator"),
+        ),
+        "HELCOM Baltic Sea (FI)": lambda: fetch_html_portal(
+            "HELCOM",
+            ["https://helcom.fi/about-us/vacancies/"],
+            country="Finland",
+            href_must_contain=("vacanc", "job", "call"),
+        ),
+        "Blue Ventures Marine (UK)": lambda: fetch_html_portal(
+            "Blue Ventures",
+            ["https://blueventures.org/about/careers/"],
+            country="United Kingdom",
+            href_must_contain=("career", "job", "vacanc"),
+        ),
+        "OceanCare (CH)": lambda: fetch_html_portal(
+            "OceanCare",
+            ["https://www.oceancare.org/en/about-us/jobs/"],
+            country="Switzerland",
+            href_must_contain=("job", "career", "vacanc"),
         ),
         "Arbeitnow": fetch_arbeitnow,
         "Remotive": fetch_remotive,
