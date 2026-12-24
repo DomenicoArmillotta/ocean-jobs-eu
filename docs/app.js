@@ -93,119 +93,51 @@ function renderSourceHealth(stats) {
   }
 }
 
+let backendSyncAvailable = false;
 let cloudPushTimer = null;
 
 function persistSets() {
   localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
   localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
   localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
-  scheduleCloudPush();
-}
-
-function updateCloudBadge(text, ok = false) {
-  if (!els.cloudSyncBtn) return;
-  els.cloudSyncBtn.textContent = text;
-  els.cloudSyncBtn.style.borderColor = ok ? "rgba(52, 211, 153, 0.45)" : "";
+  if (backendSyncAvailable) {
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(pushToBackend, 400);
+  }
 }
 
 async function pullFromCloud() {
-  const token = localStorage.getItem(STORAGE_GH_TOKEN);
-  const gistId = localStorage.getItem(STORAGE_GIST_ID);
-  if (!token || !gistId) return;
   try {
-    updateCloudBadge("☁️ Syncing…");
-    const res = await fetch(`https://api.github.com/gists/${gistId}`, {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const raw = data.files && data.files["oceanjobs-crm.json"] && data.files["oceanjobs-crm.json"].content;
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.saved)) state.saved = new Set(parsed.saved);
-      if (Array.isArray(parsed.hidden)) state.hidden = new Set(parsed.hidden);
-      if (parsed.crm && typeof parsed.crm === "object") state.crm = parsed.crm;
-      localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
-      localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
-      localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
-      render();
-    }
-    updateCloudBadge("☁️ Synced", true);
+    const res = await fetch("/api/crm");
+    if (!res.ok) return;
+    const parsed = await res.json();
+    backendSyncAvailable = true;
+    if (Array.isArray(parsed.saved)) state.saved = new Set(parsed.saved);
+    if (Array.isArray(parsed.hidden)) state.hidden = new Set(parsed.hidden);
+    if (parsed.crm && typeof parsed.crm === "object") state.crm = parsed.crm;
+    localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
+    localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
+    localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
+    render();
   } catch {
-    updateCloudBadge("☁️ Sync err");
+    backendSyncAvailable = false;
   }
 }
 
-async function pushToCloud() {
-  const token = localStorage.getItem(STORAGE_GH_TOKEN);
-  if (!token) return;
-  let gistId = localStorage.getItem(STORAGE_GIST_ID);
-  const content = JSON.stringify(
-    { saved: [...state.saved], hidden: [...state.hidden], crm: state.crm, updated_at: new Date().toISOString() },
-    null,
-    2
-  );
+async function pushToBackend() {
+  if (!backendSyncAvailable) return;
   try {
-    updateCloudBadge("☁️ Saving…");
-    const url = gistId ? `https://api.github.com/gists/${gistId}` : "https://api.github.com/gists";
-    const res = await fetch(url, {
-      method: gistId ? "PATCH" : "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json",
-      },
+    await fetch("/api/crm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        description: "OceanJobs EU — Cloud CRM & Bookmarks",
-        public: false,
-        files: { "oceanjobs-crm.json": { content } },
+        saved: [...state.saved],
+        hidden: [...state.hidden],
+        crm: state.crm,
       }),
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (!gistId && data.id) {
-      localStorage.setItem(STORAGE_GIST_ID, data.id);
-    }
-    updateCloudBadge("☁️ Synced", true);
   } catch {
-    updateCloudBadge("☁️ Sync err");
-  }
-}
-
-function scheduleCloudPush() {
-  if (!localStorage.getItem(STORAGE_GH_TOKEN)) return;
-  clearTimeout(cloudPushTimer);
-  cloudPushTimer = setTimeout(pushToCloud, 800);
-}
-
-async function configureCloudSync() {
-  const currentToken = localStorage.getItem(STORAGE_GH_TOKEN) || "";
-  const currentGist = localStorage.getItem(STORAGE_GIST_ID) || "";
-  const token = window.prompt(
-    "Cloud Sync (Free via private GitHub Gist):\n1. Paste a GitHub Personal Access Token (with 'gist' scope).\n\nLeave empty to disconnect Cloud Sync.",
-    currentToken
-  );
-  if (token === null) return;
-  if (!token.trim()) {
-    localStorage.removeItem(STORAGE_GH_TOKEN);
-    localStorage.removeItem(STORAGE_GIST_ID);
-    updateCloudBadge("☁️ Cloud Sync", false);
-    return;
-  }
-  localStorage.setItem(STORAGE_GH_TOKEN, token.trim());
-  const gist = window.prompt(
-    "Optional: If you already synced on another device, paste your Gist ID here.\nLeave empty to create a new private cloud database automatically:",
-    currentGist
-  );
-  if (gist && gist.trim()) {
-    localStorage.setItem(STORAGE_GIST_ID, gist.trim());
-    await pullFromCloud();
-  } else {
-    await pushToCloud();
-    const newId = localStorage.getItem(STORAGE_GIST_ID);
-    if (newId) {
-      window.alert(`Cloud Sync active!\n\nYour private Gist ID (save this to link your phone/other PC):\n${newId}`);
-    }
+    // Ignore transient network errors
   }
 }
 
@@ -575,9 +507,6 @@ function initEvents() {
   if (els.logsBtn && els.logsModal) {
     els.logsBtn.addEventListener("click", () => els.logsModal.showModal());
     els.closeLogsBtn.addEventListener("click", () => els.logsModal.close());
-  }
-  if (els.cloudSyncBtn) {
-    els.cloudSyncBtn.addEventListener("click", configureCloudSync);
   }
 
   document.querySelectorAll(".seg-btn").forEach((btn) => {
