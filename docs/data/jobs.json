@@ -1,13 +1,18 @@
 {
-  "updated_at": "2026-12-24T21:26:58Z",
+  "updated_at": "2026-12-24T21:30:51Z",
   "schedule_utc_hours": [
     6,
     18
   ],
-  "total_count": 33,
-  "core_count": 10,
-  "related_count": 23,
+  "total_count": 43,
+  "core_count": 17,
+  "related_count": 26,
   "source_stats": {
+    "THEunijobs": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
     "FindAPhD": {
       "raw": 0,
       "kept": 0,
@@ -18,8 +23,8 @@
       "kept": 0,
       "status": "ok"
     },
-    "THEunijobs": {
-      "raw": 0,
+    "Science Careers": {
+      "raw": 17,
       "kept": 0,
       "status": "ok"
     },
@@ -28,9 +33,9 @@
       "kept": 0,
       "status": "ok"
     },
-    "Science Careers": {
-      "raw": 17,
-      "kept": 0,
+    "Nature Careers": {
+      "raw": 67,
+      "kept": 18,
       "status": "ok"
     },
     "UGent (Belgium)": {
@@ -43,43 +48,13 @@
       "kept": 0,
       "status": "ok"
     },
-    "Jobbnorge (NO)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
     "RBINS (Belgium)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "Mercator Ocean (FR)": {
+    "Jobbnorge (NO)": {
       "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "EURAXESS & MSCA": {
-      "raw": 100,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Nature Careers": {
-      "raw": 67,
-      "kept": 8,
-      "status": "ok"
-    },
-    "EMBO": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "VLIZ (Belgium)": {
-      "raw": 7,
-      "kept": 0,
-      "status": "ok"
-    },
-    "ULiège (Belgium)": {
-      "raw": 1,
       "kept": 0,
       "status": "ok"
     },
@@ -93,18 +68,33 @@
       "kept": 0,
       "status": "ok"
     },
-    "CNRS (FR)": {
-      "raw": 4,
-      "kept": 0,
-      "status": "ok"
-    },
-    "ILVO (Belgium)": {
-      "raw": 0,
+    "EURAXESS & MSCA": {
+      "raw": 100,
       "kept": 0,
       "status": "ok"
     },
     "Institut Pasteur (FR)": {
       "raw": 10,
+      "kept": 1,
+      "status": "ok"
+    },
+    "Mercator Ocean (FR)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "ULiège (Belgium)": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok"
+    },
+    "CNRS (FR)": {
+      "raw": 4,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EMBO": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
@@ -123,18 +113,13 @@
       "kept": 0,
       "status": "ok"
     },
-    "GEOMAR (Germany)": {
+    "IMEDEA (Spain)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "AWI (Germany)": {
-      "raw": 11,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Hereon (Germany)": {
-      "raw": 27,
+    "ILVO (Belgium)": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
@@ -143,32 +128,7 @@
       "kept": 0,
       "status": "ok"
     },
-    "EuroScienceJobs": {
-      "raw": 161,
-      "kept": 7,
-      "status": "ok"
-    },
-    "Leibniz-ZMT (DE)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "CCMAR (Portugal)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "MPI Marine Microbio (DE)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "NIOZ (Netherlands)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "NIVA (Norway)": {
+    "GEOMAR (Germany)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -178,37 +138,47 @@
       "kept": 0,
       "status": "ok"
     },
-    "Deltares (Netherlands)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
     "MARUM Bremen (DE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "IOW Warnemünde (DE)": {
+    "CCMAR (Portugal)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "Senckenberg (DE)": {
+    "Hereon (Germany)": {
+      "raw": 27,
+      "kept": 0,
+      "status": "ok"
+    },
+    "NIOZ (Netherlands)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "GEUS (Denmark)": {
+    "Leibniz-ZMT (DE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "CIIMAR (Portugal)": {
+    "AWI (Germany)": {
+      "raw": 11,
+      "kept": 0,
+      "status": "ok"
+    },
+    "MPI Marine Microbio (DE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "Stockholm Resilience (SE)": {
+    "NIVA (Norway)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Deltares (Netherlands)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -218,8 +188,13 @@
       "kept": 0,
       "status": "ok"
     },
-    "SMHI (Sweden)": {
+    "GEUS (Denmark)": {
       "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "VLIZ (Belgium)": {
+      "raw": 7,
       "kept": 0,
       "status": "ok"
     },
@@ -228,8 +203,18 @@
       "kept": 0,
       "status": "ok"
     },
-    "BAS (UK)": {
-      "raw": 31,
+    "IOW Warnemünde (DE)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EuroScienceJobs": {
+      "raw": 161,
+      "kept": 7,
+      "status": "ok"
+    },
+    "Stockholm Resilience (SE)": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
@@ -238,12 +223,37 @@
       "kept": 0,
       "status": "ok"
     },
+    "SMHI (Sweden)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "SZN Anton Dohrn (Italy)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Senckenberg (DE)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "BAS (UK)": {
+      "raw": 31,
+      "kept": 4,
+      "status": "ok"
+    },
+    "CIIMAR (Portugal)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
     "DTU Aqua (Denmark)": {
       "raw": 4,
       "kept": 0,
       "status": "ok"
     },
-    "SZN Anton Dohrn (Italy)": {
+    "PML (UK)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -253,18 +263,8 @@
       "kept": 0,
       "status": "ok"
     },
-    "PML (UK)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
     "EuroMarine": {
       "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "OGS (Italy)": {
-      "raw": 8,
       "kept": 0,
       "status": "ok"
     },
@@ -278,13 +278,8 @@
       "kept": 1,
       "status": "ok"
     },
-    "MBA (UK)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "HCMR (Greece)": {
-      "raw": 0,
+    "OGS (Italy)": {
+      "raw": 8,
       "kept": 0,
       "status": "ok"
     },
@@ -293,32 +288,17 @@
       "kept": 0,
       "status": "ok"
     },
-    "NOC (UK)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Eurobrussels": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Environmentjob.co.uk": {
-      "raw": 10,
-      "kept": 0,
-      "status": "ok"
-    },
     "DHI": {
       "raw": 1,
       "kept": 0,
       "status": "ok"
     },
-    "Bioinformatics.org": {
-      "raw": 6,
-      "kept": 3,
+    "Environmentjob.co.uk": {
+      "raw": 10,
+      "kept": 2,
       "status": "ok"
     },
-    "IPMA (Portugal)": {
+    "HCMR (Greece)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -328,12 +308,22 @@
       "kept": 1,
       "status": "ok"
     },
+    "Bioinformatics.org": {
+      "raw": 6,
+      "kept": 3,
+      "status": "ok"
+    },
+    "Eurobrussels": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
     "Cefas (UK)": {
       "raw": 17,
       "kept": 0,
       "status": "ok"
     },
-    "ENEA (Italy)": {
+    "IPMA (Portugal)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -343,27 +333,7 @@
       "kept": 0,
       "status": "ok"
     },
-    "LOV Villefranche (FR)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "CoNISMa (Italy)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "SYKE (Finland)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "ASLO": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "EMBL / EMBL-EBI": {
+    "ENEA (Italy)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -373,13 +343,58 @@
       "kept": 0,
       "status": "ok"
     },
-    "Oceana Europe": {
+    "SYKE (Finland)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "LOV Villefranche (FR)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EMBL / EMBL-EBI": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
     "JRC (EU Ispra)": {
       "raw": 2,
+      "kept": 0,
+      "status": "ok"
+    },
+    "NOC (UK)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "CoNISMa (Italy)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Oceana Europe": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "MedPAN": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EMBRC": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Plastic Soup Foundation": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "GreenJobs (UK/EU)": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
@@ -398,41 +413,6 @@
       "kept": 0,
       "status": "ok"
     },
-    "MedPAN": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "EMBRC": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "GreenJobs (UK/EU)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "UN Jobs": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Plastic Soup Foundation": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "ELIXIR Europe": {
-      "raw": 9,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Blue Marine Foundation": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
     "DAN Europe": {
       "raw": 0,
       "kept": 0,
@@ -445,16 +425,11 @@
     },
     "CRG Barcelona (ES)": {
       "raw": 16,
-      "kept": 0,
+      "kept": 1,
       "status": "ok"
     },
-    "EUMETSAT": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Seas At Risk (BE)": {
-      "raw": 0,
+    "ELIXIR Europe": {
+      "raw": 9,
       "kept": 0,
       "status": "ok"
     },
@@ -468,12 +443,7 @@
       "kept": 0,
       "status": "ok"
     },
-    "Ocean Infinity": {
-      "raw": 1,
-      "kept": 0,
-      "status": "ok"
-    },
-    "SAMS (UK)": {
+    "EUMETSAT": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -483,13 +453,33 @@
       "kept": 0,
       "status": "ok"
     },
-    "Gardline (UK)": {
-      "raw": 41,
+    "Blue Marine Foundation": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
-    "Seaber (FR)": {
+    "UN Jobs": {
       "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Seas At Risk (BE)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "SAMS (UK)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Ocean Infinity": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Gardline (UK)": {
+      "raw": 41,
       "kept": 0,
       "status": "ok"
     },
@@ -498,7 +488,7 @@
       "kept": 0,
       "status": "ok"
     },
-    "Jan De Nul (BE)": {
+    "Seaber (FR)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -508,12 +498,32 @@
       "kept": 0,
       "status": "ok"
     },
-    "ECMWF": {
+    "Jan De Nul (BE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
     "Wageningen WUR (NL)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Univ. Gothenburg Ocean (SE)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "ECMWF": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "DEME (Belgium)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "MBA (UK)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -528,14 +538,14 @@
       "kept": 0,
       "status": "ok"
     },
-    "Univ. Gothenburg Ocean (SE)": {
-      "raw": 3,
-      "kept": 0,
+    "Univ. of Helsinki (FI)": {
+      "raw": 10,
+      "kept": 2,
       "status": "ok"
     },
     "JNCC (UK)": {
       "raw": 16,
-      "kept": 0,
+      "kept": 2,
       "status": "ok"
     },
     "KU Leuven (Belgium)": {
@@ -543,22 +553,7 @@
       "kept": 0,
       "status": "ok"
     },
-    "DEME (Belgium)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of Helsinki (FI)": {
-      "raw": 10,
-      "kept": 0,
-      "status": "ok"
-    },
     "IQUA Robotics (ES)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "CNR-ISMAR / CNR (IT)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -568,7 +563,12 @@
       "kept": 0,
       "status": "ok"
     },
-    "IOPAN (Poland)": {
+    "SOCIB (Spain)": {
+      "raw": 2,
+      "kept": 0,
+      "status": "ok"
+    },
+    "CNR-ISMAR / CNR (IT)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -583,17 +583,22 @@
       "kept": 0,
       "status": "ok"
     },
-    "EFSA (EU Microplastics)": {
-      "raw": 9,
-      "kept": 0,
-      "status": "ok"
-    },
     "Haskoning (NL)": {
       "raw": 1,
       "kept": 0,
       "status": "ok"
     },
-    "UniversityPositions EU": {
+    "EFSA (EU Microplastics)": {
+      "raw": 9,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Nortek (Norway)": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok"
+    },
+    "IOPAN (Poland)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -603,13 +608,8 @@
       "kept": 0,
       "status": "ok"
     },
-    "Nortek (Norway)": {
-      "raw": 1,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of Southampton (UK)": {
-      "raw": 14,
+    "UniversityPositions EU": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
@@ -618,28 +618,18 @@
       "kept": 0,
       "status": "ok"
     },
-    "UiT Tromsø (NO)": {
-      "raw": 2,
-      "kept": 0,
-      "status": "ok"
-    },
     "Aarhus University (DK)": {
       "raw": 6,
       "kept": 0,
       "status": "ok"
     },
-    "Stockholm Univ. (SE)": {
-      "raw": 4,
+    "UiT Tromsø (NO)": {
+      "raw": 2,
       "kept": 0,
       "status": "ok"
     },
-    "Univ. of Turku (FI)": {
-      "raw": 1,
-      "kept": 0,
-      "status": "ok"
-    },
-    "UCC Cork (Ireland)": {
-      "raw": 5,
+    "Univ. of Southampton (UK)": {
+      "raw": 14,
       "kept": 0,
       "status": "ok"
     },
@@ -648,12 +638,32 @@
       "kept": 0,
       "status": "ok"
     },
+    "Univ. of Turku (FI)": {
+      "raw": 1,
+      "kept": 0,
+      "status": "ok"
+    },
     "Univ. of Copenhagen (DK)": {
       "raw": 4,
       "kept": 0,
       "status": "ok"
     },
-    "Univ. of Tartu (EE)": {
+    "Thünen Institute (DE)": {
+      "raw": 3,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Stockholm Univ. (SE)": {
+      "raw": 4,
+      "kept": 0,
+      "status": "ok"
+    },
+    "UCC Cork (Ireland)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok"
+    },
+    "ULB Brussels (BE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -663,13 +673,23 @@
       "kept": 0,
       "status": "ok"
     },
-    "ULB Brussels (BE)": {
+    "Univ. of Gdańsk (PL)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Univ. of Tartu (EE)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
     },
     "NTNU (Norway)": {
       "raw": 102,
+      "kept": 1,
+      "status": "ok"
+    },
+    "WiseOceans": {
+      "raw": 0,
       "kept": 0,
       "status": "ok"
     },
@@ -678,48 +698,8 @@
       "kept": 0,
       "status": "ok"
     },
-    "Thünen Institute (DE)": {
-      "raw": 3,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of Gdańsk (PL)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "WiseOceans": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Station Biol. Roscoff (FR)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
     "Uppsala University (SE)": {
       "raw": 12,
-      "kept": 0,
-      "status": "ok"
-    },
-    "UBO Brest (FR)": {
-      "raw": 5,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Adzuna": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Univ. of East Anglia (UK)": {
-      "raw": 5,
-      "kept": 0,
-      "status": "ok"
-    },
-    "Remotive": {
-      "raw": 60,
       "kept": 0,
       "status": "ok"
     },
@@ -728,12 +708,7 @@
       "kept": 0,
       "status": "ok"
     },
-    "EarthWorks-Jobs": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "ULPGC / ECOAQUA (ES)": {
+    "Adzuna": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -743,13 +718,43 @@
       "kept": 0,
       "status": "ok"
     },
-    "IIM-CSIC Vigo (ES)": {
-      "raw": 2,
+    "Remotive": {
+      "raw": 60,
       "kept": 0,
       "status": "ok"
     },
-    "IMEDEA (Spain)": {
+    "UBO Brest (FR)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Univ. of East Anglia (UK)": {
+      "raw": 5,
+      "kept": 0,
+      "status": "ok"
+    },
+    "EarthWorks-Jobs": {
       "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "Station Biol. Roscoff (FR)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "ULPGC / ECOAQUA (ES)": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "ASLO": {
+      "raw": 0,
+      "kept": 0,
+      "status": "ok"
+    },
+    "IIM-CSIC Vigo (ES)": {
+      "raw": 2,
       "kept": 0,
       "status": "ok"
     },
@@ -764,11 +769,6 @@
       "status": "ok"
     },
     "Marine Institute (IE)": {
-      "raw": 0,
-      "kept": 0,
-      "status": "ok"
-    },
-    "SOCIB (Spain)": {
       "raw": 0,
       "kept": 0,
       "status": "ok"
@@ -1185,6 +1185,28 @@
       "first_seen_at": "2026-12-24T20:51:24Z"
     },
     {
+      "id": "bfe5ec4e851f",
+      "title": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
+      "organization": "EGU",
+      "location": "Europe",
+      "country": "Europe",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "score": 31,
+      "profiles": [
+        "marine"
+      ],
+      "deadline": "",
+      "matched_keywords": [
+        "earth observation"
+      ],
+      "source": "EGU",
+      "published_at": "2026-12-24",
+      "url": "https://www.egu.eu/jobs/8920/phd-position-in-earth-observation-of-water-and-energy-fluxes-during-droughts-and-heatwaves-bbce/",
+      "summary": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
+      "first_seen_at": "2026-12-24T20:39:47Z"
+    },
+    {
       "id": "1c21168877a1",
       "title": "https://www.jobelephant.com",
       "organization": "Bioinformatics.org",
@@ -1207,28 +1229,6 @@
       "published_at": "2026-12-24",
       "url": "https://www.jobelephant.com",
       "summary": "Full Time POSITION SUMMARY: The Simons Foundation's Informatics group, part of the Division of Autism and Neuroscience (A&N), is seeking an experienced Director or Senior Director of Research Software Engineering (RSE) to lead the design, d…",
-      "first_seen_at": "2026-12-24T20:39:47Z"
-    },
-    {
-      "id": "bfe5ec4e851f",
-      "title": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
-      "organization": "EGU",
-      "location": "Europe",
-      "country": "Europe",
-      "role_type": "phd_postdoc",
-      "tier": "related",
-      "score": 31,
-      "profiles": [
-        "marine"
-      ],
-      "deadline": "",
-      "matched_keywords": [
-        "earth observation"
-      ],
-      "source": "EGU",
-      "published_at": "2026-12-24",
-      "url": "https://www.egu.eu/jobs/8920/phd-position-in-earth-observation-of-water-and-energy-fluxes-during-droughts-and-heatwaves-bbce/",
-      "summary": "PhD position in Earth observation of water and energy fluxes during droughts and heatwaves (BBCe)",
       "first_seen_at": "2026-12-24T20:39:47Z"
     },
     {
@@ -1348,6 +1348,86 @@
       "first_seen_at": "2026-12-24T20:25:32Z"
     },
     {
+      "id": "068956d0e2de",
+      "title": "Helmholtz Association of German Research Centres: Research Associates (Doctoral Candidates) (f/m/d) German Salary Scale 13 TV-L/TVöD (depending on...",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 63,
+      "profiles": [
+        "marine",
+        "bioinfo"
+      ],
+      "deadline": "2027-02-19",
+      "matched_keywords": [
+        "biogeochemistry",
+        "coral reef",
+        "marine biogeochemistry",
+        "marine science",
+        "marine sciences",
+        "oceanographic"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-21",
+      "url": "https://www.nature.com/naturecareers/job/12868000/research-associates-doctoral-candidates-f-m-d-german-salary-scale-13-tv-l-tvoed-depending-on-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Scientific support staff Part-Time Suitability:The position is suitable for part-time employment. Job description:Research Associate Bremen",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
+      "id": "40bb05970331",
+      "title": "Aarhus University (AU): Researcher / Senior Researcher in Fish Ecology",
+      "organization": "Nature Careers",
+      "location": "Denmark",
+      "country": "Denmark",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 78,
+      "profiles": [
+        "marine",
+        "bioinfo"
+      ],
+      "deadline": "2027-01-20",
+      "matched_keywords": [
+        "edna",
+        "marine ecology",
+        "marine mammal",
+        "plankton"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-18",
+      "url": "https://www.nature.com/naturecareers/job/12867912/researcher-senior-researcher-in-fish-ecology/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Competitive: Aarhus University (AU): Bring your fish research into a whole-ecosystem setting Roskilde (By), Region Sjælland (DK)",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
+      "id": "57078b82778a",
+      "title": "Aarhus University (AU): Postdoctoral Researcher in Distributional Modelling of Functional Traits and Ecosystem Functioning",
+      "organization": "Nature Careers",
+      "location": "Denmark",
+      "country": "Denmark",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 52,
+      "profiles": [
+        "marine",
+        "lab",
+        "bioinfo"
+      ],
+      "deadline": "2027-01-10",
+      "matched_keywords": [
+        "marine biology",
+        "marine ecosystem",
+        "marine ecosystems"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-17",
+      "url": "https://www.nature.com/naturecareers/job/12867862/postdoctoral-researcher-in-distributional-modelling-of-functional-traits-and-ecosystem-functioning/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Competitive: Aarhus University (AU): Are you interested in understanding how environmental variability shapes ecological communities and ecosystem functioning? Aarhus, Midtjylland (DK)",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
       "id": "92e5f01f8e65",
       "title": "Aarhus University (AU): PhD Scholarship in hyperspectral and fluorescence imaging of benthic fauna and flora at shallow a...",
       "organization": "Nature Careers",
@@ -1393,6 +1473,54 @@
       "first_seen_at": "2026-12-24T20:26:42Z"
     },
     {
+      "id": "e4e80a1b1eb5",
+      "title": "Smithsonian Tropical Research Institute: Research Biologist (Staff Scientist), GS-0401-13",
+      "organization": "Nature Careers",
+      "location": "Europe / International",
+      "country": "Europe / International",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 33,
+      "profiles": [
+        "bioinfo"
+      ],
+      "deadline": "2027-02-09",
+      "matched_keywords": [
+        "marine ecosystem",
+        "marine ecosystems"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-11",
+      "url": "https://www.nature.com/naturecareers/job/12867699/research-biologist-staff-scientist-gs-0401-13/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "90,925 : Smithsonian Tropical Research Institute: Shape the future of animal behavior research in Panama! Join STRI as a Staff Scientist. Apply by March 15, 2027 at strijobs.si.edu. Panama (PA)",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
+      "id": "547668dc2b2b",
+      "title": "Helmholtz Association of German Research Centres: PostDoc (m/f/d) on ocean heat uptake and global coupled climate processes",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 62,
+      "profiles": [
+        "marine",
+        "bioinfo"
+      ],
+      "deadline": "2027-02-08",
+      "matched_keywords": [
+        "machine learning",
+        "ocean circulation",
+        "oceanography"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-10",
+      "url": "https://www.nature.com/naturecareers/job/12867667/postdoc-m-f-d-on-ocean-heat-uptake-and-global-coupled-climate-processes/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Other Job description:GEOMAR Helmholtz Centre for Ocean Research Kiel is a foundation under public law jointly financed by the Feder Kiel",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
       "id": "f5fb15ed7449",
       "title": "Helmholtz Association of German Research Centres: PostDoc or Senior Scientist (m/f/d) on physically interpretable machine learning in climate dynamics",
       "organization": "Nature Careers",
@@ -1436,6 +1564,139 @@
       "url": "https://www.nature.com/naturecareers/job/12867636/bachelors-thesis-project-in-marine-biology-transgenerational-effects-of-climate-change-stress-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
       "summary": "Helmholtz Association of German Research Centres: Area of research:Diploma & Master Thesis Part-Time Suitability:The position is suitable for part-time employment. Job description:Bachelors Thesis Pr Helgoland",
       "first_seen_at": "2026-12-24T19:48:29Z"
+    },
+    {
+      "id": "370a4e58f33e",
+      "title": "Universität Bremen: Research Associates (Doctoral Candidates) (f/m/d) within the Cluster of Excellence \"The Ocean Floor\"",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 69,
+      "profiles": [
+        "marine",
+        "bioinfo"
+      ],
+      "deadline": "2027-01-06",
+      "matched_keywords": [
+        "biogeochemistry",
+        "coral reef",
+        "marine biogeochemistry",
+        "marine science",
+        "marine sciences",
+        "oceanographic"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-07",
+      "url": "https://www.nature.com/naturecareers/job/12867466/research-associates-doctoral-candidates-f-m-d-within-the-cluster-of-excellence-the-ocean-floor-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "German salary scale 13 TV-L/TVöD (depending on the project partner): Universität Bremen: Research Associates (Doctoral Candidates) (f/m/d) within the Cluster of Excellence \"The Ocean Floor - Earth's Uncharted Interface\" Bremen (DE)",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
+      "id": "e4eb00fb33b7",
+      "title": "Aarhus University (AU): Assistant Professor in Air Pollution Modeling",
+      "organization": "Nature Careers",
+      "location": "Denmark",
+      "country": "Denmark",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "score": 37,
+      "profiles": [
+        "lab",
+        "bioinfo"
+      ],
+      "deadline": "2027-01-04",
+      "matched_keywords": [
+        "atmospheric science",
+        "fortran",
+        "geospatial",
+        "meteorology",
+        "python"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-03",
+      "url": "https://www.nature.com/naturecareers/job/12867433/assistant-professor-in-air-pollution-modeling/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Competitive: Aarhus University (AU): We are seeking a skilled and motivated researcher to strengthen air pollution modeling at Aarhus University. Aarhus, Midtjylland (DK)",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
+      "id": "cf893512eaad",
+      "title": "Helmholtz Association of German Research Centres: Doctoral researcher (f_m_x) – Seismic hazard and climate change: tectonics, hydrological loadin...",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "score": 28,
+      "profiles": [
+        "bioinfo"
+      ],
+      "deadline": "2027-01-31",
+      "matched_keywords": [
+        "earth system",
+        "earth system model",
+        "hydrology",
+        "satellite"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-12-03",
+      "url": "https://www.nature.com/naturecareers/job/12867457/doctoral-researcher-f_m_x-seismic-hazard-and-climate-change-tectonics-hydrological-loadin-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:PHD Thesis Job description:The GFZ Helmholtz Centre for Geosciences is one of the world's leading institutions in the field of geosc Potsdam",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
+      "id": "1b493f8b60c8",
+      "title": "Helmholtz Association of German Research Centres: Postdoc (m/f/d) in the Tracer Laboratory",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "core",
+      "score": 54,
+      "profiles": [
+        "marine",
+        "lab",
+        "bioinfo"
+      ],
+      "deadline": "2027-01-23",
+      "matched_keywords": [
+        "biogeochemical",
+        "biogeochemistry",
+        "biological carbon pump",
+        "chemical oceanography",
+        "marine biogeochemistry",
+        "ocean acidification"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-11-24",
+      "url": "https://www.nature.com/naturecareers/job/12867148/postdoc-m-f-d-in-the-tracer-laboratory/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:Other Job description:GEOMAR Helmholtz Centre for Ocean Research Kiel is a foundation under public law jointly financed by the Feder Kiel",
+      "first_seen_at": "2026-12-24T21:30:51Z"
+    },
+    {
+      "id": "3805c1593a46",
+      "title": "Helmholtz Association of German Research Centres: PhD position in the PrimePrevention II project \"Potentially human pathogenic Vibrio spp. in Germa...",
+      "organization": "Nature Careers",
+      "location": "Germany",
+      "country": "Germany",
+      "role_type": "phd_postdoc",
+      "tier": "related",
+      "score": 22,
+      "profiles": [
+        "marine",
+        "bioinfo"
+      ],
+      "deadline": "2027-01-19",
+      "matched_keywords": [
+        "bioinformatics",
+        "ngs"
+      ],
+      "source": "Nature Careers",
+      "published_at": "2026-11-20",
+      "url": "https://www.nature.com/naturecareers/job/12867036/phd-position-in-the-primeprevention-ii-project-potentially-human-pathogenic-vibrio-spp-in-germa-/?TrackID=12&utm_source=rss&utm_medium=feed&utm_campaign=general",
+      "summary": "Helmholtz Association of German Research Centres: Area of research:PHD Thesis Job description:PhD position in the PrimePrevention II project \"Potentially human pathogenic Vibrio spp. in German coasta Helgoland",
+      "first_seen_at": "2026-12-24T21:30:51Z"
     },
     {
       "id": "76ef62ef9cac",
