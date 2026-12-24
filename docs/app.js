@@ -2,6 +2,7 @@
 
 const STORAGE_SAVED = "oceanjobs_saved_ids_v1";
 const STORAGE_HIDDEN = "oceanjobs_hidden_ids_v1";
+const STORAGE_SEEN = "oceanjobs_seen_ids_v1";
 const STORAGE_CRM = "oceanjobs_crm_v1";
 const STORAGE_THEME = "oceanjobs_theme_v1";
 const STORAGE_GH_TOKEN = "oceanjobs_gh_pat_v1";
@@ -13,6 +14,7 @@ const state = {
   jobs: [],
   saved: new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]")),
   hidden: new Set(JSON.parse(localStorage.getItem(STORAGE_HIDDEN) || "[]")),
+  seen: new Set(JSON.parse(localStorage.getItem(STORAGE_SEEN) || "[]")),
   crm: JSON.parse(localStorage.getItem(STORAGE_CRM) || "{}"),
   updatedAt: null,
   scheduleHours: [6, 18],
@@ -99,6 +101,7 @@ let cloudPushTimer = null;
 function persistSets() {
   localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
   localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
+  localStorage.setItem(STORAGE_SEEN, JSON.stringify([...state.seen]));
   localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
   if (backendSyncAvailable) {
     clearTimeout(cloudPushTimer);
@@ -114,9 +117,11 @@ async function pullFromCloud() {
     backendSyncAvailable = true;
     if (Array.isArray(parsed.saved)) state.saved = new Set(parsed.saved);
     if (Array.isArray(parsed.hidden)) state.hidden = new Set(parsed.hidden);
+    if (Array.isArray(parsed.seen)) state.seen = new Set(parsed.seen);
     if (parsed.crm && typeof parsed.crm === "object") state.crm = parsed.crm;
     localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
     localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
+    localStorage.setItem(STORAGE_SEEN, JSON.stringify([...state.seen]));
     localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
     render();
   } catch {
@@ -133,6 +138,7 @@ async function pushToBackend() {
       body: JSON.stringify({
         saved: [...state.saved],
         hidden: [...state.hidden],
+        seen: [...state.seen],
         crm: state.crm,
       }),
     });
@@ -163,6 +169,7 @@ function daysAgo(isoDate) {
 }
 
 function isNewJob(job) {
+  if (state.seen.has(job.id)) return false;
   const ref = job.first_seen_at || (job.published_at ? job.published_at + "T00:00:00Z" : null);
   if (!ref) return false;
   return Date.now() - new Date(ref).getTime() <= 48 * 3600 * 1000;
@@ -348,7 +355,7 @@ function render() {
             <span class="badge-source">${escapeHtml(job.source)}</span>
           </div>
           <h2 class="job-title">
-            <a href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a>
+            <a href="${escapeHtml(job.url)}" data-open-id="${escapeHtml(job.id)}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a>
           </h2>
           <div class="job-meta">
             <span>🏛 ${escapeHtml(job.organization)}</span>
@@ -375,7 +382,7 @@ function render() {
               </button>
               <button class="action-btn" data-action="hide" data-id="${escapeHtml(job.id)}" type="button">Hide</button>
             </div>
-            <a class="apply-btn" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="apply-btn" href="${escapeHtml(job.url)}" data-open-id="${escapeHtml(job.id)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
         </article>
       `;
@@ -576,6 +583,13 @@ function initEvents() {
   });
 
   els.container.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-open-id]");
+    if (link) {
+      state.seen.add(link.dataset.openId);
+      persistSets();
+      render();
+      return;
+    }
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
     const { action, id } = btn.dataset;

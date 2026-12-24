@@ -816,6 +816,9 @@ def load_previous_first_seen() -> dict[str, str]:
 # Main orchestrator
 # ---------------------------------------------------------------------------
 def run_all_sources() -> dict[str, Any]:
+    SOURCE_NOTES.clear()
+    SOURCE_LOGS.clear()
+    PLAYWRIGHT_QUEUE.clear()
     tasks = {
         # --- PhD, Fellowships & European University Meta-Portals ---
         "EURAXESS & MSCA": fetch_euraxess,
