@@ -468,6 +468,19 @@ def extract_links_from_html(
         "smartrecruiters", "teamtailor", "personio", "bamboohr", "successfactors",
         "apply", "recruit", ".pdf",
     )
+    non_job_url_tokens = (
+        "/science/", "/labs", "/research/", "/news/", "/publications",
+        "/people/", "/staff/", "/department", "/projects/", "/events/",
+        "/blog/", "/press/", "/wiki/", "/about-us/history", "/contact",
+        "/imprint", "/privacy", "/cookie", "/sitemap",
+    )
+    role_title_words = (
+        "phd", "ph.d", "doctoral", "postdoc", "post-doc", "intern", "internship",
+        "trainee", "fellow", "researcher", "scientist", "assistant", "technician",
+        "analyst", "engineer", "professor", "lecturer", "consultant", "specialist",
+        "officer", "coordinator", "position", "vacancy", "job", "bando", "assegno",
+        "chercheur", "ingénieur", "stagiaire", "doctorant", "stelle", "mitarbeiter",
+    )
     soup = BeautifulSoup(html, "lxml")
     for chrome in soup.select("nav, header, footer, script, style"):
         chrome.decompose()
@@ -477,20 +490,21 @@ def extract_links_from_html(
         href = (a.get("href") or "").strip()
         if not href or href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
             continue
+        h_low = href.lower()
+        if any(bad in h_low for bad in non_job_url_tokens):
+            continue
         title = clean_text(a.get_text(" ", strip=True))
         if len(title) < 12 or len(title) > 180:
             continue
         t_low = title.lower()
         if any(skip in t_low for skip in skip_words):
             continue
-        h_low = href.lower()
-        url_ok = (
+        has_job_url = (
             (href_must_contain and any(tok in h_low for tok in href_must_contain))
             or any(tok in h_low for tok in ats_tokens)
-            or is_generic_scientific_title(t_low)
-            or bool(find_matches(t_low, CORE_KEYWORDS))
         )
-        if not url_ok:
+        has_role_word = any(rw in t_low for rw in role_title_words)
+        if not (has_job_url or has_role_word):
             continue
         full_url = urljoin(page_url, href)
         if full_url in seen_hrefs:
