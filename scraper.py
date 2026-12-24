@@ -407,6 +407,10 @@ def fetch_euraxess() -> list[dict[str, Any]]:
         "ocean+modeling",
         "biogeochemistry",
         "climate+modeling",
+        "microplastics",
+        "marine+bioinformatics",
+        "msca+marine",
+        "msca+ocean",
     ]
     results: list[dict[str, Any]] = []
     with make_client() as client:
@@ -593,8 +597,37 @@ def load_previous_first_seen() -> dict[str, str]:
 # ---------------------------------------------------------------------------
 def run_all_sources() -> dict[str, Any]:
     tasks = {
-        # --- European University Meta-Portals (cover hundreds of universities) ---
-        "EURAXESS": fetch_euraxess,
+        # --- PhD, Fellowships & European University Meta-Portals ---
+        "EURAXESS & MSCA": fetch_euraxess,
+        "FindAPhD": lambda: fetch_html_portal(
+            "FindAPhD",
+            [
+                "https://www.findaphd.com/phds/oceanography/",
+                "https://www.findaphd.com/phds/marine-biology/",
+                "https://www.findaphd.com/phds/marine-science/",
+            ],
+            country="Europe",
+            href_must_contain=("/phds/project/",),
+            force_europe=False,
+        ),
+        "EMBO": lambda: fetch_html_portal(
+            "EMBO",
+            ["https://www.embo.org/jobs/"],
+            country="Europe",
+            href_must_contain=("/jobs/", "job"),
+        ),
+        "FEMS": lambda: fetch_html_portal(
+            "FEMS",
+            ["https://fems-microbiology.org/opportunities/"],
+            country="Europe",
+            href_must_contain=("opportunit", "job", "phd", "fellow"),
+        ),
+        "FNRS / FRIA (Belgium)": lambda: fetch_html_portal(
+            "FNRS / FRIA",
+            ["https://www.frs-fnrs.be/en/financements/appels-ouverts"],
+            country="Belgium",
+            href_must_contain=("appel", "call", "fria", "bourse", "phd"),
+        ),
         "AcademicPositions": lambda: fetch_html_portal(
             "AcademicPositions",
             [
@@ -602,6 +635,7 @@ def run_all_sources() -> dict[str, Any]:
                 "https://academicpositions.com/find-jobs/marine-biology",
                 "https://academicpositions.com/find-jobs/climate-science",
                 "https://academicpositions.com/find-jobs/biogeochemistry",
+                "https://academicpositions.com/find-jobs/bioinformatics",
             ],
             country="Europe",
             href_must_contain=("/ad/",),
@@ -612,6 +646,7 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.eurosciencejobs.com/jobs/environmental",
                 "https://www.eurosciencejobs.com/jobs/earth_science",
                 "https://www.eurosciencejobs.com/jobs/biology",
+                "https://www.eurosciencejobs.com/jobs/bioinformatics",
             ],
             country="Europe",
             href_must_contain=("/job_display/",),
@@ -623,6 +658,7 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.academictransfer.com/en/jobs/?q=marine",
                 "https://www.academictransfer.com/en/jobs/?q=climate",
                 "https://www.academictransfer.com/en/jobs/?q=carbon",
+                "https://www.academictransfer.com/en/jobs/?q=microplastics",
             ],
             country="Netherlands",
             href_must_contain=("/en/jobs/",),
@@ -643,6 +679,7 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.jobs.ac.uk/jobs/marine-sciences/?format=rss",
                 "https://www.jobs.ac.uk/jobs/earth-and-environmental-sciences/?format=rss",
                 "https://www.jobs.ac.uk/jobs/biological-sciences/?format=rss",
+                "https://www.jobs.ac.uk/jobs/phds/?format=rss",
             ],
             force_europe=True,
         ),
@@ -661,6 +698,7 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=marine+biology",
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=carbon+cycle",
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=climate+modeling",
+                "https://www.nature.com/naturecareers/jobsrss/?Keywords=microplastics",
             ],
         ),
         "Science Careers": lambda: fetch_rss_source(
@@ -671,25 +709,44 @@ def run_all_sources() -> dict[str, Any]:
                 "https://jobs.sciencecareers.org/jobsrss/?Keywords=carbon+cycle",
             ],
         ),
-        # --- Top European Marine Research Institutes ---
-        "CMCC (Italy)": lambda: fetch_html_portal(
-            "CMCC",
-            ["https://www.cmcc.it/jobs"],
-            country="Italy",
-            href_must_contain=("/jobs/", "position", "fellow", "research"),
+        # --- Belgium (Priority) ---
+        "VLIZ (Belgium)": lambda: fetch_html_portal(
+            "VLIZ",
+            ["https://www.vliz.be/en/vacancies"],
+            country="Belgium",
+            href_must_contain=("vacanc", "job"),
         ),
-        "OGS (Italy)": lambda: fetch_html_portal(
-            "OGS",
-            ["https://www.ogs.it/en/concorsi", "https://www.ogs.it/it/concorsi"],
-            country="Italy",
-            href_must_contain=("concors", "bando", "call", "job"),
+        "RBINS (Belgium)": lambda: fetch_html_portal(
+            "RBINS",
+            ["https://www.naturalsciences.be/en/about-us/jobs"],
+            country="Belgium",
+            href_must_contain=("job", "vacanc", "career"),
         ),
-        "SZN Anton Dohrn (Italy)": lambda: fetch_html_portal(
-            "SZN Anton Dohrn",
-            ["https://www.szn.it/index.php/en/bandi-e-concorsi"],
-            country="Italy",
-            href_must_contain=("bandi", "concors", "call", "assegni"),
+        "ILVO (Belgium)": lambda: fetch_html_portal(
+            "ILVO",
+            ["https://ilvo.vlaanderen.be/en/vacancies"],
+            country="Belgium",
+            href_must_contain=("vacanc", "job"),
         ),
+        "UGent (Belgium)": lambda: fetch_html_portal(
+            "UGent",
+            ["https://www.ugent.be/en/work/vacancies"],
+            country="Belgium",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "ULiège (Belgium)": lambda: fetch_html_portal(
+            "ULiège",
+            ["https://www.uliege.be/cms/c_9054334/en/jobs"],
+            country="Belgium",
+            href_must_contain=("job", "emploi", "poste", "offre"),
+        ),
+        "VUB (Belgium)": lambda: fetch_html_portal(
+            "VUB",
+            ["https://jobs.vub.be/"],
+            country="Belgium",
+            href_must_contain=("/job/", "vacanc"),
+        ),
+        # --- France ---
         "Mercator Ocean (FR)": lambda: fetch_html_portal(
             "Mercator Ocean",
             ["https://www.mercator-ocean.eu/en/jobs/"],
@@ -702,6 +759,65 @@ def run_all_sources() -> dict[str, Any]:
             country="France",
             href_must_contain=("job", "offer", "career", "offre"),
         ),
+        "CNRS (FR)": lambda: fetch_html_portal(
+            "CNRS",
+            [
+                "https://emploi.cnrs.fr/Offres.aspx?q=oceanographie",
+                "https://emploi.cnrs.fr/Offres.aspx?q=marine",
+            ],
+            country="France",
+            href_must_contain=("offre", "job"),
+        ),
+        "IRD (FR)": lambda: fetch_html_portal(
+            "IRD",
+            ["https://www.ird.fr/recrutement"],
+            country="France",
+            href_must_contain=("offre", "poste", "job", "recrut"),
+        ),
+        "Institut Pasteur (FR)": lambda: fetch_html_portal(
+            "Institut Pasteur",
+            ["https://research.pasteur.fr/en/jobs/"],
+            country="France",
+            href_must_contain=("/job/",),
+        ),
+        # --- Spain & Portugal ---
+        "ICM-CSIC (Spain)": lambda: fetch_html_portal(
+            "ICM-CSIC",
+            ["https://www.icm.csic.es/en/jobs"],
+            country="Spain",
+            href_must_contain=("job", "offer", "position", "call"),
+        ),
+        "AZTI (Spain)": lambda: fetch_html_portal(
+            "AZTI",
+            ["https://www.azti.es/en/work-with-us/"],
+            country="Spain",
+            href_must_contain=("job", "offer", "position", "empleo"),
+        ),
+        "IMEDEA (Spain)": lambda: fetch_html_portal(
+            "IMEDEA",
+            ["https://imedea.uib-csic.es/en/job-offers/"],
+            country="Spain",
+            href_must_contain=("job", "offer", "call", "phd"),
+        ),
+        "PLOCAN (Spain)": lambda: fetch_html_portal(
+            "PLOCAN",
+            ["https://www.plocan.eu/en/employment"],
+            country="Spain",
+            href_must_contain=("employ", "job", "call", "plaza"),
+        ),
+        "CIIMAR (Portugal)": lambda: fetch_html_portal(
+            "CIIMAR",
+            ["https://www2.ciimar.up.pt/opportunities.php"],
+            country="Portugal",
+            href_must_contain=("opportunit", "job", "call", "bolsa"),
+        ),
+        "CCMAR (Portugal)": lambda: fetch_html_portal(
+            "CCMAR",
+            ["https://www.ccmar.ualg.pt/en/jobs"],
+            country="Portugal",
+            href_must_contain=("job", "call", "fellow", "position"),
+        ),
+        # --- Germany & Netherlands ---
         "AWI (Germany)": lambda: fetch_html_portal(
             "AWI",
             ["https://www.awi.de/en/work-study/jobs.html"],
@@ -726,6 +842,111 @@ def run_all_sources() -> dict[str, Any]:
             country="Germany",
             href_must_contain=("vacanc", "job", "career", "detail"),
         ),
+        "Leibniz-ZMT (DE)": lambda: fetch_html_portal(
+            "Leibniz-ZMT",
+            ["https://www.leibniz-zmt.de/en/career/vacancies.html"],
+            country="Germany",
+            href_must_contain=("vacanc", "job", "phd", "postdoc"),
+        ),
+        "IOW Warnemünde (DE)": lambda: fetch_html_portal(
+            "IOW",
+            ["https://www.io-warnemuende.de/en_vacancies.html"],
+            country="Germany",
+            href_must_contain=("vacanc", "job", "stelle"),
+        ),
+        "MPI Marine Microbio (DE)": lambda: fetch_html_portal(
+            "MPI Marine Microbiology",
+            ["https://www.mpi-bremen.de/en/Jobs.html"],
+            country="Germany",
+            href_must_contain=("job", "phd", "postdoc", "vacanc"),
+        ),
+        "Senckenberg (DE)": lambda: fetch_html_portal(
+            "Senckenberg",
+            ["https://www.senckenberg.de/en/career/job-vacancies/"],
+            country="Germany",
+            href_must_contain=("job", "vacanc", "stelle"),
+        ),
+        "NIOZ (Netherlands)": lambda: fetch_html_portal(
+            "NIOZ",
+            ["https://www.nioz.nl/en/about/working-at-nioz/vacancies"],
+            country="Netherlands",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "Deltares (Netherlands)": lambda: fetch_html_portal(
+            "Deltares",
+            ["https://www.deltares.nl/en/careers/vacancies"],
+            country="Netherlands",
+            href_must_contain=("vacanc", "job"),
+        ),
+        # --- Northern Europe ---
+        "DTU Aqua (Denmark)": lambda: fetch_html_portal(
+            "DTU Aqua",
+            ["https://www.aqua.dtu.dk/english/about/vacant-positions"],
+            country="Denmark",
+            href_must_contain=("job", "vacan", "position", "career"),
+        ),
+        "IMR / HI (Norway)": lambda: fetch_html_portal(
+            "IMR Norway",
+            ["https://www.hi.no/en/hi/about-us/vacancies"],
+            country="Norway",
+            href_must_contain=("vacanc", "job", "jobbnorge"),
+        ),
+        "NIVA (Norway)": lambda: fetch_html_portal(
+            "NIVA",
+            ["https://www.niva.no/en/about-niva/careers"],
+            country="Norway",
+            href_must_contain=("career", "job", "vacanc"),
+        ),
+        "SMHI (Sweden)": lambda: fetch_html_portal(
+            "SMHI",
+            ["https://www.smhi.se/en/about-smhi/work-with-us"],
+            country="Sweden",
+            href_must_contain=("job", "vacanc", "position", "varbi"),
+        ),
+        "Stockholm Resilience (SE)": lambda: fetch_html_portal(
+            "Stockholm Resilience Centre",
+            ["https://www.stockholmresilience.org/contact-us/vacancies.html"],
+            country="Sweden",
+            href_must_contain=("vacanc", "job", "phd", "postdoc"),
+        ),
+        "GEUS (Denmark)": lambda: fetch_html_portal(
+            "GEUS",
+            ["https://eng.geus.dk/about/jobs"],
+            country="Denmark",
+            href_must_contain=("job", "vacanc", "position"),
+        ),
+        # --- Italy & Mediterranean ---
+        "CMCC (Italy)": lambda: fetch_html_portal(
+            "CMCC",
+            ["https://www.cmcc.it/jobs"],
+            country="Italy",
+            href_must_contain=("/jobs/", "position", "fellow", "research"),
+        ),
+        "OGS (Italy)": lambda: fetch_html_portal(
+            "OGS",
+            ["https://www.ogs.it/en/concorsi", "https://www.ogs.it/it/concorsi"],
+            country="Italy",
+            href_must_contain=("concors", "bando", "call", "job"),
+        ),
+        "SZN Anton Dohrn (Italy)": lambda: fetch_html_portal(
+            "SZN Anton Dohrn",
+            ["https://www.szn.it/index.php/en/bandi-e-concorsi"],
+            country="Italy",
+            href_must_contain=("bandi", "concors", "call", "assegni"),
+        ),
+        "CoNISMa (Italy)": lambda: fetch_html_portal(
+            "CoNISMa",
+            ["https://www.conisma.it/en/bandi-e-concorsi/"],
+            country="Italy",
+            href_must_contain=("bando", "bandi", "avviso", "call"),
+        ),
+        "HCMR (Greece)": lambda: fetch_html_portal(
+            "HCMR",
+            ["https://www.hcmr.gr/en/category/jobs/"],
+            country="Greece",
+            href_must_contain=("job", "call", "position", "hcmr"),
+        ),
+        # --- UK, EU Networks, NGOs, Bioinformatics & Marine Companies ---
         "NOC (UK)": lambda: fetch_html_portal(
             "NOC",
             ["https://noc.ac.uk/working-at-noc/vacancies"],
@@ -744,16 +965,10 @@ def run_all_sources() -> dict[str, Any]:
             country="United Kingdom",
             href_must_contain=("vacanc", "job"),
         ),
-        "NIOZ (Netherlands)": lambda: fetch_html_portal(
-            "NIOZ",
-            ["https://www.nioz.nl/en/about/working-at-nioz/vacancies"],
-            country="Netherlands",
-            href_must_contain=("vacanc", "job"),
-        ),
-        "VLIZ (Belgium)": lambda: fetch_html_portal(
-            "VLIZ",
-            ["https://www.vliz.be/en/vacancies"],
-            country="Belgium",
+        "MBA (UK)": lambda: fetch_html_portal(
+            "Marine Biological Association",
+            ["https://www.mba.ac.uk/about/vacancies/"],
+            country="United Kingdom",
             href_must_contain=("vacanc", "job"),
         ),
         "EuroMarine": lambda: fetch_html_portal(
@@ -761,6 +976,83 @@ def run_all_sources() -> dict[str, Any]:
             ["https://www.euromarinenetwork.eu/opportunities"],
             country="Europe",
             href_must_contain=("opportunit", "job", "call", "phd", "postdoc"),
+        ),
+        "EMBRC": lambda: fetch_html_portal(
+            "EMBRC",
+            ["https://www.embrc.eu/about-us/jobs"],
+            country="Europe",
+            href_must_contain=("job", "vacanc", "call"),
+        ),
+        "ICES": lambda: fetch_html_portal(
+            "ICES",
+            ["https://www.ices.dk/about-ICES/vacancies/Pages/default.aspx"],
+            country="Denmark",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "EEA (EU Agency)": lambda: fetch_html_portal(
+            "EEA",
+            ["https://www.eea.europa.eu/en/about/who-we-are/jobs"],
+            country="Denmark",
+            href_must_contain=("job", "vacanc", "career"),
+        ),
+        "EMSA (EU Agency)": lambda: fetch_html_portal(
+            "EMSA",
+            ["https://www.emsa.europa.eu/work/jobs.html"],
+            country="Portugal",
+            href_must_contain=("job", "vacanc"),
+        ),
+        "The Ocean Cleanup": lambda: fetch_html_portal(
+            "The Ocean Cleanup",
+            ["https://theoceancleanup.com/careers/"],
+            country="Netherlands",
+            href_must_contain=("job", "career", "position", "greenhouse"),
+        ),
+        "Fugro": lambda: fetch_html_portal(
+            "Fugro",
+            ["https://www.fugro.com/careers/search-for-vacancies"],
+            country="Europe",
+            href_must_contain=("vacanc", "job", "career"),
+            force_europe=False,
+        ),
+        "DHI": lambda: fetch_html_portal(
+            "DHI",
+            ["https://www.dhigroup.com/careers"],
+            country="Denmark",
+            href_must_contain=("job", "career", "position"),
+            force_europe=False,
+        ),
+        "Eurobrussels": lambda: fetch_html_portal(
+            "Eurobrussels",
+            ["https://www.eurobrussels.com/jobs/environment_and_energy"],
+            country="Belgium",
+            href_must_contain=("/job_display/",),
+        ),
+        "Environmentjob.co.uk": lambda: fetch_html_portal(
+            "Environmentjob",
+            ["https://www.environmentjob.co.uk/jobs?q=marine"],
+            country="United Kingdom",
+            href_must_contain=("/jobs/",),
+        ),
+        "Bioinformatics.org": lambda: fetch_html_portal(
+            "Bioinformatics.org",
+            ["https://www.bioinformatics.org/jobs/"],
+            country="",
+            href_must_contain=("job", "view"),
+            force_europe=False,
+        ),
+        "ASLO": lambda: fetch_html_portal(
+            "ASLO",
+            ["https://www.aslo.org/opportunities-in-aslo/job-board/"],
+            country="",
+            href_must_contain=("job", "opportunit"),
+            force_europe=False,
+        ),
+        "EGU": lambda: fetch_html_portal(
+            "EGU",
+            ["https://www.egu.eu/jobs/"],
+            country="Europe",
+            href_must_contain=("/jobs/",),
+            force_europe=False,
         ),
         # --- Specialized Marine Boards & Corporate Aggregators ---
         "EarthWorks-Jobs": fetch_earthworks,
@@ -780,7 +1072,7 @@ def run_all_sources() -> dict[str, Any]:
     raw_items: list[dict[str, Any]] = []
     source_stats: dict[str, dict[str, Any]] = {}
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=14) as pool:
         future_map = {pool.submit(fn): name for name, fn in tasks.items()}
         for fut in as_completed(future_map):
             name = future_map[fut]
