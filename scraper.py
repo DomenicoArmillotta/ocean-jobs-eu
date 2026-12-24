@@ -338,6 +338,10 @@ def classify_job(
     summary_src = description if len(description) >= 40 else (deep_text or description)
     summary = (summary_src[:240] + "…") if len(summary_src) > 240 else summary_src
     full_for_meta = f"{title} {description} {deep_text}"
+    deadline = extract_deadline(full_for_meta)
+    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if deadline and deadline < today_iso:
+        return None
 
     return {
         "id": job_id,
@@ -349,7 +353,7 @@ def classify_job(
         "tier": tier,
         "score": score,
         "profiles": detect_profiles(f"{title_lower} {body_lower}"),
-        "deadline": extract_deadline(full_for_meta),
+        "deadline": deadline,
         "matched_keywords": matched,
         "source": source,
         "published_at": parse_date(raw_job.get("published_at")),
@@ -446,6 +450,64 @@ def fetch_url_text(url: str, source_name: str = "") -> tuple[str, int]:
         return "", 0
 
 
+def extract_jsonld_jobs(
+    soup: BeautifulSoup,
+    page_url: str,
+    name: str,
+    country: str,
+    force_europe: bool = True,
+) -> list[dict[str, Any]]:
+    """Extract structured Schema.org JobPosting JSON-LD embedded for Google Jobs."""
+    found: list[dict[str, Any]] = []
+    for script in soup.select('script[type="application/ld+json"]'):
+        raw_txt = script.string or script.get_text()
+        if not raw_txt or "JobPosting" not in raw_txt:
+            continue
+        try:
+            data = json.loads(raw_txt)
+        except Exception:
+            continue
+        nodes = data if isinstance(data, list) else [data]
+        expanded: list[dict[str, Any]] = []
+        for n in nodes:
+            if isinstance(n, dict) and "@graph" in n and isinstance(n["@graph"], list):
+                expanded.extend(x for x in n["@graph"] if isinstance(x, dict))
+            elif isinstance(n, dict):
+                expanded.append(n)
+        for item in expanded:
+            if item.get("@type") != "JobPosting":
+                continue
+            title = clean_text(item.get("title"))
+            if not title:
+                continue
+            org_obj = item.get("hiringOrganization")
+            org = clean_text(org_obj.get("name")) if isinstance(org_obj, dict) else name
+            loc_obj = item.get("jobLocation")
+            loc = country
+            if isinstance(loc_obj, list) and loc_obj:
+                loc_obj = loc_obj[0]
+            if isinstance(loc_obj, dict):
+                addr = loc_obj.get("address") or {}
+                if isinstance(addr, dict):
+                    loc = clean_text(
+                        f"{addr.get('addressLocality', '')} {addr.get('addressCountry', '')}"
+                    ) or country
+            url = item.get("url") or page_url
+            found.append(
+                {
+                    "title": title,
+                    "organization": org or name,
+                    "location": loc,
+                    "description": clean_text(item.get("description")),
+                    "url": urljoin(page_url, str(url)),
+                    "published_at": str(item.get("datePosted") or ""),
+                    "source": name,
+                    "_force_europe": force_europe,
+                }
+            )
+    return found
+
+
 def extract_links_from_html(
     html: str,
     page_url: str,
@@ -454,7 +516,11 @@ def extract_links_from_html(
     href_must_contain: tuple[str, ...] = (),
     force_europe: bool = True,
 ) -> list[dict[str, Any]]:
-    """Parse rendered or static HTML and extract candidate job links."""
+    """Parse rendered or static HTML: first structured JSON-LD JobPosting, then clean links."""
+    soup = BeautifulSoup(html, "lxml")
+    results = extract_jsonld_jobs(soup, page_url, name, country, force_europe)
+    seen_hrefs: set[str] = {r["url"] for r in results}
+
     skip_words = (
         "cookie", "privacy", "login", "sign in", "read more", "apply now",
         "contact us", "about us", "skip to", "imprint", "sitemap",
@@ -481,11 +547,8 @@ def extract_links_from_html(
         "officer", "coordinator", "position", "vacancy", "job", "bando", "assegno",
         "chercheur", "ingénieur", "stagiaire", "doctorant", "stelle", "mitarbeiter",
     )
-    soup = BeautifulSoup(html, "lxml")
     for chrome in soup.select("nav, header, footer, script, style"):
         chrome.decompose()
-    seen_hrefs: set[str] = set()
-    results: list[dict[str, Any]] = []
     for a in soup.select("a[href]"):
         href = (a.get("href") or "").strip()
         if not href or href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
@@ -868,6 +931,8 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.eurosciencejobs.com/jobs/earth_science",
                 "https://www.eurosciencejobs.com/jobs/biology",
                 "https://www.eurosciencejobs.com/jobs/bioinformatics",
+                "https://www.eurosciencejobs.com/jobs/chemistry",
+                "https://www.eurosciencejobs.com/jobs/physics",
             ],
             country="Europe",
             href_must_contain=("/job_display/",),
@@ -880,6 +945,8 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=carbon+cycle",
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=climate+modeling",
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=microplastics",
+                "https://www.nature.com/naturecareers/jobsrss/?Keywords=biogeochemistry",
+                "https://www.nature.com/naturecareers/jobsrss/?Keywords=bioinformatics",
             ],
         ),
         "Science Careers": lambda: fetch_rss_source(
@@ -888,6 +955,8 @@ def run_all_sources() -> dict[str, Any]:
                 "https://jobs.sciencecareers.org/jobsrss/?Keywords=oceanography",
                 "https://jobs.sciencecareers.org/jobsrss/?Keywords=marine+biology",
                 "https://jobs.sciencecareers.org/jobsrss/?Keywords=carbon+cycle",
+                "https://jobs.sciencecareers.org/jobsrss/?Keywords=bioinformatics",
+                "https://jobs.sciencecareers.org/jobsrss/?Keywords=climate",
             ],
         ),
         "AcademicTransfer (NL)": lambda: fetch_html_portal(
@@ -1018,12 +1087,6 @@ def run_all_sources() -> dict[str, Any]:
             country="France",
             href_must_contain=("/job/",),
         ),
-        "UBO Brest (FR)": lambda: fetch_html_portal(
-            "UBO Brest",
-            ["https://www.univ-brest.fr/fr/page/offres-demploi"],
-            country="France",
-            href_must_contain=("offre", "emploi", "job"),
-        ),
         "ICM-CSIC (Spain)": lambda: fetch_html_portal(
             "ICM-CSIC",
             ["https://www.icm.csic.es/en/calls"],
@@ -1133,12 +1196,6 @@ def run_all_sources() -> dict[str, Any]:
             country="Norway",
             href_must_contain=("jobbnorge", "vacan", "job"),
         ),
-        "Univ. of Oslo (NO)": lambda: fetch_html_portal(
-            "Univ. of Oslo",
-            ["https://www.uio.no/english/about/vacancies/"],
-            country="Norway",
-            href_must_contain=("jobbnorge", "vacanc", "job"),
-        ),
         "IMR / HI (Norway)": lambda: fetch_html_portal(
             "IMR Norway",
             ["https://www.hi.no/en/hi/about-us/vacancies"],
@@ -1162,12 +1219,6 @@ def run_all_sources() -> dict[str, Any]:
             ["https://www.scilifelab.se/careers/"],
             country="Sweden",
             href_must_contain=("job", "career", "position", "vacanc"),
-        ),
-        "Uppsala University (SE)": lambda: fetch_html_portal(
-            "Uppsala University",
-            ["https://www.uu.se/en/about-uu/join-us/jobs-and-vacancies"],
-            country="Sweden",
-            href_must_contain=("job", "varbi", "vacanc"),
         ),
         "Stockholm Univ. (SE)": lambda: fetch_html_portal(
             "Stockholm University",
