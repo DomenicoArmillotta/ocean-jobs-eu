@@ -31,6 +31,16 @@ import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
+try:
+    from curl_cffi import requests as curl_requests  # type: ignore
+except ImportError:
+    curl_requests = None
+
+try:
+    from playwright.sync_api import sync_playwright  # type: ignore
+except ImportError:
+    sync_playwright = None
+
 from config import (
     CORE_KEYWORDS,
     EUROPE_COUNTRIES,
@@ -58,6 +68,10 @@ HTTP_TIMEOUT = 18.0
 DEEP_CHECK_TIMEOUT = 10.0
 MAX_DEEP_CHECKS = 45
 MIN_RELEVANCE_SCORE = 20
+
+# Tracks per-source HTTP errors and JS-fallback candidates
+SOURCE_NOTES: dict[str, str] = {}
+PLAYWRIGHT_QUEUE: list[dict[str, Any]] = []
 
 
 # ---------------------------------------------------------------------------
@@ -391,37 +405,50 @@ def fetch_rss_source(
     return results
 
 
-def fetch_html_portal(
+def fetch_url_text(url: str, source_name: str = "") -> tuple[str, int]:
+    """Fetch URL using Chrome TLS impersonation (curl_cffi) with httpx fallback."""
+    if curl_requests is not None:
+        try:
+            resp = curl_requests.get(
+                url,
+                impersonate="chrome",
+                headers={"Accept-Language": "en-US,en;q=0.9"},
+                timeout=HTTP_TIMEOUT,
+                allow_redirects=True,
+            )
+            if resp.status_code >= 400 and source_name:
+                SOURCE_NOTES[source_name] = f"HTTP {resp.status_code}"
+            return (resp.text if resp.status_code < 400 else ""), resp.status_code
+        except Exception as exc:
+            if source_name:
+                SOURCE_NOTES[source_name] = type(exc).__name__
+            return "", 0
+    try:
+        with make_client() as client:
+            resp = client.get(url)
+            if resp.status_code >= 400 and source_name:
+                SOURCE_NOTES[source_name] = f"HTTP {resp.status_code}"
+            return (resp.text if resp.status_code < 400 else ""), resp.status_code
+    except Exception as exc:
+        if source_name:
+            SOURCE_NOTES[source_name] = type(exc).__name__
+        return "", 0
+
+
+def extract_links_from_html(
+    html: str,
+    page_url: str,
     name: str,
-    urls: list[str],
-    *,
     country: str,
     href_must_contain: tuple[str, ...] = (),
     force_europe: bool = True,
 ) -> list[dict[str, Any]]:
-    """Clean HTML link extractor for European universities and research institutes."""
-    results: list[dict[str, Any]] = []
+    """Parse rendered or static HTML and extract candidate job links."""
     skip_words = (
-        "cookie",
-        "privacy",
-        "login",
-        "sign in",
-        "read more",
-        "apply now",
-        "contact us",
-        "about us",
-        "skip to",
-        "imprint",
-        "sitemap",
-        "accessibility",
-        "terms of use",
-        "subscribe",
-        "newsletter",
-        "facebook",
-        "twitter",
-        "linkedin",
-        "instagram",
-        "youtube",
+        "cookie", "privacy", "login", "sign in", "read more", "apply now",
+        "contact us", "about us", "skip to", "imprint", "sitemap",
+        "accessibility", "terms of use", "subscribe", "newsletter",
+        "facebook", "twitter", "linkedin", "instagram", "youtube",
     )
     ats_tokens = (
         "job", "vacan", "career", "position", "opportunit", "phd", "postdoc",
@@ -430,54 +457,137 @@ def fetch_html_portal(
         "smartrecruiters", "teamtailor", "personio", "bamboohr", "successfactors",
         "apply", "recruit", ".pdf",
     )
-    with make_client() as client:
-        for page_url in urls:
-            try:
-                resp = client.get(page_url)
-                resp.raise_for_status()
-                soup = BeautifulSoup(resp.text, "lxml")
-                for chrome in soup.select("nav, header, footer, script, style"):
-                    chrome.decompose()
-                seen_hrefs: set[str] = set()
-                for a in soup.select("a[href]"):
-                    href = (a.get("href") or "").strip()
-                    if not href or href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
-                        continue
-                    title = clean_text(a.get_text(" ", strip=True))
-                    if len(title) < 12 or len(title) > 180:
-                        continue
-                    t_low = title.lower()
-                    if any(skip in t_low for skip in skip_words):
-                        continue
-                    h_low = href.lower()
-                    url_ok = (
-                        (href_must_contain and any(tok in h_low for tok in href_must_contain))
-                        or any(tok in h_low for tok in ats_tokens)
-                        or is_generic_scientific_title(t_low)
-                        or bool(find_matches(t_low, CORE_KEYWORDS))
-                    )
-                    if not url_ok:
-                        continue
-                    full_url = urljoin(page_url, href)
-                    if full_url in seen_hrefs:
-                        continue
-                    seen_hrefs.add(full_url)
-                    parent_text = clean_text(a.parent.get_text(" ", strip=True)) if a.parent else title
-                    results.append(
-                        {
-                            "title": title,
-                            "organization": name,
-                            "location": country,
-                            "description": parent_text,
-                            "url": full_url,
-                            "published_at": "",
-                            "source": name,
-                            "_force_europe": force_europe,
-                        }
-                    )
-            except Exception as exc:
-                logger.warning("[%s] Error (%s): %s", name, page_url, exc)
+    soup = BeautifulSoup(html, "lxml")
+    for chrome in soup.select("nav, header, footer, script, style"):
+        chrome.decompose()
+    seen_hrefs: set[str] = set()
+    results: list[dict[str, Any]] = []
+    for a in soup.select("a[href]"):
+        href = (a.get("href") or "").strip()
+        if not href or href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
+            continue
+        title = clean_text(a.get_text(" ", strip=True))
+        if len(title) < 12 or len(title) > 180:
+            continue
+        t_low = title.lower()
+        if any(skip in t_low for skip in skip_words):
+            continue
+        h_low = href.lower()
+        url_ok = (
+            (href_must_contain and any(tok in h_low for tok in href_must_contain))
+            or any(tok in h_low for tok in ats_tokens)
+            or is_generic_scientific_title(t_low)
+            or bool(find_matches(t_low, CORE_KEYWORDS))
+        )
+        if not url_ok:
+            continue
+        full_url = urljoin(page_url, href)
+        if full_url in seen_hrefs:
+            continue
+        seen_hrefs.add(full_url)
+        parent_text = clean_text(a.parent.get_text(" ", strip=True)) if a.parent else title
+        results.append(
+            {
+                "title": title,
+                "organization": name,
+                "location": country,
+                "description": parent_text,
+                "url": full_url,
+                "published_at": "",
+                "source": name,
+                "_force_europe": force_europe,
+            }
+        )
     return results
+
+
+def fetch_html_portal(
+    name: str,
+    urls: list[str],
+    *,
+    country: str,
+    href_must_contain: tuple[str, ...] = (),
+    force_europe: bool = True,
+) -> list[dict[str, Any]]:
+    """Stage 1: Fast Chrome-TLS HTML fetch; queues JS-empty pages for Playwright."""
+    results: list[dict[str, Any]] = []
+    for page_url in urls:
+        html, status = fetch_url_text(page_url, source_name=name)
+        if html:
+            found = extract_links_from_html(
+                html, page_url, name, country, href_must_contain, force_europe
+            )
+            results.extend(found)
+        if not results and status in (200, 403, 0):
+            PLAYWRIGHT_QUEUE.append(
+                {
+                    "name": name,
+                    "url": page_url,
+                    "country": country,
+                    "href_must_contain": href_must_contain,
+                    "force_europe": force_europe,
+                }
+            )
+    return results
+
+
+def run_playwright_fallback(source_stats: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Stage 2: Render JS-heavy portals with headless Chromium via Playwright."""
+    if sync_playwright is None or not PLAYWRIGHT_QUEUE:
+        return []
+    # Deduplicate by source name and cap to keep GitHub Actions fast (~2-3 min)
+    seen_names: set[str] = set()
+    queue: list[dict[str, Any]] = []
+    for item in PLAYWRIGHT_QUEUE:
+        if item["name"] not in seen_names:
+            seen_names.add(item["name"])
+            queue.append(item)
+
+    logger.info("Running Playwright Chromium fallback on %d JS/blocked portals…", len(queue))
+    pw_results: list[dict[str, Any]] = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent=USER_AGENT,
+                locale="en-US",
+                viewport={"width": 1280, "height": 900},
+            )
+            page = context.new_page()
+            for item in queue[:55]:
+                name = item["name"]
+                url = item["url"]
+                try:
+                    resp = page.goto(url, wait_until="domcontentloaded", timeout=15000)
+                    page.wait_for_timeout(1800)
+                    if resp and resp.status >= 400:
+                        SOURCE_NOTES[name] = f"HTTP {resp.status}"
+                        continue
+                    html = page.content()
+                    found = extract_links_from_html(
+                        html,
+                        url,
+                        name,
+                        item["country"],
+                        item["href_must_contain"],
+                        item["force_europe"],
+                    )
+                    if found:
+                        for it in found:
+                            it["_task_name"] = name
+                        pw_results.extend(found)
+                        SOURCE_NOTES[name] = "Playwright OK"
+                        if name in source_stats:
+                            source_stats[name]["raw"] += len(found)
+                    elif name not in SOURCE_NOTES:
+                        SOURCE_NOTES[name] = "0 links (JS/empty)"
+                except Exception as exc:
+                    SOURCE_NOTES[name] = f"PW:{type(exc).__name__}"
+            browser.close()
+    except Exception as exc:
+        logger.warning("Playwright fallback failed: %s", exc)
+    logger.info("Playwright fallback recovered %d raw items", len(pw_results))
+    return pw_results
 
 
 # ---------------------------------------------------------------------------
@@ -1677,6 +1787,16 @@ def run_all_sources() -> dict[str, Any]:
             except Exception as exc:
                 logger.error("[%s] Failed: %s", name, exc)
                 source_stats[name] = {"raw": 0, "kept": 0, "status": "error"}
+
+    # Stage 2: Playwright headless Chromium fallback for JS-heavy / blocked portals
+    pw_items = run_playwright_fallback(source_stats)
+    if pw_items:
+        raw_items.extend(pw_items)
+
+    # Attach diagnostic notes to source_stats
+    for s_name, s_info in source_stats.items():
+        if s_name in SOURCE_NOTES:
+            s_info["note"] = SOURCE_NOTES[s_name]
 
     # Pass 1: Fast classification + collect candidates that need deep page inspection
     prev_first_seen = load_previous_first_seen()

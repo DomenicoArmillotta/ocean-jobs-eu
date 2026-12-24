@@ -72,7 +72,8 @@ function renderSourceHealth(stats) {
     .map(([name, info]) => {
       const isFailed = info.status !== "ok" || (info.raw || 0) === 0;
       const cls = isFailed ? "err" : info.kept > 0 ? "ok" : "empty";
-      return `<div class="health-item ${cls}"><span>${escapeHtml(name)}</span><span class="health-counts">${info.kept}/${info.raw}</span></div>`;
+      const note = info.note ? ` · ${escapeHtml(info.note)}` : "";
+      return `<div class="health-item ${cls}" title="${escapeHtml(info.note || info.status)}"><span>${escapeHtml(name)}</span><span class="health-counts">${info.kept}/${info.raw}${note}</span></div>`;
     })
     .join("");
 }
