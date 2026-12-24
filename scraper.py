@@ -2,7 +2,7 @@
 OceanJobs EU — Automated European Oceanography, Marine Biology, Carbon Cycle
 & Ocean Modeling job/internship aggregator.
 
-Fetches from RSS feeds, public JSON APIs, and clean scientific job boards,
+Fetches from RSS feeds, public JSON APIs, and European marine/research boards,
 deduplicates, classifies (Core vs Related, Internship vs PhD/Postdoc vs Job,
 European country), and writes docs/data/jobs.json for GitHub Pages.
 """
@@ -42,8 +42,8 @@ logger = logging.getLogger("oceanjobs")
 
 OUTPUT_PATH = Path(__file__).parent / "docs" / "data" / "jobs.json"
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; OceanJobsEU-Aggregator/1.0; "
-    "+https://github.com/ocean-jobs-eu)"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
 HTTP_TIMEOUT = 20.0
 
@@ -93,7 +93,6 @@ def parse_date(raw: str | None) -> str:
 def find_matches(text_lower: str, keywords: list[str]) -> list[str]:
     found: list[str] = []
     for kw in keywords:
-        # Word-boundary aware match for short acronyms like 'auv' or 'eu'
         if len(kw) <= 4:
             if re.search(rf"\b{re.escape(kw)}\b", text_lower):
                 found.append(kw)
@@ -107,21 +106,15 @@ def detect_country(location: str, full_text: str) -> tuple[str, bool]:
     loc_lower = location.lower()
     text_lower = f"{loc_lower} {full_text[:600].lower()}"
 
-    # Check explicit non-EU in location first
     for non_eu in NON_EUROPE_INDICATORS:
         if re.search(rf"\b{re.escape(non_eu)}\b", loc_lower):
             return ("Outside Europe", False)
 
-    # Check location field against European countries
     for country, aliases in EUROPE_COUNTRIES.items():
         for alias in aliases:
-            if len(alias) <= 2:
-                if re.search(rf"\b{re.escape(alias)}\b", loc_lower):
-                    return (country, True)
-            elif re.search(rf"\b{re.escape(alias)}\b", loc_lower):
+            if re.search(rf"\b{re.escape(alias)}\b", loc_lower):
                 return (country, True)
 
-    # Fallback: check full text if location was empty/generic
     if not loc_lower or loc_lower in ("various", "remote", "tbd", "not specified"):
         for non_eu in NON_EUROPE_INDICATORS:
             if re.search(rf"\b{re.escape(non_eu)}\b", text_lower):
@@ -131,7 +124,6 @@ def detect_country(location: str, full_text: str) -> tuple[str, bool]:
                 if len(alias) > 2 and re.search(rf"\b{re.escape(alias)}\b", text_lower):
                     return (country, True)
 
-    # If location is explicitly given but didn't match Europe, mark unknown
     return ("Europe / Unspecified", True) if not loc_lower else (location[:40], False)
 
 
@@ -144,15 +136,13 @@ def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[st
     url = (raw_job.get("url") or "").strip()
     source = raw_job.get("source", "Unknown")
 
-    if not title or not url:
+    if not title or len(title) < 5 or not url or not url.startswith("http"):
         return None
 
     combined_lower = f"{title} {org} {description}".lower()
-
     core_hits = find_matches(combined_lower, CORE_KEYWORDS)
     related_hits = find_matches(combined_lower, RELATED_KEYWORDS)
 
-    # If source is already a dedicated marine/ocean board, allow core/related or default related
     if core_hits:
         tier = "core"
         matched = sorted(set(core_hits + related_hits))[:6]
@@ -173,7 +163,6 @@ def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[st
     if not is_eu:
         return None
 
-    # Role type classification
     title_desc_lower = f"{title} {description[:500]}".lower()
     if find_matches(title_desc_lower, INTERNSHIP_KEYWORDS):
         role_type = "internship"
@@ -182,8 +171,7 @@ def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[st
     else:
         role_type = "job"
 
-    # Stable unique ID
-    uid_seed = f"{url.lower().split('?')[0]}"
+    uid_seed = url.lower().split("?")[0].rstrip("/")
     job_id = hashlib.sha256(uid_seed.encode("utf-8")).hexdigest()[:12]
 
     return {
@@ -203,7 +191,7 @@ def classify_job(raw_job: dict[str, Any], force_europe: bool = False) -> dict[st
 
 
 # ---------------------------------------------------------------------------
-# Fetchers
+# HTTP Client & Generic Fetchers
 # ---------------------------------------------------------------------------
 def make_client() -> httpx.Client:
     return httpx.Client(
@@ -256,12 +244,61 @@ def fetch_rss_source(
     return results
 
 
+def fetch_institute_links(
+    name: str,
+    page_url: str,
+    *,
+    country: str,
+    link_selector: str = "a[href]",
+    href_must_contain: tuple[str, ...] = (),
+    always_marine: bool = True,
+) -> list[dict[str, Any]]:
+    """Generic clean HTML scraper for European marine research institute career pages."""
+    results: list[dict[str, Any]] = []
+    with make_client() as client:
+        try:
+            resp = client.get(page_url)
+            resp.raise_for_status()
+            soup = BeautifulSoup(resp.text, "lxml")
+            for a in soup.select(link_selector):
+                href = a.get("href", "")
+                if not href or href.startswith("#") or href.startswith("mailto:"):
+                    continue
+                if href_must_contain and not any(tok in href.lower() for tok in href_must_contain):
+                    continue
+                title = clean_text(a.get_text(" ", strip=True))
+                if len(title) < 12 or len(title) > 180:
+                    continue
+                if any(skip in title.lower() for skip in ("cookie", "privacy", "login", "sign in", "read more", "apply now")):
+                    continue
+                parent_text = clean_text(a.parent.get_text(" ", strip=True)) if a.parent else title
+                results.append(
+                    {
+                        "title": title,
+                        "organization": name,
+                        "location": country,
+                        "description": parent_text,
+                        "url": urljoin(page_url, href),
+                        "published_at": "",
+                        "source": name,
+                        "always_marine": always_marine,
+                        "_force_europe": True,
+                    }
+                )
+        except Exception as exc:
+            logger.warning("[%s] Error (%s): %s", name, page_url, exc)
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Dedicated Source Fetchers
+# ---------------------------------------------------------------------------
 def fetch_earthworks() -> list[dict[str, Any]]:
-    """EarthWorks-Jobs: Oceanography & Marine Science listings."""
     urls = [
         "https://www.earthworks-jobs.com/ocean.html",
         "https://www.earthworks-jobs.com/marine.html",
         "https://www.earthworks-jobs.com/climat.html",
+        "https://www.earthworks-jobs.com/enviro.html",
     ]
     results: list[dict[str, Any]] = []
     with make_client() as client:
@@ -299,8 +336,14 @@ def fetch_earthworks() -> list[dict[str, Any]]:
 
 
 def fetch_euraxess() -> list[dict[str, Any]]:
-    """EURAXESS: Official EU researcher, PhD, postdoc & internship portal."""
-    queries = ["oceanography", "marine+biology", "carbon+cycle", "ocean+modeling", "biogeochemistry"]
+    queries = [
+        "oceanography",
+        "marine+biology",
+        "carbon+cycle",
+        "ocean+modeling",
+        "biogeochemistry",
+        "climate+modeling",
+    ]
     results: list[dict[str, Any]] = []
     with make_client() as client:
         for q in queries:
@@ -318,14 +361,13 @@ def fetch_euraxess() -> list[dict[str, Any]]:
                         continue
                     title = clean_text(link_el.get_text(" ", strip=True))
                     card_text = clean_text(card.get_text(" ", strip=True))
-                    full_url = urljoin("https://euraxess.ec.europa.eu", href)
                     results.append(
                         {
                             "title": title,
                             "organization": "EURAXESS Institution",
                             "location": card_text[:200],
                             "description": card_text,
-                            "url": full_url,
+                            "url": urljoin("https://euraxess.ec.europa.eu", href),
                             "published_at": "",
                             "source": "EURAXESS",
                             "_force_europe": True,
@@ -337,7 +379,6 @@ def fetch_euraxess() -> list[dict[str, Any]]:
 
 
 def fetch_wiseoceans() -> list[dict[str, Any]]:
-    """WiseOceans: Dedicated marine biology & conservation jobs."""
     url = "https://www.wiseoceans.com/jobs/"
     results: list[dict[str, Any]] = []
     with make_client() as client:
@@ -371,15 +412,13 @@ def fetch_wiseoceans() -> list[dict[str, Any]]:
 
 
 def fetch_arbeitnow() -> list[dict[str, Any]]:
-    """Arbeitnow free public European jobs API (no key required)."""
     results: list[dict[str, Any]] = []
     with make_client() as client:
         for page in (1, 2, 3):
             try:
                 resp = client.get(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
                 resp.raise_for_status()
-                data = resp.json().get("data", [])
-                for item in data:
+                for item in resp.json().get("data", []):
                     ts = item.get("created_at")
                     pub = (
                         datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
@@ -403,8 +442,32 @@ def fetch_arbeitnow() -> list[dict[str, Any]]:
     return results
 
 
+def fetch_remotive() -> list[dict[str, Any]]:
+    results: list[dict[str, Any]] = []
+    with make_client() as client:
+        for term in ("ocean", "marine", "climate", "environmental", "geospatial"):
+            try:
+                resp = client.get("https://remotive.com/api/remote-jobs", params={"search": term})
+                if resp.status_code != 200:
+                    continue
+                for item in resp.json().get("jobs", []):
+                    results.append(
+                        {
+                            "title": item.get("title", ""),
+                            "organization": item.get("company_name", ""),
+                            "location": item.get("candidate_required_location", "Europe"),
+                            "description": item.get("description", ""),
+                            "url": item.get("url", ""),
+                            "published_at": item.get("publication_date", ""),
+                            "source": "Remotive",
+                        }
+                    )
+            except Exception as exc:
+                logger.warning("[Remotive] Error (%s): %s", term, exc)
+    return results
+
+
 def fetch_adzuna() -> list[dict[str, Any]]:
-    """Optional Adzuna API (free tier) if ADZUNA_APP_ID & ADZUNA_APP_KEY are set."""
     app_id = os.getenv("ADZUNA_APP_ID", "").strip()
     app_key = os.getenv("ADZUNA_APP_KEY", "").strip()
     if not app_id or not app_key:
@@ -461,6 +524,7 @@ def run_all_sources() -> dict[str, Any]:
             [
                 "https://www.jobs.ac.uk/jobs/marine-sciences/?format=rss",
                 "https://www.jobs.ac.uk/jobs/earth-and-environmental-sciences/?format=rss",
+                "https://www.jobs.ac.uk/jobs/biological-sciences/?format=rss",
             ],
             force_europe=True,
         ),
@@ -470,16 +534,75 @@ def run_all_sources() -> dict[str, Any]:
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=oceanography",
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=marine+biology",
                 "https://www.nature.com/naturecareers/jobsrss/?Keywords=carbon+cycle",
+                "https://www.nature.com/naturecareers/jobsrss/?Keywords=climate+modeling",
             ],
         ),
+        "Science Careers": lambda: fetch_rss_source(
+            "Science Careers",
+            [
+                "https://jobs.sciencecareers.org/jobsrss/?Keywords=oceanography",
+                "https://jobs.sciencecareers.org/jobsrss/?Keywords=marine+biology",
+                "https://jobs.sciencecareers.org/jobsrss/?Keywords=carbon+cycle",
+            ],
+        ),
+        "THEunijobs": lambda: fetch_rss_source(
+            "THEunijobs",
+            [
+                "https://www.timeshighereducation.com/unijobs/jobsrss/?Keywords=oceanography",
+                "https://www.timeshighereducation.com/unijobs/jobsrss/?Keywords=marine",
+            ],
+        ),
+        "CMCC (Italy)": lambda: fetch_institute_links(
+            "CMCC",
+            "https://www.cmcc.it/jobs",
+            country="Italy",
+            href_must_contain=("/jobs/", "job", "position", "fellow", "research"),
+            always_marine=False,
+        ),
+        "Mercator Ocean (FR)": lambda: fetch_institute_links(
+            "Mercator Ocean",
+            "https://www.mercator-ocean.eu/en/jobs/",
+            country="France",
+            href_must_contain=("job", "career", "offer", "mercator"),
+            always_marine=True,
+        ),
+        "AWI (Germany)": lambda: fetch_institute_links(
+            "AWI",
+            "https://www.awi.de/en/work-study/jobs.html",
+            country="Germany",
+            href_must_contain=("job", "career", "stellenausschreibung", "detail"),
+            always_marine=True,
+        ),
+        "GEOMAR (Germany)": lambda: fetch_institute_links(
+            "GEOMAR",
+            "https://www.geomar.de/en/centre/jobs",
+            country="Germany",
+            href_must_contain=("job", "career", "vacancy", "detail"),
+            always_marine=True,
+        ),
+        "EuroMarine": lambda: fetch_institute_links(
+            "EuroMarine",
+            "https://www.euromarinenetwork.eu/opportunities",
+            country="Europe",
+            href_must_contain=("opportunit", "job", "call", "phd", "postdoc"),
+            always_marine=True,
+        ),
+        "ConservationCareers": lambda: fetch_institute_links(
+            "ConservationCareers",
+            "https://www.conservation-careers.com/job-category/marine-conservation-jobs/",
+            country="",
+            href_must_contain=("/job/",),
+            always_marine=True,
+        ),
         "Arbeitnow": fetch_arbeitnow,
+        "Remotive": fetch_remotive,
         "Adzuna": fetch_adzuna,
     }
 
     raw_items: list[dict[str, Any]] = []
     source_stats: dict[str, dict[str, Any]] = {}
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         future_map = {pool.submit(fn): name for name, fn in tasks.items()}
         for fut in as_completed(future_map):
             name = future_map[fut]
@@ -492,7 +615,6 @@ def run_all_sources() -> dict[str, Any]:
                 logger.error("[%s] Failed: %s", name, exc)
                 source_stats[name] = {"raw": 0, "kept": 0, "status": "error"}
 
-    # Deduplicate and classify
     seen_ids: set[str] = set()
     seen_title_org: set[str] = set()
     jobs: list[dict[str, Any]] = []
@@ -511,11 +633,11 @@ def run_all_sources() -> dict[str, Any]:
         if src in source_stats:
             source_stats[src]["kept"] += 1
 
-    # Sort: newest first, then core before related
     jobs.sort(key=lambda j: (j["published_at"], 1 if j["tier"] == "core" else 0), reverse=True)
 
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "schedule_utc_hours": [6, 18],
         "total_count": len(jobs),
         "core_count": sum(1 for j in jobs if j["tier"] == "core"),
         "related_count": sum(1 for j in jobs if j["tier"] == "related"),
@@ -526,10 +648,11 @@ def run_all_sources() -> dict[str, Any]:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     logger.info(
-        "Saved %d jobs (%d core, %d related) to %s",
+        "Saved %d jobs (%d core, %d related) from %d sources to %s",
         payload["total_count"],
         payload["core_count"],
         payload["related_count"],
+        len(tasks),
         OUTPUT_PATH,
     )
     return payload

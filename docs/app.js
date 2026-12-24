@@ -2,12 +2,18 @@
 
 const STORAGE_SAVED = "oceanjobs_saved_ids_v1";
 const STORAGE_HIDDEN = "oceanjobs_hidden_ids_v1";
+const STORAGE_APPLIED = "oceanjobs_applied_ids_v1";
 const STORAGE_THEME = "oceanjobs_theme_v1";
+
+const DEFAULT_REPO = "DomenicoArmillotta/ocean-jobs-eu";
 
 const state = {
   jobs: [],
   saved: new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]")),
   hidden: new Set(JSON.parse(localStorage.getItem(STORAGE_HIDDEN) || "[]")),
+  applied: new Set(JSON.parse(localStorage.getItem(STORAGE_APPLIED) || "[]")),
+  updatedAt: null,
+  scheduleHours: [6, 18],
   search: "",
   includeRelated: false,
   role: "all",
@@ -21,10 +27,14 @@ const state = {
 const els = {
   container: document.getElementById("jobs-container"),
   lastUpdated: document.getElementById("last-updated"),
+  nextUpdate: document.getElementById("next-update"),
+  syncStatus: document.getElementById("sync-status"),
+  syncStatusText: document.getElementById("sync-status-text"),
   statVisible: document.getElementById("stat-visible"),
   statCore: document.getElementById("stat-core"),
   statRelated: document.getElementById("stat-related"),
   statSaved: document.getElementById("stat-saved"),
+  statApplied: document.getElementById("stat-applied"),
   search: document.getElementById("search-input"),
   includeRelated: document.getElementById("include-related"),
   country: document.getElementById("country-filter"),
@@ -33,7 +43,9 @@ const els = {
   sort: document.getElementById("sort-select"),
   tabAll: document.getElementById("tab-all"),
   tabSaved: document.getElementById("tab-saved"),
+  tabApplied: document.getElementById("tab-applied"),
   tabSavedCount: document.getElementById("tab-saved-count"),
+  tabAppliedCount: document.getElementById("tab-applied-count"),
   resetHidden: document.getElementById("reset-hidden"),
   hiddenCount: document.getElementById("hidden-count"),
   resetFilters: document.getElementById("reset-filters"),
@@ -44,6 +56,7 @@ const els = {
 function persistSets() {
   localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
   localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
+  localStorage.setItem(STORAGE_APPLIED, JSON.stringify([...state.applied]));
 }
 
 function escapeHtml(str) {
@@ -87,7 +100,8 @@ function getFilteredJobs() {
   let list = state.jobs.filter((job) => {
     if (state.hidden.has(job.id)) return false;
     if (state.tab === "saved" && !state.saved.has(job.id)) return false;
-    if (!state.includeRelated && job.tier === "related" && state.tab !== "saved") return false;
+    if (state.tab === "applied" && !state.applied.has(job.id)) return false;
+    if (!state.includeRelated && job.tier === "related" && state.tab === "all") return false;
     if (state.role !== "all" && job.role_type !== state.role) return false;
     if (state.country !== "all" && job.country !== state.country) return false;
     if (state.source !== "all" && job.source !== state.source) return false;
@@ -121,7 +135,9 @@ function render() {
   els.statCore.textContent = state.jobs.filter((j) => j.tier === "core" && !state.hidden.has(j.id)).length;
   els.statRelated.textContent = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
   els.statSaved.textContent = state.saved.size;
+  els.statApplied.textContent = state.applied.size;
   els.tabSavedCount.textContent = state.saved.size;
+  els.tabAppliedCount.textContent = state.applied.size;
 
   if (state.hidden.size > 0) {
     els.resetHidden.classList.remove("hidden");
@@ -143,6 +159,7 @@ function render() {
     .map((job) => {
       const role = roleLabel(job.role_type);
       const isSaved = state.saved.has(job.id);
+      const isApplied = state.applied.has(job.id);
       const tierBadge =
         job.tier === "core"
           ? '<span class="badge badge-core">Core</span>'
@@ -153,7 +170,7 @@ function render() {
         .join("");
 
       return `
-        <article class="job-card" data-id="${escapeHtml(job.id)}">
+        <article class="job-card ${isApplied ? "is-applied" : ""}" data-id="${escapeHtml(job.id)}">
           <div class="job-badges">
             ${tierBadge}
             <span class="badge ${role.cls}">${role.text}</span>
@@ -171,6 +188,10 @@ function render() {
           ${kws ? `<div class="kw-list">${kws}</div>` : ""}
           <div class="job-footer">
             <div class="job-actions">
+              <label class="cv-check ${isApplied ? "applied" : ""}" title="Spunta se hai inviato il CV">
+                <input type="checkbox" data-action="applied" data-id="${escapeHtml(job.id)}" ${isApplied ? "checked" : ""} />
+                <span>CV inviato</span>
+              </label>
               <button class="action-btn ${isSaved ? "saved" : ""}" data-action="save" data-id="${escapeHtml(job.id)}" type="button">
                 ${isSaved ? "★ Salvata" : "☆ Salva"}
               </button>
@@ -211,19 +232,16 @@ function initEvents() {
   els.date.addEventListener("change", (e) => { state.days = e.target.value; render(); });
   els.sort.addEventListener("change", (e) => { state.sort = e.target.value; render(); });
 
-  els.tabAll.addEventListener("click", () => {
-    state.tab = "all";
-    els.tabAll.classList.add("active");
-    els.tabSaved.classList.remove("active");
+  const setTab = (tabName) => {
+    state.tab = tabName;
+    els.tabAll.classList.toggle("active", tabName === "all");
+    els.tabSaved.classList.toggle("active", tabName === "saved");
+    els.tabApplied.classList.toggle("active", tabName === "applied");
     render();
-  });
-
-  els.tabSaved.addEventListener("click", () => {
-    state.tab = "saved";
-    els.tabSaved.classList.add("active");
-    els.tabAll.classList.remove("active");
-    render();
-  });
+  };
+  els.tabAll.addEventListener("click", () => setTab("all"));
+  els.tabSaved.addEventListener("click", () => setTab("saved"));
+  els.tabApplied.addEventListener("click", () => setTab("applied"));
 
   els.resetHidden.addEventListener("click", () => {
     state.hidden.clear();
@@ -244,6 +262,16 @@ function initEvents() {
     els.date.value = "all";
     els.sort.value = "newest";
     document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.role === "all"));
+    render();
+  });
+
+  els.container.addEventListener("change", (e) => {
+    const cb = e.target.closest('input[data-action="applied"]');
+    if (!cb) return;
+    const { id } = cb.dataset;
+    if (cb.checked) state.applied.add(id);
+    else state.applied.delete(id);
+    persistSets();
     render();
   });
 
@@ -274,12 +302,88 @@ function initEvents() {
   });
 }
 
+function updateCountdown() {
+  const now = new Date();
+  const hours = state.scheduleHours || [6, 18];
+  const candidates = [];
+  for (const dayOffset of [0, 1]) {
+    for (const h of hours) {
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, h, 0, 0));
+      if (d > now) candidates.push(d);
+    }
+  }
+  candidates.sort((a, b) => a - b);
+  if (!candidates.length) return;
+  const diffMs = candidates[0] - now;
+  const totalMins = Math.max(1, Math.floor(diffMs / 60000));
+  const hh = Math.floor(totalMins / 60);
+  const mm = totalMins % 60;
+  els.nextUpdate.textContent = `Prossimo agg.: tra ${hh}h ${mm}m`;
+}
+
+function detectRepoSlug() {
+  const host = window.location.hostname;
+  if (host.endsWith(".github.io")) {
+    const owner = host.replace(".github.io", "");
+    const repo = window.location.pathname.split("/").filter(Boolean)[0];
+    if (owner && repo) return `${owner}/${repo}`;
+  }
+  return DEFAULT_REPO;
+}
+
+async function checkSyncStatus() {
+  const slug = detectRepoSlug();
+  els.syncStatus.href = `https://github.com/${slug}/actions`;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${slug}/actions/runs?per_page=1`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const run = (data.workflow_runs || [])[0];
+    if (!run) {
+      els.syncStatus.className = "status-pill status-idle";
+      els.syncStatusText.textContent = "In attesa 1° avvio";
+      return;
+    }
+    els.syncStatus.href = run.html_url || els.syncStatus.href;
+    if (run.status === "in_progress" || run.status === "queued") {
+      els.syncStatus.className = "status-pill status-running";
+      els.syncStatusText.textContent = "In aggiornamento…";
+    } else if (run.conclusion === "success") {
+      const ageHours = (Date.now() - new Date(run.updated_at).getTime()) / 3600000;
+      if (ageHours > 15) {
+        els.syncStatus.className = "status-pill status-error";
+        els.syncStatusText.textContent = "Possibile blocco (>15h)";
+      } else {
+        els.syncStatus.className = "status-pill status-ok";
+        els.syncStatusText.textContent = "Attivo · OK";
+      }
+    } else {
+      els.syncStatus.className = "status-pill status-error";
+      els.syncStatusText.textContent = `Bloccato (${run.conclusion || "errore"})`;
+    }
+  } catch {
+    // Fallback to updated_at timestamp if GitHub API rate-limits
+    if (state.updatedAt) {
+      const ageHours = (Date.now() - new Date(state.updatedAt).getTime()) / 3600000;
+      els.syncStatus.className = ageHours > 15 ? "status-pill status-error" : "status-pill status-ok";
+      els.syncStatusText.textContent = ageHours > 15 ? "Non aggiornato (>15h)" : "Attivo · OK";
+    } else {
+      els.syncStatus.className = "status-pill status-idle";
+      els.syncStatusText.textContent = "Stato N/D";
+    }
+  }
+}
+
 async function loadData() {
   try {
     const res = await fetch("data/jobs.json?t=" + Date.now());
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const payload = await res.json();
     state.jobs = payload.jobs || [];
+    state.updatedAt = payload.updated_at || null;
+    if (Array.isArray(payload.schedule_utc_hours)) {
+      state.scheduleHours = payload.schedule_utc_hours;
+    }
 
     if (payload.updated_at) {
       const dt = new Date(payload.updated_at);
@@ -302,6 +406,11 @@ async function loadData() {
         <strong>Dati non ancora disponibili.</strong>
         <p>Esegui <code>python scraper.py</code> oppure avvia la GitHub Action <em>Scrape Ocean Jobs</em> per generare <code>docs/data/jobs.json</code>.</p>
       </div>`;
+  } finally {
+    updateCountdown();
+    checkSyncStatus();
+    setInterval(updateCountdown, 60000);
+    setInterval(checkSyncStatus, 120000);
   }
 }
 
