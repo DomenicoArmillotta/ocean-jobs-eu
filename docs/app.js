@@ -121,12 +121,14 @@ function renderEuropeMap() {
 
 function renderSourceHealth(stats) {
   if (!stats || !els.healthGrid) return;
-  const entries = Object.entries(stats).sort((a, b) => (b[1].kept || 0) - (a[1].kept || 0));
-  const okCount = entries.filter(([, v]) => v.status === "ok").length;
-  els.healthSummaryPill.textContent = `${okCount}/${entries.length} OK`;
+  const entries = Object.entries(stats).sort((a, b) => (b[1].kept || 0) - (a[1].kept || 0) || (b[1].raw || 0) - (a[1].raw || 0));
+  const workingCount = entries.filter(([, v]) => v.status === "ok" && (v.raw || 0) > 0).length;
+  const failedCount = entries.length - workingCount;
+  els.healthSummaryPill.textContent = `${workingCount} active · ${failedCount} red`;
   els.healthGrid.innerHTML = entries
     .map(([name, info]) => {
-      const cls = info.status !== "ok" ? "err" : info.kept > 0 ? "ok" : "empty";
+      const isFailed = info.status !== "ok" || (info.raw || 0) === 0;
+      const cls = isFailed ? "err" : info.kept > 0 ? "ok" : "empty";
       return `<div class="health-item ${cls}"><span>${escapeHtml(name)}</span><span class="health-counts">${info.kept}/${info.raw}</span></div>`;
     })
     .join("");
