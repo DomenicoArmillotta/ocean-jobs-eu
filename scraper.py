@@ -2362,6 +2362,68 @@ def run_all_sources() -> dict[str, Any]:
             country="Italy",
             href_must_contain=("concors", "bando", "assegni"),
         ),
+        # --- Live-Verified 200 OK Batch 7: 10 EU Biotech, FTIR, Water, Space & BE Biodiversity ---
+        "Novogene Europe (UK/NL)": lambda: fetch_html_portal(
+            "Novogene Europe",
+            ["https://www.novogene.com/eu-en/about-us/careers/"],
+            country="United Kingdom",
+            href_must_contain=("career", "job", "vacanc"),
+        ),
+        "Natuurpunt Biodiversity (BE)": lambda: fetch_html_portal(
+            "Natuurpunt Belgium",
+            ["https://www.natuurpunt.be/vacatures"],
+            country="Belgium",
+            href_must_contain=("vacat", "job"),
+        ),
+        "DKFZ Bioinfo (DE)": lambda: fetch_html_portal(
+            "DKFZ Heidelberg",
+            ["https://jobs.dkfz.de/"],
+            country="Germany",
+            href_must_contain=("job", "stelle", "vacanc"),
+        ),
+        "FMI Basel Bio (CH)": lambda: fetch_html_portal(
+            "FMI Basel",
+            ["https://www.fmi.ch/education-careers/positions/"],
+            country="Switzerland",
+            href_must_contain=("position", "job", "career"),
+        ),
+        "Seqera Labs Nextflow (ES)": lambda: fetch_html_portal(
+            "Seqera Labs",
+            ["https://seqera.io/careers/"],
+            country="Spain",
+            href_must_contain=("career", "job", "ashby", "greenhouse"),
+        ),
+        "Revvity / PerkinElmer (EU)": lambda: fetch_html_portal(
+            "Revvity",
+            ["https://jobs.revvity.com/"],
+            country="Europe",
+            href_must_contain=("job", "career"),
+            force_europe=False,
+        ),
+        "Mowi Aquaculture (NO)": lambda: fetch_html_portal(
+            "Mowi",
+            ["https://mowi.com/people/vacancies/"],
+            country="Norway",
+            href_must_contain=("vacanc", "job"),
+        ),
+        "CNES Space & Ocean (FR)": lambda: fetch_html_portal(
+            "CNES France",
+            ["https://cnes.fr/en/careers"],
+            country="France",
+            href_must_contain=("career", "job", "offre"),
+        ),
+        "Saur Water (FR)": lambda: fetch_html_portal(
+            "Saur Water",
+            ["https://www.saur.com/en/join-us/"],
+            country="France",
+            href_must_contain=("job", "offre", "join"),
+        ),
+        "Waternet (NL)": lambda: fetch_html_portal(
+            "Waternet",
+            ["https://www.werkenbijwaternet.nl/vacatures"],
+            country="Netherlands",
+            href_must_contain=("vacat", "job"),
+        ),
         "Arbeitnow": fetch_arbeitnow,
         "Remotive": fetch_remotive,
     }
