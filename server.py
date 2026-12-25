@@ -25,11 +25,11 @@ _scrape_running = False
 
 def read_crm() -> dict:
     if not CRM_PATH.exists():
-        return {"saved": [], "hidden": [], "seen": [], "crm": {}}
+        return {"saved": [], "hidden": [], "seen": [], "crm": {}, "spont": {}}
     try:
         return json.loads(CRM_PATH.read_text(encoding="utf-8"))
     except Exception:
-        return {"saved": [], "hidden": [], "seen": [], "crm": {}}
+        return {"saved": [], "hidden": [], "seen": [], "crm": {}, "spont": {}}
 
 
 def write_crm(payload: dict) -> None:
@@ -59,6 +59,7 @@ def save_crm():
         "hidden": list(data.get("hidden", [])),
         "seen": list(data.get("seen", [])),
         "crm": dict(data.get("crm", {})),
+        "spont": dict(data.get("spont", {})),
     }
     write_crm(payload)
     return jsonify({"ok": True})

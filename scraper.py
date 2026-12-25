@@ -2089,12 +2089,6 @@ def run_all_sources() -> dict[str, Any]:
             country="France",
             href_must_contain=("offre", "job", "recrut"),
         ),
-        "CREAF Ecology (ES)": lambda: fetch_html_portal(
-            "CREAF Barcelona",
-            ["https://www.creaf.cat/work-with-us"],
-            country="Spain",
-            href_must_contain=("job", "offer", "work", "call"),
-        ),
         "BC3 Climate (ES)": lambda: fetch_html_portal(
             "BC3 Climate Change",
             ["https://www.bc3research.org/en/careers/"],
@@ -2259,12 +2253,6 @@ def run_all_sources() -> dict[str, Any]:
             country="United Kingdom",
             href_must_contain=("job", "vacanc", "career"),
         ),
-        "BirdLife International (UK)": lambda: fetch_html_portal(
-            "BirdLife International",
-            ["https://www.birdlife.org/about/careers/"],
-            country="United Kingdom",
-            href_must_contain=("job", "career", "vacanc"),
-        ),
         "Univ. Verona (IT)": lambda: fetch_html_portal(
             "Univ. Verona",
             ["https://www.univr.it/it/concorsi"],
@@ -2362,23 +2350,11 @@ def run_all_sources() -> dict[str, Any]:
             country="Germany",
             href_must_contain=("stelle", "job", "karriere"),
         ),
-        "TU Darmstadt (DE)": lambda: fetch_html_portal(
-            "TU Darmstadt",
-            ["https://www.tu-darmstadt.de/universitaet/karriere_an_der_tu/stellenangebote/index.en.jsp"],
-            country="Germany",
-            href_must_contain=("stelle", "job", "vacanc"),
-        ),
         "TU Wien (AT)": lambda: fetch_html_portal(
             "TU Wien",
             ["https://jobs.tuwien.ac.at/"],
             country="Austria",
             href_must_contain=("job", "stelle", "vacanc"),
-        ),
-        "Univ. Udine (IT)": lambda: fetch_html_portal(
-            "Univ. Udine",
-            ["https://www.uniud.it/it/ateneo-uniud/concorsi-bandi-uniud"],
-            country="Italy",
-            href_must_contain=("concors", "bando", "assegni"),
         ),
         "Univ. Ferrara (IT)": lambda: fetch_html_portal(
             "Univ. Ferrara",

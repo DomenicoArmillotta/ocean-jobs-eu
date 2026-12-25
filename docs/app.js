@@ -4,7 +4,83 @@ const STORAGE_SAVED = "oceanjobs_saved_ids_v1";
 const STORAGE_HIDDEN = "oceanjobs_hidden_ids_v1";
 const STORAGE_SEEN = "oceanjobs_seen_ids_v1";
 const STORAGE_CRM = "oceanjobs_crm_v1";
+const STORAGE_SPONT = "oceanjobs_spontaneous_v1";
 const STORAGE_THEME = "oceanjobs_theme_v1";
+
+const SPONTANEOUS_LABS = [
+  { id: "lab-vliz", name: "VLIZ — Flanders Marine Institute", country: "Belgium", city: "Ostend", focus: ["Oceanography", "Marine Biodiversity", "eDNA", "Microplastics"], url: "https://www.vliz.be/en/research" },
+  { id: "lab-rbins", name: "RBINS — Royal Belgian Institute of Natural Sciences", country: "Belgium", city: "Brussels / Ostend", focus: ["Marine Ecology", "Ecosystem Modeling", "Benthic Surveys"], url: "https://www.naturalsciences.be/en/" },
+  { id: "lab-ugent", name: "UGent — Marine Biology Research Group", country: "Belgium", city: "Ghent", focus: ["Marine Biology", "Benthic Ecology", "eDNA", "Microplastics"], url: "https://www.marinebiology.ugent.be/" },
+  { id: "lab-uliege", name: "ULiège — FOCUS / Oceanology Lab", country: "Belgium", city: "Liège", focus: ["Oceanography", "Biogeochemistry", "Carbon Cycle", "Marine Ecology"], url: "https://www.focus.uliege.be/" },
+  { id: "lab-vito", name: "VITO — Remote Sensing & Water", country: "Belgium", city: "Mol / Antwerp", focus: ["Remote Sensing", "Water Quality", "Environmental Data"], url: "https://vito.be/en/research" },
+  { id: "lab-ifremer", name: "Ifremer — Research Units", country: "France", city: "Brest / Sète / Toulon", focus: ["Oceanography", "Microplastics", "Marine Genomics", "Cruises"], url: "https://www.ifremer.fr/en" },
+  { id: "lab-mercator", name: "Mercator Ocean International", country: "France", city: "Toulouse", focus: ["Ocean Modeling", "Copernicus Marine", "Carbon Cycle"], url: "https://www.mercator-ocean.eu/en/ocean-science/" },
+  { id: "lab-lov", name: "LOV — Laboratoire d'Océanographie de Villefranche", country: "France", city: "Villefranche-sur-Mer", focus: ["Plankton", "Carbon Pump", "Optical Methods", "Bio-Argo"], url: "https://lov.imev-mer.fr/web/" },
+  { id: "lab-roscoff", name: "Station Biologique de Roscoff (CNRS / Sorbonne)", country: "France", city: "Roscoff", focus: ["Marine Genomics", "Bioinformatics", "Plankton Ecology"], url: "https://www.sb-roscoff.fr/en/research" },
+  { id: "lab-marbec", name: "MARBEC — Marine Biodiversity & Conservation", country: "France", city: "Montpellier / Sète", focus: ["Marine Ecology", "eDNA", "Fisheries", "Conservation"], url: "https://umr-marbec.fr/en/research/" },
+  { id: "lab-icm", name: "ICM-CSIC — Institut de Ciències del Mar", country: "Spain", city: "Barcelona", focus: ["Oceanography", "Marine Biology", "Ecotoxicology", "Microplastics"], url: "https://www.icm.csic.es/en/research-groups" },
+  { id: "lab-ulpgc", name: "ULPGC / IOCAG — Oceanography & Global Change", country: "Spain", city: "Gran Canaria", focus: ["Carbon Cycle", "Zooplankton", "Respirometry", "Oceanography"], url: "https://iocag.ulpgc.es/" },
+  { id: "lab-imedea", name: "IMEDEA (CSIC-UIB)", country: "Spain", city: "Mallorca", focus: ["Coastal Oceanography", "Marine Ecology", "Climate"], url: "https://imedea.uib-csic.es/en/research/" },
+  { id: "lab-azti", name: "AZTI — Marine Research", country: "Spain", city: "Pasaia / Bilbao", focus: ["Marine Monitoring", "eDNA", "Microplastics", "Fisheries"], url: "https://www.azti.es/en/" },
+  { id: "lab-ciimar", name: "CIIMAR — Marine & Environmental Research", country: "Portugal", city: "Porto", focus: ["Marine Biotechnology", "Microplastics", "Genomics", "Ecology"], url: "https://www2.ciimar.up.pt/" },
+  { id: "lab-ccmar", name: "CCMAR — Centre of Marine Sciences", country: "Portugal", city: "Faro", focus: ["Marine Biology", "Molecular Ecology", "Conservation"], url: "https://www.ccmar.ualg.pt/en/research-groups" },
+  { id: "lab-cnr", name: "CNR-ISMAR — Institute of Marine Sciences", country: "Italy", city: "Venice / Lerici / Bologna", focus: ["Oceanography", "Microplastics", "FTIR", "Marine Geology"], url: "https://www.ismar.cnr.it/en/" },
+  { id: "lab-szn", name: "Stazione Zoologica Anton Dohrn", country: "Italy", city: "Naples", focus: ["Marine Biology", "Plankton", "Marine Genomics", "Bioinformatics"], url: "https://www.szn.it/index.php/en/research" },
+  { id: "lab-ogs", name: "OGS — National Institute of Oceanography", country: "Italy", city: "Trieste", focus: ["Physical Oceanography", "Biogeochemistry", "Ocean Modeling"], url: "https://www.ogs.it/en/sections/oceanography" },
+  { id: "lab-cmcc", name: "CMCC — Euro-Mediterranean Climate Center", country: "Italy", city: "Bologna / Lecce", focus: ["Ocean Modeling", "Carbon Cycle", "Climate Science"], url: "https://www.cmcc.it/research" },
+  { id: "lab-awi", name: "AWI — Alfred Wegener Institute", country: "Germany", city: "Bremerhaven / Sylt", focus: ["Polar Oceanography", "Microplastics", "Plankton", "Carbon Cycle"], url: "https://www.awi.de/en/science.html" },
+  { id: "lab-geomar", name: "GEOMAR Helmholtz Centre", country: "Germany", city: "Kiel", focus: ["Ocean Circulation", "Biogeochemistry", "Marine Ecology"], url: "https://www.geomar.de/en/research" },
+  { id: "lab-mpi", name: "Max Planck Institute for Marine Microbiology", country: "Germany", city: "Bremen", focus: ["Marine Genomics", "Metagenomics", "Biogeochemistry"], url: "https://www.mpi-bremen.de/en/Research.html" },
+  { id: "lab-nioz", name: "NIOZ — Royal Netherlands Institute for Sea Research", country: "Netherlands", city: "Texel / Yerseke", focus: ["Ocean Systems", "Coastal Ecology", "Microplastics", "eDNA"], url: "https://www.nioz.nl/en/research" },
+  { id: "lab-wur", name: "Wageningen Marine Research (WUR)", country: "Netherlands", city: "IJmuiden / Den Helder", focus: ["Marine Ecology", "Ecotoxicology", "Monitoring"], url: "https://www.wur.nl/en/research-results/research-institutes/marine-research.htm" },
+  { id: "lab-noc", name: "NOC — National Oceanography Centre", country: "United Kingdom", city: "Southampton / Liverpool", focus: ["Oceanography", "Carbon Cycle", "AUV/Gliders", "Deep Sea"], url: "https://noc.ac.uk/science" },
+  { id: "lab-pml", name: "PML — Plymouth Marine Laboratory", country: "United Kingdom", city: "Plymouth", focus: ["Microplastics", "Biogeochemistry", "Remote Sensing", "Plankton"], url: "https://www.pml.ac.uk/Research" },
+  { id: "lab-imr", name: "IMR — Institute of Marine Research", country: "Norway", city: "Bergen / Tromsø", focus: ["Oceanography", "Plankton", "Marine Genomics", "Cruises"], url: "https://www.hi.no/en/hi/forskning" },
+  { id: "lab-dtu", name: "DTU Aqua", country: "Denmark", city: "Kongens Lyngby", focus: ["Marine Ecology", "Oceanography", "eDNA", "Fisheries"], url: "https://www.aqua.dtu.dk/english/research" },
+  { id: "lab-gu", name: "Univ. of Gothenburg — Dept. of Marine Sciences", country: "Sweden", city: "Gothenburg / Tjärnö", focus: ["Oceanography", "Marine Biology", "Biogeochemistry"], url: "https://www.gu.se/en/marina-vetenskaper/our-research" },
+  { id: "lab-ilvo", name: "ILVO — Marine & Fisheries Research", country: "Belgium", city: "Ostend", focus: ["Marine Ecology", "Microplastics", "Fisheries", "Monitoring"], url: "https://ilvo.vlaanderen.be/en" },
+  { id: "lab-vib", name: "VIB — Center for Plant/Microbial & Bioinformatics", country: "Belgium", city: "Ghent / Leuven", focus: ["Bioinformatics", "Genomics", "NGS", "PhD Program"], url: "https://vib.be/en/research" },
+  { id: "lab-fnrs", name: "FNRS / FRIA — Belgian PhD Fellowships", country: "Belgium", city: "Brussels (Wallonia)", focus: ["PhD Funding", "FRIA Fellowship", "Oceanography", "Bioinformatics"], url: "https://www.frs-fnrs.be/en/" },
+  { id: "lab-lemar", name: "LEMAR — Marine Environmental Sciences Lab (IUEM)", country: "France", city: "Brest", focus: ["Biogeochemistry", "Carbon Cycle", "Plankton", "Microplastics"], url: "https://www-iuem.univ-brest.fr/lemar/" },
+  { id: "lab-banyuls", name: "Observatoire Océanologique de Banyuls (OOB)", country: "France", city: "Banyuls-sur-Mer", focus: ["Marine Biology", "Microbial Oceanography", "Genomics"], url: "https://www.obs-banyuls.fr/en/research.html" },
+  { id: "lab-marum", name: "MARUM — Center for Marine Environmental Sciences", country: "Germany", city: "Bremen", focus: ["Oceanography", "Carbon Cycle", "PhD GLOMAR", "Cruises"], url: "https://www.marum.de/en/Research.html" },
+  { id: "lab-hereon", name: "Helmholtz-Zentrum Hereon — Coastal Systems", country: "Germany", city: "Geesthacht", focus: ["Coastal Oceanography", "Ocean Modeling", "Carbon Cycle"], url: "https://www.hereon.de/institutes/carbon_cycles/index.php.en" },
+  { id: "lab-zmt", name: "Leibniz-ZMT — Tropical Marine Research", country: "Germany", city: "Bremen", focus: ["Marine Ecology", "Biogeochemistry", "Blue Carbon", "PhD"], url: "https://www.leibniz-zmt.de/en/research.html" },
+  { id: "lab-iow", name: "IOW — Leibniz Institute for Baltic Sea Research", country: "Germany", city: "Warnemünde", focus: ["Physical Oceanography", "Marine Chemistry", "Microplastics"], url: "https://www.io-warnemuende.de/research.html" },
+  { id: "lab-bas", name: "BAS — British Antarctic Survey", country: "United Kingdom", city: "Cambridge", focus: ["Polar Oceanography", "Zooplankton", "Carbon Cycle", "Cruises"], url: "https://www.bas.ac.uk/science/" },
+  { id: "lab-mba", name: "MBA — Marine Biological Association", country: "United Kingdom", city: "Plymouth", focus: ["Marine Biology", "Plankton", "eDNA", "PhD Fellowships"], url: "https://www.mba.ac.uk/research/" },
+  { id: "lab-sams", name: "SAMS — Scottish Association for Marine Science", country: "United Kingdom", city: "Oban, Scotland", focus: ["Oceanography", "Microplastics", "Marine Biotechnology", "PhD"], url: "https://www.sams.ac.uk/science/" },
+  { id: "lab-ebi", name: "EMBL-EBI — European Bioinformatics Institute (PhD)", country: "United Kingdom", city: "Hinxton / Cambridge", focus: ["Bioinformatics", "Metagenomics", "Marine Microbiome", "PhD"], url: "https://www.ebi.ac.uk/research" },
+  { id: "lab-embl", name: "EMBL International PhD Programme", country: "Germany", city: "Heidelberg / Barcelona / Rome", focus: ["PhD Program", "Genomics", "Bioinformatics", "Molecular Biology"], url: "https://www.embl.org/about/info/embl-international-phd-programme/" },
+  { id: "lab-ieo", name: "IEO-CSIC — Spanish Institute of Oceanography", country: "Spain", city: "Madrid / Vigo / Malaga / Palma", focus: ["Oceanography", "Marine Pollution", "Fisheries", "Cruises"], url: "https://www.ieo.es/en/" },
+  { id: "lab-crg", name: "CRG — Centre for Genomic Regulation (PhD)", country: "Spain", city: "Barcelona", focus: ["Bioinformatics", "RNA Biology", "Genomics", "PhD Program"], url: "https://www.crg.eu/en/content/training/phd-students" },
+  { id: "lab-eawag", name: "Eawag — Swiss Aquatic Research Institute", country: "Switzerland", city: "Dübendorf / Kastanienbaum", focus: ["Water Quality", "Microplastics", "eDNA", "Aquatic Ecology"], url: "https://www.eawag.ch/en/research/" },
+  { id: "lab-uib", name: "Univ. of Bergen — Geophysical & Marine Sciences", country: "Norway", city: "Bergen", focus: ["Physical Oceanography", "Carbon Cycle", "Climate", "PhD"], url: "https://www.uib.no/en/gfi" },
+  { id: "lab-slu", name: "SLU — Aquatic Resources & Bioinformatics", country: "Sweden", city: "Uppsala / Lysekil", focus: ["Aquatic Ecology", "Bioinformatics", "Genomics", "PhD"], url: "https://www.slu.se/en/" },
+  { id: "lab-marine-ie", name: "Marine Institute Ireland (Cullen PhD Scholarships)", country: "Ireland", city: "Galway", focus: ["Oceanography", "Marine Biology", "PhD Scholarships"], url: "https://www.marine.ie/site-area/research-funding/research-funding" },
+  { id: "lab-syke", name: "SYKE — Finnish Marine Research Centre", country: "Finland", city: "Helsinki", focus: ["Marine Ecology", "Microplastics", "Baltic Sea", "Monitoring"], url: "https://www.syke.fi/en-US" },
+  { id: "lab-hcmr", name: "HCMR — Hellenic Centre for Marine Research", country: "Greece", city: "Athens / Crete", focus: ["Mediterranean Oceanography", "Marine Biology", "Genomics"], url: "https://www.hcmr.gr/en/" },
+  { id: "lab-euromarine", name: "EuroMarine & MSCA PhD Networks", country: "Europe", city: "Pan-European", focus: ["MSCA PhD", "Fellowships", "Marine Science Network"], url: "https://www.euromarinenetwork.eu/opportunities" },
+  { id: "lab-imbrsea", name: "IMBRSea — Marine Biological Resources Network", country: "Europe", city: "Ghent / Pan-EU", focus: ["Marine Biology", "PhD Network", "Oceanography"], url: "https://imbrsea.eu/" },
+  { id: "lab-niva", name: "NIVA — Norwegian Institute for Water Research", country: "Norway", city: "Oslo / Bergen", focus: ["Microplastics", "Water Quality", "Marine Ecology"], url: "https://www.niva.no/en/research" },
+  { id: "lab-smhi", name: "SMHI — Swedish Meteorological & Hydrological Inst.", country: "Sweden", city: "Norrköping / Gothenburg", focus: ["Ocean Modeling", "Physical Oceanography", "Climate"], url: "https://www.smhi.se/en/research" },
+  { id: "lab-src", name: "Stockholm Resilience Centre", country: "Sweden", city: "Stockholm", focus: ["Marine Sustainability", "Ocean Policy", "PhD"], url: "https://www.stockholmresilience.org/research.html" },
+  { id: "lab-ipma", name: "IPMA — Portuguese Institute for Sea & Atmosphere", country: "Portugal", city: "Lisbon", focus: ["Oceanography", "Marine Resources", "Monitoring"], url: "https://www.ipma.pt/en/pescas/" },
+  { id: "lab-plocan", name: "PLOCAN — Oceanic Platform of the Canary Islands", country: "Spain", city: "Gran Canaria", focus: ["Ocean Observation", "Gliders", "Cruises"], url: "https://plocan.eu/en" },
+  { id: "lab-socib", name: "SOCIB — Balearic Islands Coastal Observing System", country: "Spain", city: "Palma de Mallorca", focus: ["Operational Oceanography", "Ocean Modeling", "Gliders"], url: "https://www.socib.es/" },
+  { id: "lab-deltares", name: "Deltares — Coastal & Marine Systems", country: "Netherlands", city: "Delft / Utrecht", focus: ["Coastal Modeling", "Water Quality", "Marine Systems"], url: "https://www.deltares.nl/en/expertise" },
+  { id: "lab-soton", name: "Univ. of Southampton — Ocean & Earth Science (PhD)", country: "United Kingdom", city: "Southampton", focus: ["Oceanography", "Marine Biology", "Carbon Cycle", "PhD"], url: "https://www.southampton.ac.uk/about/faculties-schools-departments/school-of-ocean-and-earth-science" },
+  { id: "lab-exeter", name: "Univ. of Exeter — Marine & Coastal Research", country: "United Kingdom", city: "Exeter / Penryn", focus: ["Marine Conservation", "Microplastics", "Climate", "PhD"], url: "https://www.exeter.ac.uk/research/marine/" },
+  { id: "lab-uea", name: "Univ. of East Anglia — Env. Sciences & Ocean Carbon", country: "United Kingdom", city: "Norwich", focus: ["Ocean Carbon", "Biogeochemistry", "Climate", "PhD"], url: "https://www.uea.ac.uk/about/school-of-environmental-sciences" },
+  { id: "lab-bsc", name: "BSC — Barcelona Supercomputing Center (Earth Sciences)", country: "Spain", city: "Barcelona", focus: ["Ocean Modeling", "Climate Modeling", "Bioinformatics"], url: "https://www.bsc.es/discover-bsc/organisation/scientific-structure/earth-sciences" },
+  { id: "lab-scilifelab", name: "SciLifeLab — Genomics & Bioinformatics (Sweden)", country: "Sweden", city: "Stockholm / Uppsala", focus: ["Bioinformatics", "NGS", "eDNA", "Metagenomics"], url: "https://www.scilifelab.se/research/" },
+  { id: "lab-sanger", name: "Wellcome Sanger Institute — Tree of Life / Marine Genomics", country: "United Kingdom", city: "Cambridge", focus: ["Marine Genomics", "Bioinformatics", "PhD Program"], url: "https://www.sanger.ac.uk/programme/tree-of-life/" },
+  { id: "lab-iopan", name: "IOPAN — Institute of Oceanology PAS", country: "Poland", city: "Sopot", focus: ["Physical Oceanography", "Marine Ecology", "Arctic"], url: "https://www.iopan.pl/" },
+  { id: "lab-iof", name: "IOF — Institute of Oceanography & Fisheries", country: "Croatia", city: "Split", focus: ["Adriatic Oceanography", "Marine Biology", "Plankton"], url: "https://www.izor.hr/web/guest/home" },
+  { id: "lab-mare", name: "MARE — Marine & Environmental Sciences Centre", country: "Portugal", city: "Lisbon / Coimbra", focus: ["Marine Ecology", "Microplastics", "Blue Economy"], url: "https://www.mare-centre.pt/en" },
+  { id: "lab-eth", name: "ETH Zurich — Environmental Systems Science (D-USYS)", country: "Switzerland", city: "Zurich", focus: ["Carbon Cycle", "Ocean Biogeochemistry", "Climate", "PhD"], url: "https://usys.ethz.ch/en/research.html" },
+  { id: "lab-ku", name: "Univ. of Copenhagen — Marine Biological Section", country: "Denmark", city: "Helsingør", focus: ["Marine Biology", "Plankton", "Microbial Ecology", "PhD"], url: "https://www1.bio.ku.dk/english/research/mbs/" },
+];
 const STORAGE_GH_TOKEN = "oceanjobs_gh_pat_v1";
 const STORAGE_GIST_ID = "oceanjobs_gist_id_v1";
 
@@ -16,6 +92,7 @@ const state = {
   hidden: new Set(JSON.parse(localStorage.getItem(STORAGE_HIDDEN) || "[]")),
   seen: new Set(JSON.parse(localStorage.getItem(STORAGE_SEEN) || "[]")),
   crm: JSON.parse(localStorage.getItem(STORAGE_CRM) || "{}"),
+  spont: JSON.parse(localStorage.getItem(STORAGE_SPONT) || "{}"),
   updatedAt: null,
   scheduleHours: [6, 18],
   includeRelated: false,
@@ -49,9 +126,11 @@ const els = {
   tabNew: document.getElementById("tab-new"),
   tabSaved: document.getElementById("tab-saved"),
   tabApplied: document.getElementById("tab-applied"),
+  tabSpontaneous: document.getElementById("tab-spontaneous"),
   tabNewCount: document.getElementById("tab-new-count"),
   tabSavedCount: document.getElementById("tab-saved-count"),
   tabAppliedCount: document.getElementById("tab-applied-count"),
+  tabSpontaneousCount: document.getElementById("tab-spontaneous-count"),
   resetHidden: document.getElementById("reset-hidden"),
   hiddenCount: document.getElementById("hidden-count"),
   resetFilters: document.getElementById("reset-filters"),
@@ -103,6 +182,7 @@ function persistSets() {
   localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
   localStorage.setItem(STORAGE_SEEN, JSON.stringify([...state.seen]));
   localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
+  localStorage.setItem(STORAGE_SPONT, JSON.stringify(state.spont));
   if (backendSyncAvailable) {
     clearTimeout(cloudPushTimer);
     cloudPushTimer = setTimeout(pushToBackend, 400);
@@ -119,10 +199,12 @@ async function pullFromCloud() {
     if (Array.isArray(parsed.hidden)) state.hidden = new Set(parsed.hidden);
     if (Array.isArray(parsed.seen)) state.seen = new Set(parsed.seen);
     if (parsed.crm && typeof parsed.crm === "object") state.crm = parsed.crm;
+    if (parsed.spont && typeof parsed.spont === "object") state.spont = parsed.spont;
     localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.saved]));
     localStorage.setItem(STORAGE_HIDDEN, JSON.stringify([...state.hidden]));
     localStorage.setItem(STORAGE_SEEN, JSON.stringify([...state.seen]));
     localStorage.setItem(STORAGE_CRM, JSON.stringify(state.crm));
+    localStorage.setItem(STORAGE_SPONT, JSON.stringify(state.spont));
     render();
   } catch {
     backendSyncAvailable = false;
@@ -140,6 +222,7 @@ async function pushToBackend() {
         hidden: [...state.hidden],
         seen: [...state.seen],
         crm: state.crm,
+        spont: state.spont,
       }),
     });
   } catch {
@@ -294,15 +377,90 @@ function renderAnalytics() {
     : '<span style="font-size:0.78rem;color:var(--text-muted)">No data yet</span>';
 }
 
+function renderSpontaneousRadar() {
+  const labs = SPONTANEOUS_LABS.filter(
+    (lab) => state.country === "all" || lab.country === state.country
+  );
+  const howToHtml = `
+    <details class="howto-card" open>
+      <summary>
+        <span>🧭 How to use Spontaneous Radar (Cold Outreach to Marine Labs &amp; PIs)</span>
+        <span class="meta-pill">4-step guide</span>
+      </summary>
+      <div class="howto-steps">
+        <div class="howto-step">
+          <strong>1. Pick a Lab &amp; Country</strong>
+          Use the Country filter above or browse the 30 top European marine institutes below. Many PhD, MSCA &amp; technician roles are filled before being posted publicly.
+        </div>
+        <div class="howto-step">
+          <strong>2. Find 1–2 Relevant PIs</strong>
+          Click <em>Research Groups ↗</em> to open their labs directory and pick a Principal Investigator working on microplastics, carbon cycle, plankton, or marine genomics/eDNA.
+        </div>
+        <div class="howto-step">
+          <strong>3. Send a Short Tailored Email</strong>
+          Write 5–7 concise lines + attach your CV: reference one of their recent projects/papers, highlight your exact lab/cruise/bioinformatics skills, and ask about upcoming openings or MSCA/grant opportunities.
+        </div>
+        <div class="howto-step">
+          <strong>4. Track Your Outreach</strong>
+          Update each lab's status (<em>To Contact</em>, <em>Emailed</em>, <em>Replied / Call</em>) and note the PI's name &amp; date so you never lose track.
+        </div>
+      </div>
+    </details>
+  `;
+
+  const cardsHtml = labs
+    .map((lab) => {
+      const entry = state.spont[lab.id] || { status: "none", note: "" };
+      const st = entry.status || "none";
+      const cardCls = st === "sent" ? "crm-sent" : st === "interview" ? "crm-interview" : st === "rejected" ? "crm-rejected" : "";
+      const selCls = st !== "none" ? `st-${st}` : "";
+      const tags = lab.focus.map((f) => `<span class="kw-chip">${escapeHtml(f)}</span>`).join("");
+      return `
+        <article class="job-card ${cardCls}" data-id="${escapeHtml(lab.id)}">
+          <div class="job-badges">
+            <span class="badge badge-core">Research Lab</span>
+            <span class="badge-source">${escapeHtml(lab.country)}</span>
+          </div>
+          <h2 class="job-title">
+            <a href="${escapeHtml(lab.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lab.name)}</a>
+          </h2>
+          <div class="job-meta">
+            <span>📍 ${escapeHtml(lab.city)}, ${escapeHtml(lab.country)}</span>
+          </div>
+          <div class="kw-list">${tags}</div>
+          <div class="crm-bar">
+            <select class="crm-select ${selCls}" data-action="spont-status" data-id="${escapeHtml(lab.id)}" aria-label="Outreach status">
+              <option value="none" ${st === "none" ? "selected" : ""}>Status: None</option>
+              <option value="review" ${st === "review" ? "selected" : ""}>To Contact</option>
+              <option value="sent" ${st === "sent" ? "selected" : ""}>✓ Emailed PI</option>
+              <option value="interview" ${st === "interview" ? "selected" : ""}>★ Replied / Call</option>
+              <option value="rejected" ${st === "rejected" ? "selected" : ""}>✕ No Opening</option>
+            </select>
+            <input class="crm-note" type="text" data-action="spont-note" data-id="${escapeHtml(lab.id)}"
+                   value="${escapeHtml(entry.note || "")}" placeholder="PI name, date sent…" />
+          </div>
+          <div class="job-footer">
+            <span style="font-size:0.74rem;color:var(--text-muted)">Spontaneous outreach</span>
+            <a class="apply-btn" href="${escapeHtml(lab.url)}" target="_blank" rel="noopener noreferrer">Research Groups ↗</a>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  els.container.innerHTML = howToHtml + cardsHtml;
+}
+
 function render() {
   const filtered = getFilteredJobs();
   const relatedCount = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
   const newCount = state.jobs.filter((j) => !state.hidden.has(j.id) && isNewJob(j) && (state.includeRelated || j.tier === "core")).length;
   const tracked = crmCount();
+  const spontContacted = Object.values(state.spont).filter((v) => v && v.status && v.status !== "none").length;
 
   renderAnalytics();
 
-  els.statVisible.textContent = filtered.length;
+  els.statVisible.textContent = state.tab === "spontaneous" ? SPONTANEOUS_LABS.length : filtered.length;
   els.statCore.textContent = state.jobs.filter((j) => j.tier === "core" && !state.hidden.has(j.id)).length;
   els.statRelated.textContent = relatedCount;
   els.statSaved.textContent = state.saved.size;
@@ -310,6 +468,12 @@ function render() {
   els.tabNewCount.textContent = newCount;
   els.tabSavedCount.textContent = state.saved.size;
   els.tabAppliedCount.textContent = tracked;
+  if (els.tabSpontaneousCount) els.tabSpontaneousCount.textContent = `${spontContacted}/${SPONTANEOUS_LABS.length}`;
+
+  if (state.tab === "spontaneous") {
+    renderSpontaneousRadar();
+    return;
+  }
 
   if (state.hidden.size > 0) {
     els.resetHidden.classList.remove("hidden");
@@ -536,6 +700,7 @@ function initEvents() {
     els.tabNew.classList.toggle("active", tabName === "new");
     els.tabSaved.classList.toggle("active", tabName === "saved");
     els.tabApplied.classList.toggle("active", tabName === "applied");
+    if (els.tabSpontaneous) els.tabSpontaneous.classList.toggle("active", tabName === "spontaneous");
     document.querySelectorAll(".mnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.mtab === tabName));
     render();
   };
@@ -543,6 +708,7 @@ function initEvents() {
   els.tabNew.addEventListener("click", () => setTab("new"));
   els.tabSaved.addEventListener("click", () => setTab("saved"));
   els.tabApplied.addEventListener("click", () => setTab("applied"));
+  if (els.tabSpontaneous) els.tabSpontaneous.addEventListener("click", () => setTab("spontaneous"));
   document.querySelectorAll(".mnav-btn").forEach((btn) => {
     btn.addEventListener("click", () => setTab(btn.dataset.mtab));
   });
@@ -578,6 +744,23 @@ function initEvents() {
       const { id } = noteEl.dataset;
       const prev = state.crm[id] || { status: "none", note: "" };
       state.crm[id] = { ...prev, note: noteEl.value };
+      persistSets();
+      return;
+    }
+    const spSel = e.target.closest('select[data-action="spont-status"]');
+    if (spSel) {
+      const { id } = spSel.dataset;
+      const prev = state.spont[id] || { status: "none", note: "" };
+      state.spont[id] = { ...prev, status: spSel.value };
+      persistSets();
+      render();
+      return;
+    }
+    const spNote = e.target.closest('input[data-action="spont-note"]');
+    if (spNote) {
+      const { id } = spNote.dataset;
+      const prev = state.spont[id] || { status: "none", note: "" };
+      state.spont[id] = { ...prev, note: spNote.value };
       persistSets();
     }
   });

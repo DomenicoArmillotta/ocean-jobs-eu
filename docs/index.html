@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -197,6 +197,7 @@
           <button id="tab-new" class="tab-btn" type="button">New 48h (<span id="tab-new-count">0</span>)</button>
           <button id="tab-saved" class="tab-btn" type="button">Saved (<span id="tab-saved-count">0</span>)</button>
           <button id="tab-applied" class="tab-btn" type="button">My Applications (<span id="tab-applied-count">0</span>)</button>
+          <button id="tab-spontaneous" class="tab-btn" type="button">Spontaneous Radar (<span id="tab-spontaneous-count">0</span>)</button>
         </div>
         <div class="tab-utils">
           <button id="reset-hidden" class="text-btn hidden" type="button">Restore hidden (<span id="hidden-count">0</span>)</button>
@@ -213,18 +214,11 @@
 
   <!-- Mobile Bottom App Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <button class="mnav-btn active" data-mtab="all" type="button">
-      <span>All</span>
-    </button>
-    <button class="mnav-btn" data-mtab="new" type="button">
-      <span>New 48h</span>
-    </button>
-    <button class="mnav-btn" data-mtab="saved" type="button">
-      <span>Saved</span>
-    </button>
-    <button class="mnav-btn" data-mtab="applied" type="button">
-      <span>My CRM</span>
-    </button>
+    <button class="mnav-btn active" data-mtab="all" type="button"><span>All</span></button>
+    <button class="mnav-btn" data-mtab="new" type="button"><span>New</span></button>
+    <button class="mnav-btn" data-mtab="saved" type="button"><span>Saved</span></button>
+    <button class="mnav-btn" data-mtab="applied" type="button"><span>CRM</span></button>
+    <button class="mnav-btn" data-mtab="spontaneous" type="button"><span>Labs</span></button>
   </nav>
 
   <!-- Scraper Logs Modal -->
@@ -236,6 +230,6 @@
     <pre id="logs-content" class="logs-content">Loading logs…</pre>
   </dialog>
 
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
