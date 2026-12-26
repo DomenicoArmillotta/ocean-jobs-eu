@@ -281,7 +281,8 @@ function getFilteredJobs() {
 
   let list = state.jobs.filter((job) => {
     if (state.hidden.has(job.id)) return false;
-    if (state.tab === "all" && state.seen.has(job.id)) return false;
+    const hasCrmStatus = Boolean(state.crm[job.id] && state.crm[job.id].status && state.crm[job.id].status !== "none");
+    if (state.tab === "all" && (state.seen.has(job.id) || hasCrmStatus)) return false;
     if (state.tab === "old" && !state.seen.has(job.id)) return false;
     if (state.tab === "saved" && !state.saved.has(job.id)) return false;
     if (state.tab === "applied") {
@@ -456,7 +457,10 @@ function renderSpontaneousRadar() {
 function render() {
   const filtered = getFilteredJobs();
   const relatedCount = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
-  const unreadCount = state.jobs.filter((j) => !state.hidden.has(j.id) && !state.seen.has(j.id) && (state.includeRelated || j.tier === "core")).length;
+  const unreadCount = state.jobs.filter((j) => {
+    const hasCrm = Boolean(state.crm[j.id] && state.crm[j.id].status && state.crm[j.id].status !== "none");
+    return !state.hidden.has(j.id) && !state.seen.has(j.id) && !hasCrm && (state.includeRelated || j.tier === "core");
+  }).length;
   const oldCount = state.jobs.filter((j) => !state.hidden.has(j.id) && state.seen.has(j.id) && (state.includeRelated || j.tier === "core")).length;
   const tracked = crmCount();
   const spontContacted = Object.values(state.spont).filter((v) => v && v.status && v.status !== "none").length;
