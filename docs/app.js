@@ -148,7 +148,73 @@ const els = {
   logsModal: document.getElementById("logs-modal"),
   closeLogsBtn: document.getElementById("close-logs-btn"),
   logsContent: document.getElementById("logs-content"),
+  greetingTitle: document.getElementById("greeting-title"),
+  greetingSummary: document.getElementById("greeting-summary"),
+  oceanFact: document.getElementById("ocean-fact"),
+  toast: document.getElementById("toast"),
 };
+
+const OCEAN_FACTS = [
+  "Ocean Fact: Phytoplankton produce roughly 50% of Earth's oxygen while making up less than 1% of global plant biomass.",
+  "Ocean Fact: The biological carbon pump exports ~10 gigatons of carbon from the surface ocean to the deep sea every year.",
+  "Ocean Fact: Diel vertical migration of zooplankton is the largest daily migration of biomass on Earth.",
+  "Ocean Fact: A single liter of seawater can contain eDNA traces from dozens of marine species passing through hours earlier.",
+  "Ocean Fact: The ocean has absorbed roughly 25–30% of all anthropogenic CO₂ emissions since the industrial era.",
+  "Ocean Fact: Over 80% of the ocean floor remains unmapped at high resolution — there is still a whole world to explore.",
+  "Ocean Fact: Blue carbon ecosystems (seagrasses, salt marshes, mangroves) sequester carbon up to 10× faster per hectare than terrestrial forests.",
+  "Ocean Fact: FTIR spectroscopy can identify microplastic polymers down to ~10–20 micrometers without destroying the sample.",
+  "Ocean Fact: The global Argo float network (~4,000 autonomous floats) continuously profiles ocean temperature, salinity, and increasingly biogeochemistry.",
+  "Ocean Fact: Deep-sea hydrothermal vents host chemosynthetic ecosystems that thrive completely without sunlight.",
+  "Ocean Fact: Marine snow — falling organic detritus — is a key engine of long-term ocean carbon sequestration.",
+  "Ocean Fact: The Mediterranean Sea represents <1% of global ocean area but hosts ~10% of all known marine species.",
+];
+
+let toastTimer = null;
+
+function showToast(msg) {
+  if (!els.toast) return;
+  els.toast.textContent = msg;
+  els.toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toast.classList.remove("show"), 3200);
+}
+
+function triggerCelebration(kind) {
+  const colors = kind === "interview"
+    ? ["#e2c799", "#fbbf24", "#34d399", "#6ee7b7"]
+    : ["#10b981", "#34d399", "#6ee7b7", "#e2c799"];
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement("span");
+    b.className = "celeb-bubble";
+    const size = 6 + Math.random() * 9;
+    b.style.width = `${size}px`;
+    b.style.height = `${size}px`;
+    b.style.left = `${20 + Math.random() * 60}vw`;
+    b.style.background = colors[i % colors.length];
+    b.style.animationDelay = `${Math.random() * 0.25}s`;
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1450);
+  }
+}
+
+function updateGreeting(unreadCount) {
+  if (!els.greetingTitle) return;
+  const h = new Date().getHours();
+  let salutation = "Bonjour, Louise 🌊";
+  if (h >= 5 && h < 12) salutation = "Good morning, Louise 🌊";
+  else if (h >= 12 && h < 18) salutation = "Bonjour, Louise 🌊";
+  else salutation = "Good evening, Louise 🌙";
+  els.greetingTitle.textContent = salutation;
+
+  if (unreadCount === 0) {
+    els.greetingSummary.textContent = "All caught up, Louise! Enjoy your day 🌊";
+  } else {
+    els.greetingSummary.textContent = `${unreadCount} new European opening${unreadCount > 1 ? "s" : ""} waiting for you`;
+  }
+
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  els.oceanFact.textContent = OCEAN_FACTS[dayOfYear % OCEAN_FACTS.length];
+}
 
 function renderSourceHealth(stats) {
   if (!stats || !els.healthGrid) return;
@@ -466,6 +532,7 @@ function render() {
   const spontContacted = Object.values(state.spont).filter((v) => v && v.status && v.status !== "none").length;
 
   renderAnalytics();
+  updateGreeting(unreadCount);
 
   els.statVisible.textContent = state.tab === "spontaneous" ? SPONTANEOUS_LABS.length : filtered.length;
   els.statCore.textContent = state.jobs.filter((j) => j.tier === "core" && !state.hidden.has(j.id)).length;
@@ -745,8 +812,17 @@ function initEvents() {
     if (sel) {
       const { id } = sel.dataset;
       const prev = state.crm[id] || { status: "none", note: "" };
-      state.crm[id] = { ...prev, status: sel.value };
+      const nextStatus = sel.value;
+      state.crm[id] = { ...prev, status: nextStatus };
       persistSets();
+      if (nextStatus === "sent") {
+        const sentTotal = Object.values(state.crm).filter((v) => v && v.status === "sent").length;
+        triggerCelebration("sent");
+        showToast(`Great job, Louise! CV #${sentTotal} tracked ✓`);
+      } else if (nextStatus === "interview") {
+        triggerCelebration("interview");
+        showToast("🎉 Interview logged, Louise! You've got this!");
+      }
       render();
       return;
     }

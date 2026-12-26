@@ -194,7 +194,83 @@ body {
 [data-theme="light"] .sun-icon { display: none; }
 
 /* Main */
-.main-content { padding: 22px 0 56px; }
+.main-content { padding: 20px 0 56px; }
+
+/* Greeting Banner & Ocean Fact */
+.greeting-banner {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--core);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--inner-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.greeting-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.greeting-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.greeting-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--core);
+  font-weight: 500;
+}
+.ocean-fact {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Toast & Celebration Bubbles */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 60;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.celeb-bubble {
+  position: fixed;
+  bottom: 18px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 59;
+  animation: float-bubble 1.15s ease-out forwards;
+}
+@keyframes float-bubble {
+  0% { opacity: 0.95; transform: translateY(0) scale(0.6); }
+  100% { opacity: 0; transform: translateY(-150px) scale(1.25); }
+}
+@media (max-width: 680px) {
+  .toast { bottom: 78px; right: 14px; left: 14px; text-align: center; }
+}
 
 /* Quick Launch */
 .quick-launch-details {
