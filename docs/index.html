@@ -193,14 +193,14 @@
 
       <div class="view-tabs">
         <div class="tab-buttons">
-          <button id="tab-all" class="tab-btn active" type="button">All Listings</button>
-          <button id="tab-new" class="tab-btn" type="button">New 48h (<span id="tab-new-count">0</span>)</button>
+          <button id="tab-all" class="tab-btn active" type="button">All Listings (<span id="tab-all-count">0</span>)</button>
+          <button id="tab-old" class="tab-btn" type="button">Old (<span id="tab-old-count">0</span>)</button>
           <button id="tab-saved" class="tab-btn" type="button">Saved (<span id="tab-saved-count">0</span>)</button>
           <button id="tab-applied" class="tab-btn" type="button">My Applications (<span id="tab-applied-count">0</span>)</button>
           <button id="tab-spontaneous" class="tab-btn" type="button">Spontaneous Radar (<span id="tab-spontaneous-count">0</span>)</button>
         </div>
         <div class="tab-utils">
-          <button id="reset-hidden" class="text-btn hidden" type="button">Restore hidden (<span id="hidden-count">0</span>)</button>
+          <button id="reset-hidden" class="text-btn hidden" type="button">Restore deleted (<span id="hidden-count">0</span>)</button>
           <button id="reset-filters" class="text-btn" type="button">Reset filters</button>
         </div>
       </div>
@@ -215,7 +215,7 @@
   <!-- Mobile Bottom App Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <button class="mnav-btn active" data-mtab="all" type="button"><span>All</span></button>
-    <button class="mnav-btn" data-mtab="new" type="button"><span>New</span></button>
+    <button class="mnav-btn" data-mtab="old" type="button"><span>Old</span></button>
     <button class="mnav-btn" data-mtab="saved" type="button"><span>Saved</span></button>
     <button class="mnav-btn" data-mtab="applied" type="button"><span>CRM</span></button>
     <button class="mnav-btn" data-mtab="spontaneous" type="button"><span>Labs</span></button>
@@ -230,6 +230,6 @@
     <pre id="logs-content" class="logs-content">Loading logs…</pre>
   </dialog>
 
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

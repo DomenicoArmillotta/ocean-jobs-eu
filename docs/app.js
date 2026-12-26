@@ -123,11 +123,12 @@ const els = {
   date: document.getElementById("date-filter"),
   sort: document.getElementById("sort-select"),
   tabAll: document.getElementById("tab-all"),
-  tabNew: document.getElementById("tab-new"),
+  tabOld: document.getElementById("tab-old"),
   tabSaved: document.getElementById("tab-saved"),
   tabApplied: document.getElementById("tab-applied"),
   tabSpontaneous: document.getElementById("tab-spontaneous"),
-  tabNewCount: document.getElementById("tab-new-count"),
+  tabAllCount: document.getElementById("tab-all-count"),
+  tabOldCount: document.getElementById("tab-old-count"),
   tabSavedCount: document.getElementById("tab-saved-count"),
   tabAppliedCount: document.getElementById("tab-applied-count"),
   tabSpontaneousCount: document.getElementById("tab-spontaneous-count"),
@@ -280,13 +281,14 @@ function getFilteredJobs() {
 
   let list = state.jobs.filter((job) => {
     if (state.hidden.has(job.id)) return false;
-    if (state.tab === "new" && !isNewJob(job)) return false;
+    if (state.tab === "all" && state.seen.has(job.id)) return false;
+    if (state.tab === "old" && !state.seen.has(job.id)) return false;
     if (state.tab === "saved" && !state.saved.has(job.id)) return false;
     if (state.tab === "applied") {
       const entry = state.crm[job.id];
       if (!entry || !entry.status || entry.status === "none") return false;
     }
-    if (!state.includeRelated && job.tier === "related" && (state.tab === "all" || state.tab === "new")) return false;
+    if (!state.includeRelated && job.tier === "related" && (state.tab === "all" || state.tab === "old")) return false;
     if (state.role !== "all" && job.role_type !== state.role) return false;
     if (state.country !== "all" && job.country !== state.country) return false;
     if (state.source !== "all" && job.source !== state.source) return false;
@@ -454,7 +456,8 @@ function renderSpontaneousRadar() {
 function render() {
   const filtered = getFilteredJobs();
   const relatedCount = state.jobs.filter((j) => j.tier === "related" && !state.hidden.has(j.id)).length;
-  const newCount = state.jobs.filter((j) => !state.hidden.has(j.id) && isNewJob(j) && (state.includeRelated || j.tier === "core")).length;
+  const unreadCount = state.jobs.filter((j) => !state.hidden.has(j.id) && !state.seen.has(j.id) && (state.includeRelated || j.tier === "core")).length;
+  const oldCount = state.jobs.filter((j) => !state.hidden.has(j.id) && state.seen.has(j.id) && (state.includeRelated || j.tier === "core")).length;
   const tracked = crmCount();
   const spontContacted = Object.values(state.spont).filter((v) => v && v.status && v.status !== "none").length;
 
@@ -465,7 +468,8 @@ function render() {
   els.statRelated.textContent = relatedCount;
   els.statSaved.textContent = state.saved.size;
   els.statApplied.textContent = tracked;
-  els.tabNewCount.textContent = newCount;
+  if (els.tabAllCount) els.tabAllCount.textContent = unreadCount;
+  if (els.tabOldCount) els.tabOldCount.textContent = oldCount;
   els.tabSavedCount.textContent = state.saved.size;
   els.tabAppliedCount.textContent = tracked;
   if (els.tabSpontaneousCount) els.tabSpontaneousCount.textContent = `${spontContacted}/${SPONTANEOUS_LABS.length}`;
@@ -509,6 +513,8 @@ function render() {
         .map((k) => `<span class="kw-chip">${escapeHtml(k)}</span>`)
         .join("");
 
+      const scrapedDate = (job.first_seen_at || "").slice(0, 10) || job.published_at || "";
+      const isOldTab = state.tab === "old";
       return `
         <article class="job-card ${st !== "none" ? `crm-${st}` : ""}" data-id="${escapeHtml(job.id)}">
           <div class="job-badges">
@@ -524,7 +530,7 @@ function render() {
           <div class="job-meta">
             <span>🏛 ${escapeHtml(job.organization)}</span>
             <span>📍 ${escapeHtml(job.country)}</span>
-            <span>📅 ${escapeHtml(job.published_at)}</span>
+            <span>📅 Scraped: ${escapeHtml(scrapedDate)}</span>
           </div>
           ${job.summary ? `<p class="job-summary">${escapeHtml(job.summary)}</p>` : ""}
           ${kws ? `<div class="kw-list">${kws}</div>` : ""}
@@ -544,7 +550,8 @@ function render() {
               <button class="action-btn ${isSaved ? "saved" : ""}" data-action="save" data-id="${escapeHtml(job.id)}" type="button">
                 ${isSaved ? "★ Saved" : "☆ Save"}
               </button>
-              <button class="action-btn" data-action="hide" data-id="${escapeHtml(job.id)}" type="button">Hide</button>
+              ${isOldTab ? `<button class="action-btn" data-action="unread" data-id="${escapeHtml(job.id)}" type="button">↩ Unread</button>` : ""}
+              <button class="action-btn" data-action="hide" data-id="${escapeHtml(job.id)}" type="button" title="Delete listing">🗑 Delete</button>
             </div>
             <a class="apply-btn" href="${escapeHtml(job.url)}" data-open-id="${escapeHtml(job.id)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
@@ -697,7 +704,7 @@ function initEvents() {
   const setTab = (tabName) => {
     state.tab = tabName;
     els.tabAll.classList.toggle("active", tabName === "all");
-    els.tabNew.classList.toggle("active", tabName === "new");
+    if (els.tabOld) els.tabOld.classList.toggle("active", tabName === "old");
     els.tabSaved.classList.toggle("active", tabName === "saved");
     els.tabApplied.classList.toggle("active", tabName === "applied");
     if (els.tabSpontaneous) els.tabSpontaneous.classList.toggle("active", tabName === "spontaneous");
@@ -705,7 +712,7 @@ function initEvents() {
     render();
   };
   els.tabAll.addEventListener("click", () => setTab("all"));
-  els.tabNew.addEventListener("click", () => setTab("new"));
+  if (els.tabOld) els.tabOld.addEventListener("click", () => setTab("old"));
   els.tabSaved.addEventListener("click", () => setTab("saved"));
   els.tabApplied.addEventListener("click", () => setTab("applied"));
   if (els.tabSpontaneous) els.tabSpontaneous.addEventListener("click", () => setTab("spontaneous"));
@@ -779,6 +786,10 @@ function initEvents() {
     if (action === "save") {
       if (state.saved.has(id)) state.saved.delete(id);
       else state.saved.add(id);
+      persistSets();
+      render();
+    } else if (action === "unread") {
+      state.seen.delete(id);
       persistSets();
       render();
     } else if (action === "hide") {
